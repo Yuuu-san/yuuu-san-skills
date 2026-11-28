@@ -1,3 +1,5 @@
+<!-- 雨伞设计修改：适配本插件的入口、工具定位或执行范围。 -->
+
 # Plan and asset review
 
 Use this checkpoint on comp-led builds once every raster region has its plate and the plates gate has scored them, before any page code exists. The approved comp is the reference. The user reviews two things: the plates that will ship, and the production plan for everything else, meaning which regions code draws. A painted region planned as code is the most expensive mistake a comp-led build makes, and this is where the user catches it. Text, controls and chrome are judged later, in the assembled first viewport.

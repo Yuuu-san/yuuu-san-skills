@@ -1,3 +1,5 @@
+<!-- 雨伞设计修改：适配本插件的入口、工具定位或执行范围。 -->
+
 One-time live-mode project setup. Loaded from [live.md](live.md) only when `impeccable live` reports `config_missing` / `config_invalid`, when `configDrift` needs handling, or when the config lacks `cspChecked`. Not part of the per-session hot path.
 
 ## Write the config

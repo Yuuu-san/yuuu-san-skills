@@ -1,6 +1,9 @@
 """为显式请求的项目级 Impeccable hook 和快捷方式准备上游要求的本地入口。"""
 import argparse
 import filecmp
+import json
+import os
+import subprocess
 import shutil
 import sys
 import tempfile
@@ -46,11 +49,91 @@ def prepare(project):
     return target
 
 
+def shortcut(project, name, remove):
+    if name not in json.loads((TOOL / "scripts/command-metadata.json").read_text(encoding="utf-8")):
+        raise ValueError("未知的界面设计命令。")
+    root = project.resolve(strict=True)
+    dest = root / ".agents" / "skills" / name
+    if not root.is_dir() or dest.resolve() != dest:
+        raise ValueError("请核对项目和快捷方式的真实路径。")
+    entry = f"---\nname: {name}\ndescription: 雨伞设计 {name} 显式快捷方式。\n---\n\n使用雨伞设计 huanianji-design 的 {name} 专项，沿用传入的目标和参数。\n"
+    files = {"SKILL.md": entry, "agents/openai.yaml": POLICY}
+    if dest.exists():
+        if (any(p.is_symlink() or p.resolve() != p for p in dest.rglob("*"))
+                or {p.relative_to(dest).as_posix() for p in dest.rglob("*")} != set(files) | {"agents"}
+                or any((dest / n).read_text(encoding="utf-8") != v for n, v in files.items())):
+            raise ValueError("同名快捷方式已有其他内容，请核实归属。")
+        if remove:
+            for name in files:
+                (dest / name).unlink()
+            (dest / "agents").rmdir()
+            dest.rmdir()
+    elif not remove:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=dest.parent) as temp:
+            stage = Path(temp) / name
+            (stage / "agents").mkdir(parents=True)
+            for filename, value in files.items():
+                (stage / filename).write_text(value, encoding="utf-8")
+            stage.rename(dest)
+    return dest
+
+
+def enable_hooks(project):
+    target = prepare(project)
+    project = project.resolve()
+    manifest = project / ".codex/hooks.json"
+    if manifest.resolve() != manifest:
+        raise ValueError("钩子配置经过链接，请核对归属。")
+    launcher = TOOL / "scripts/impeccable"
+    cmd = [str(launcher.with_suffix(".cmd"))] if os.name == "nt" else ["sh", str(launcher)]
+    subprocess.run([*cmd, "hooks", "on"], cwd=project, check=True)
+    original = manifest.read_bytes()
+    config = json.loads(original)
+    native = '".agents/skills/impeccable/scripts/impeccable" hook'
+    windows = r'cmd /c if exist ".agents\skills\impeccable\scripts\impeccable.cmd" ".agents\skills\impeccable\scripts\impeccable.cmd" hook'
+    changed = False
+    for kind in ("PostToolUse", "Stop"):
+        found = 0
+        for group in config["hooks"].get(kind, []):
+            for hook in group.get("hooks", []):
+                if hook.get("commandWindows") == windows and hook.get("command") in (native, "sh " + native):
+                    found += 1
+                    if hook["command"] == native:
+                        hook["command"] = "sh " + native
+                        changed = True
+        if found != 1:
+            raise ValueError(f"请核对 {kind} 的项目钩子，预期一个，实际 {found}。")
+    if changed:
+        # Git 在 Windows 创建的新脚本通常不记录可执行位，POSIX 钩子显式使用 sh。
+        with tempfile.NamedTemporaryFile("w", dir=manifest.parent, delete=False, encoding="utf-8") as f:
+            json.dump(config, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+            staged = Path(f.name)
+        try:
+            if manifest.read_bytes() != original:
+                raise ValueError("钩子配置已并发更新，请重新检查。")
+            os.replace(staged, manifest)
+        finally:
+            staged.unlink(missing_ok=True)
+    return target
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", required=True, type=Path)
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--pin", metavar="COMMAND")
+    action.add_argument("--unpin", metavar="COMMAND")
+    action.add_argument("--enable-hooks", action="store_true")
+    args = parser.parse_args()
     try:
-        print(prepare(parser.parse_args().project))
-    except (OSError, ValueError) as error:
+        if args.pin or args.unpin:
+            print(shortcut(args.project, args.pin or args.unpin, bool(args.unpin)))
+        elif args.enable_hooks:
+            print(enable_hooks(args.project))
+        else:
+            print(prepare(args.project))
+    except (OSError, KeyError, ValueError, subprocess.CalledProcessError) as error:
         print(error, file=sys.stderr)
         sys.exit(1)

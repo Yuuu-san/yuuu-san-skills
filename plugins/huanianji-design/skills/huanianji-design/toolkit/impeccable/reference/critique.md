@@ -1,3 +1,9 @@
+<!-- 雨伞设计修改：适配本插件的入口、工具定位或执行范围。 -->
+
+## 只读评审与外部页面
+
+用户要求点评、给建议或限定只读时，在聊天中按可观察的问题、依据、影响与改法交付。直接查看页面、现有截图或代码，可以按下文启发式和严重度分析。有权观察到的状态以外列为待核。此路径跳过修改页面标题、注入脚本、写报告或趋势数据、建立 sidecar、临时文件及代理授权问答。以下带持久化或交互式评测的流程用于用户明确要求并授权相应操作的本地工程。
+
 ### Purpose
 
 Resolve one stable target, run two independent assessments, synthesize a design critique, persist a snapshot, and ask the user what to improve next. The chat response is the primary deliverable; the snapshot is an archive of that run.

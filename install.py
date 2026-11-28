@@ -37,7 +37,18 @@ def write_json(path, data):
     os.replace(temporary, path)
 
 
+def long_path(path):
+    # Windows 的版本加临时目录前缀后可能超过传统 MAX_PATH。
+    if os.name != 'nt' or str(path).startswith('\\\\?\\'):
+        return path
+    absolute = str(path.absolute())
+    if absolute.startswith('\\\\'):
+        return Path('\\\\?\\UNC\\' + absolute.lstrip('\\'))
+    return Path('\\\\?\\' + absolute)
+
+
 def verify(root):
+    root = long_path(root)
     receipt = read(root/'package-files.json')
     for path in root.rglob('*'):
         relative = path.relative_to(root)
@@ -97,7 +108,7 @@ def install(home, dry_run=False):
         destination.parent.mkdir(parents=True, exist_ok=True)
         stage = destination.with_name(version+'.pending-'+uuid.uuid4().hex)
         # 跳过引擎缓存，否则会把写有本机路径的 .import 复制进发布目录。
-        shutil.copytree(PLUGIN,stage,ignore=shutil.ignore_patterns('.godot','__pycache__','*.import'))
+        shutil.copytree(long_path(PLUGIN),long_path(stage),ignore=shutil.ignore_patterns('.godot','__pycache__','*.import'))
         verify(stage);stage.rename(destination)
     if old and old[0] == entry: return result
     current_catalog = catalog_path.read_bytes() if catalog_path.exists() else None

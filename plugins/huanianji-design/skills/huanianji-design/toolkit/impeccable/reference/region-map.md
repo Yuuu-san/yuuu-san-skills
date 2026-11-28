@@ -1,3 +1,5 @@
+<!-- 雨伞设计修改：适配本插件的入口、工具定位或执行范围。 -->
+
 # Region map
 
 A region map names what is actually visible in the approved comp before asset production. It is not a page build or an asset approval.

@@ -1,3 +1,7 @@
+<!-- 雨伞设计修改：适配本插件的入口、工具定位或执行范围。 -->
+
+Codex 雨伞安装的启用操作走 [项目钩子适配](../commands.md)，其他宿主按下文已安装的工程入口操作。
+
 # 雨伞设计 hooks
 
 Manage the **design detector hook** for the current project.
