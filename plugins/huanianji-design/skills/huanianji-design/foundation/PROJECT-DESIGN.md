@@ -24,13 +24,13 @@
 ## 本机验证
 
 - 构建：`build.py build` 与 `check` 通过，四个 profile × 浅深共八个主题已重新生成。
-- Web：`verify-fragments.js` 22 项中 21 项通过；`verify-alignment.js` 9 项全部通过；页面无 JS 错误。
+- Web：`verify-fragments.js` 22 项、`verify-alignment.js` 9 项、`verify.js` 10 项、`verify-library.js` 30 项全部通过；页面无 JS 错误。
 - Godot 原生：`verify_controls` 20 项、`verify_inputs` 18 项全部通过；实际画面截图确认两端消费同一份源。
 - 字体验证：检查台可正常打开（修复前会崩溃）；3 项 `glyphs/boundary` 失败属预期缺字检查（`expected_missing: true`），不计入回归。
 
 ## 未解决
 
-- `parameters_are_per_asset` 在改动前用 HEAD 原样 CSS 复跑同样失败，属既有问题，本次未处理（与素材缩放状态有关，不在审美范围）。
+- ~~`parameters_are_per_asset` 既有失败~~：2026-11-28 已定位为测试取样时机问题，非实现缺陷。切换素材有 `motion.select_seconds` 0.3s 的淡入，脚本原在 250ms 处读计算样式，读到中间帧（0.398 而非 0.4），业务数据本身全对。改为等足 400ms 后断言，22 项全部通过。
 - `verify_combined.gd` 在本机自定义 Godot 构建下不产出结果，未取得该项证据；Web 侧等价主流程已通过。
 - 新规则 §3.10 标注为待维护者确认；本次数值改动同样待维护者在实际产品中确认后再转为共同规范。
 - 图 1、图 3 所属的实际产品界面尚未按新令牌重新生成与复核。

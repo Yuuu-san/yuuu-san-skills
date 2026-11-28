@@ -31,7 +31,10 @@ async () => {
   check('continuous_controls_change_actual_image',art.getBoundingClientRect().width>original*1.29&&getComputedStyle(art).opacity==='0.4'&&state().previews.starlight.zoom===130);
   const source=art.src,geometry=art.getBoundingClientRect().width,checker=getComputedStyle($('canvas')).backgroundImage;await click('mode');
   check('theme_preserves_preview_source_geometry_and_values',art.src===source&&art.getBoundingClientRect().width===geometry&&getComputedStyle(art).opacity==='0.4'&&getComputedStyle(art).filter==='none'&&getComputedStyle($('canvas')).backgroundImage===checker);
-  document.querySelector('[data-asset=warmframe]').click();await wait(250);input('zoom',80);document.querySelector('[data-asset=starlight]').click();await wait(250);
+  document.querySelector('[data-asset=warmframe]').click();await wait(250);input('zoom',80);document.querySelector('[data-asset=starlight]').click();
+  // 切换素材有 motion.select_seconds 的淡入，等足总时长再加一帧再读计算样式，
+  // 否则读到的是动画中间帧（250ms 处约 0.398），不是最终值。
+  await wait(400);
   check('parameters_are_per_asset',state().previews.warmframe.zoom===80&&state().previews.starlight.zoom===130&&getComputedStyle(art).opacity==='0.4');
   check('asset_selection_retains_keyboard_focus',document.activeElement.dataset.asset==='starlight');
   document.querySelector('[data-category=scene]').click();check('category_filters_actual_assets',state().asset==='window'&&$('asset-strip').children.length===1);
