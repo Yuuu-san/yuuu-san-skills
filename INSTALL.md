@@ -79,6 +79,28 @@ codex plugin add huanianji-design@huanianji-design --json
 
 安装器不包含内置账号或运行时引擎。不要转移旧电脑的 Codex 配置、凭据、缓存或符号链接。
 
+## 在 DeepSeek Harness (DSH) 中安装
+
+DSH 只扫描技能根一层（`<根>/<name>/SKILL.md`），默认根为 `~/.dsh/skills`、`~/.agents/skills` 及项目内的 `.dsh/skills`、`.agents/skills`。它不读取 Codex 的插件缓存，因此需要单独接入这两个技能：
+
+1. 把仓库克隆到稳定路径（下称 `<仓库>`），后续用 `git pull` 更新。
+2. Windows 下建目录联接（不需要管理员）：
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:USERPROFILE\.dsh\skills" | Out-Null
+   New-Item -ItemType Junction -Path "$env:USERPROFILE\.dsh\skills\huanianji-design" -Target "<仓库>\plugins\huanianji-design\skills\huanianji-design"
+   New-Item -ItemType Junction -Path "$env:USERPROFILE\.dsh\skills\huanianji-setup" -Target "<仓库>\plugins\huanianji-design\skills\huanianji-setup"
+   ```
+
+3. 确认 DSH 的技能目录里出现 `huanianji-design`、`huanianji-setup`；一般无需重启，改动会在下一个模型步骤被发现。
+4. 更新：`git -C <仓库> pull`；联接指向同一目录，不需要重装。
+
+限制：
+
+- Windows 的 `python3` 可能是应用商店占位程序，按 SKILL.md 的说明改用 `py -3 -X utf8`。
+- `huanianji-setup` 里的 `../../LICENSE` 在联接布局下不可达，按 SKILL.md 的摘要说明；需要全文时读仓库根 `LICENSE`。
+- 移动或删除仓库目录会让联接失效，重新建立即可。
+
 ## 完成报告
 
 简短说明：仓库与来源、已安装版本、许可及用途限制、宿主实际状态、准备 Skill 是否可读、Python／Godot 条件，以及新会话调用方式。遇到失败时报告实际错误和已完成步骤，不重置用户配置、不把部分完成写成安装成功。
