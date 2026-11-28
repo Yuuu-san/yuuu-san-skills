@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "huanianji-design",
+  "name": "yuuu-san",
   "version": "0.1.2",
   "description": "雨伞设计统一处理通用界面设计、已有产品精修、参考复现和设计审查。",
   "author": {
     "name": "华年集"
   },
-  "homepage": "https://github.com/huanianji/design-system",
-  "repository": "https://github.com/huanianji/design-system.git",
+  "homepage": "https://github.com/huanianji/yuuu-san-design",
+  "repository": "https://github.com/huanianji/yuuu-san-design.git",
   "license": "LicenseRef-Huanianji-Restricted",
   "keywords": [
     "design-system",
@@ -17,7 +17,7 @@
   ],
   "extensions": {
     "com.openai": {
-      "onboardingSkill": "./skills/huanianji-setup/SKILL.md",
+      "onboardingSkill": "./skills/yuuu-san-setup/SKILL.md",
       "interface": {
         "displayName": "雨伞设计",
         "shortDescription": "设计、实现或复核界面，按目标项目沿用品牌与平台规范",

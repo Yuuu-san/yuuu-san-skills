@@ -240,7 +240,7 @@
       "id": "plugin-distribution",
       "path": "references/packaged-status.md",
       "state": "github-public-download-and-host-read-verified-target-platforms-and-independent-AI-pending",
-      "purpose": "源工程历史条目仅保留范围摘要；当前电脑重新验证。huanianji/design-system公开首版及限制性许可；AI安装协议、公开下载、文件完整性、隔离安装与宿主读取有实际证据；Windows/Linux实机和独立AI续作待验，不接入Lumina正式产品",
+      "purpose": "源工程历史条目仅保留范围摘要；当前电脑重新验证。huanianji/yuuu-san-design公开首版及限制性许可；AI安装协议、公开下载、文件完整性、隔离安装与宿主读取有实际证据；Windows/Linux实机和独立AI续作待验，不接入Lumina正式产品",
       "distribution": "historical-summary-only"
     }
   ],

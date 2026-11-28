@@ -1,4 +1,4 @@
 interface:
   display_name: "雨伞设计"
   short_description: "统一处理界面设计、实现、精修和审查，沿用目标项目规范并检查实际画面"
-  default_prompt: "使用 $huanianji-design 处理这个界面，根据目标项目和受众完成设计，并验证受影响的画面与交互。"
+  default_prompt: "使用 $yuuu-san 处理这个界面，根据目标项目和受众完成设计，并验证受影响的画面与交互。"

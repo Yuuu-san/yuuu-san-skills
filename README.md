@@ -1,100 +1,67 @@
-# 雨伞设计
+# Yuuu-san Design · 雨伞设计
 
-普通界面设计、改版、参考复现及专项审查统一使用雨伞设计。入口内按需选择前端设计方法、Impeccable 工具或目标平台资料；只有已采用华年集共同规范的项目才加载家族规则。
+[中文](#中文) · [English](#english)
 
-面向 AI 编码助手的跨产品设计系统。它将设计规则、产品方向、Web / Godot 公共实现和项目档案组织为 Codex 插件，支持从需求讨论到界面实现、检查与跨会话接续的工作流。
+## 中文
 
-不同产品可以保留各自调性，通过字体角色、轮廓、留白与动效形成稳定的家族联系。主题、密度和布局按产品任务调整，案例中的具体数值不作为所有项目的固定模板。
+雨伞设计是一个 Codex 界面设计插件。从零设计网页、给已有设置页做一次小修，或把一张参考图还原成可操作界面，都可以从同一个入口开始。它先读取产品内容、已有组件和设计决定，再根据任务选择前端设计方法、Impeccable 专项工具或 Web / Godot 组件。华年集的品牌与主题规则只用于明确采用它们的项目。
 
-## 安装
+### 安装
 
-本项目采用[限制性使用许可](LICENSE)：允许安装和非商业自用；转售、再分发或商用需事先取得单独书面授权。请在安装前阅读许可全文。
-
-需要支持插件的 Codex。使用 Codex CLI 注册本仓库并安装插件：
+在支持插件的 Codex CLI 中运行以下命令。第一条登记 GitHub 上的插件源，第二条安装雨伞设计。
 
 ```sh
-codex plugin marketplace add https://github.com/huanianji/design-system.git --ref main
-codex plugin add huanianji-design@huanianji-design
+codex plugin marketplace add https://github.com/huanianji/yuuu-san-design.git --ref main
+codex plugin add yuuu-san@yuuu-san
 ```
 
-安装后打开新会话，选择「雨伞设计」；首次使用可运行准备 Skill 检查当前电脑的环境。桌面客户端也可从插件目录的对应来源安装并启用。
+安装后打开一个新会话，直接描述界面需求，也可以点名 `$yuuu-san`。首次使用可运行 `$yuuu-san-setup` 检查 Python 和 Godot 环境。脚本需要 Python 3.9 或更高版本，运行 Godot 示例还需要本机引擎。旧版用户先确认新入口可用，再停用旧插件。离线安装和更新步骤见[安装指南](INSTALL.md)。
 
-显示名称由「华年集设计系统」更名为「雨伞设计」。技术标识继续使用 `huanianji-design`，仓库与安装命令不变，已有安装沿原来源更新。
+### 可以怎样用
 
-### 交给其他 AI 安装
-
-将下面这段话交给具备终端和网络能力的 AI 助手：
-
-> 请读取 https://raw.githubusercontent.com/huanianji/design-system/main/INSTALL.md 及其引用的 LICENSE，说明使用限制，并按已授权的用途将雨伞设计安装到 Codex，检查实际安装状态和运行条件，告诉我如何在新会话调用。此次只安装插件，不修改业务项目。
-
-[INSTALL.md](INSTALL.md) 提供可直接执行的安装命令、安装后验证、无 CLI 时的离线路径和失败处理。安装目标是 Codex；其他助手可以执行安装流程，其他宿主的插件兼容性需分别验证。
-
-## 包含什么
-
-| 内容 | 用途 |
+| 任务 | 可以直接这样说 |
 | --- | --- |
-| 共同设计规则 | 字体角色、形状、留白、视觉对齐、状态与动效判断 |
-| 精选视觉参照 | 管理与专业创作界面的实际画面及各自适用边界 |
-| 产品方向与项目档案 | 记录已选方向、产品差异、实际采用的实现和未决事项 |
-| Web / Godot 公共实现 | 按钮、Tab、展开、普通输入、验证码与动态图标 |
-| 主题与资源 | 共同数值源、产品覆盖、浅深主题、字体与许可 |
-| 独立案例 | 管理／创作工作台，以及 Lumina 原生创作工作区示例 |
-| 工具脚本 | 资料定位、档案初始化、环境探测、主题生成和独立预览准备 |
+| 设计一个新页面 | 给剧场值班经理设计班表设置页。提醒时间可选 15 或 30 分钟，保留现有品牌，并说明保存失败后怎么重试。 |
+| 按参考改版 | 按这张图重做素材面板。保留原有操作，对照检查窄屏布局、选中态和键盘焦点。 |
+| 只做审查 | 检查这个结账页的文案、对比度和键盘顺序。请在聊天里列出问题和依据。 |
 
-## 使用
+随包提供通用设计方法、Impeccable 专项手册，以及共用设计数值的 Web 和 Godot 组件。项目有自己的设计档案时，雨伞会沿用它。需要设计品牌标志或由人亲自批注截图时，可以转入另行安装的 Logo 与 EditHere 专项。[设计入口](plugins/yuuu-san/skills/yuuu-san/SKILL.md) · [使用说明](使用说明.md)
 
-- **新项目**：“用雨伞设计，先确定这个产品的视觉方向，再实现界面。”
-- **已有项目**：“先读取设计档案，延续已确认的风格，优化这个面板的排版和交互。”
-- **跨会话**：“读取项目设计档案，继续上次未完成的界面工作。”
+### 随包示例
 
-### 改版与参考复现
+下图是 Lumina 专业创作工作区的独立 Godot 示例。它演示双预览、时间轴与属性面板如何共存；随包还提供浅色管理界面供对照。[视觉参照与截图来源](plugins/yuuu-san/skills/yuuu-san/references/visual-baselines/index.md)
 
-- **整页改版**：“用雨伞设计改造这个页面，保留现有功能和业务绑定，可重排本页布局、层级和留白。先查看相关基准，完成后运行实际页面、自查并修正问题，再给我验收。”
-- **按参考复现**：“用雨伞设计按我指定的基准复现这个界面，核对整体比例、字体、形状、留白、状态和运动，不以复用几个控件代替还原。”
-- **局部精修**：“只修复这个交互的问题，保留其他已认可的视觉选择，并检查受影响的实际状态。”
+![Lumina 深色工作区，含双预览、时间轴与属性面板 / Dark Lumina workspace with dual previews, timeline and properties](plugins/yuuu-san/skills/yuuu-san/references/visual-baselines/creator-dark.png)
 
-流程会先明确本次应看见的变化，实际查看参照，再实现和复核。静态参照不能证明动态正确；既有案例通过也不代表新页面通过。模型的首轮设计质量仍需真实任务验证，插件不保证一次生成达到最终审美或消除所有缺陷。
+### 许可
 
-AI 应先了解目标项目、读取已有档案，再选择适合的规则和公共实现。设计系统负责规则与复用资源；产品决定、业务代码与验收记录保存在目标项目。安装插件不自动改造已有软件。
+原创材料允许非商业自用、学习、评估和相应用途的私下修改。商用、转售及向第三方再分发须事先取得书面授权。字体、Impeccable 等第三方材料保留各自的许可。[英文许可全文](LICENSE) · [第三方声明](plugins/yuuu-san/THIRD_PARTY_NOTICES.md)
 
-## 环境与验证范围
+## English
 
-- 脚本工具：Python 3.9+，只使用标准库。
-- Web：浏览器与本机静态 HTTP 服务。
-- Godot：当前验证基线为 4.7.2；引擎通过 PATH 或显式参数定位，不包含在插件中。
-- 安装入口：macOS、Windows、Linux；当前已完成 macOS 隔离安装、Codex 宿主读取、跨目录运行与档案读回验证。Windows／Linux 原生运行、DPI、完整输入法与读屏仍需对应环境验证。
+Yuuu-san Design is a Codex plugin for designing and reviewing product interfaces. Use it to build a page, refine an existing interaction, or reproduce a visual reference. It starts with the product’s content, components, and recorded design decisions. Each project keeps its own identity. Huanianji brand rules apply when a project explicitly adopts them.
 
-Lumina 是独立界面案例，不连接正式产品控制器、直播输入、Spout 或工程文件格式。
+### Install
 
-## 更新
+Run these commands in a version of the Codex CLI that supports plugins. The first registers the GitHub marketplace. The second installs the plugin.
 
 ```sh
-codex plugin marketplace upgrade huanianji-design
-codex plugin add huanianji-design@huanianji-design
+codex plugin marketplace add https://github.com/huanianji/yuuu-san-design.git --ref main
+codex plugin add yuuu-san@yuuu-san
 ```
 
-更新后打开新会话。项目自己的设计档案和业务代码不会随插件更新被替换。离线安装、版本保留和回退方式见[使用说明](使用说明.md)。
+Open a new Codex chat and describe the interface, or invoke `$yuuu-san` explicitly. On a new machine, `$yuuu-san-setup` can check Python and Godot availability. The scripts require Python 3.9 or later. Running the Godot examples also requires a local engine. If you used the previous plugin, verify the new entry before disabling the old one. For offline installation and updates, see the [installation guide (Chinese)](INSTALL.md).
 
-## 目录
+### Example requests
 
-```text
-.agents/plugins/marketplace.json   Codex 插件源
-plugins/huanianji-design/          自包含插件
-INSTALL.md                        AI 安装协议
-LICENSE                           限制性使用许可
-使用说明.md                       手动安装与运行说明
-install.py                        离线安装器
-```
+| Task | What to ask |
+| --- | --- |
+| Design a page | Design shift settings for a theatre manager. Offer 15- and 30-minute reminders, keep our current branding, and show how to retry a failed save. |
+| Reproduce a reference | Rebuild this media panel from the reference. Preserve the existing actions and check the narrow layout, selected state, and keyboard focus. |
+| Review an interface | Review this checkout page for unclear copy, contrast, and keyboard order. Report the findings and evidence in chat. |
 
-## 许可
+The plugin includes interface design guidance, the Impeccable toolkit, and Web and Godot components that share design tokens. It reuses an existing project design record when available. Logo production and human screenshot annotation can use the separately installed Logo and EditHere skills. The screenshot above shows the bundled Lumina Godot example, with two previews, a timeline, and a properties panel. A light management-interface sample is also included. [Design workflow](plugins/yuuu-san/skills/yuuu-san/SKILL.md) · [Visual examples](plugins/yuuu-san/skills/yuuu-san/references/visual-baselines/index.md)
 
-本项目源码公开，**不按开源许可分发**，许可标识为 `LicenseRef-Huanianji-Restricted`，以 [LICENSE](LICENSE) 全文为准。
+### License
 
-- 允许免费安装、学习、评估、非商业自用及相应用途的私下修改。
-- 转售、向第三方再分发或商用均需另行书面授权，包括用本系统开发商业产品或提供商业服务；由 AI 执行不改变这些限制。
-- 保留 GitHub 服务条款允许的查看、站内 Fork 等权利。合法权利人对自有材料的权利不受本许可限制。
-- 第三方资源维持各自许可。资源圆体保留 SIL Open Font License，详见插件内 [第三方许可说明](plugins/huanianji-design/THIRD_PARTY_NOTICES.md)。
-
-需要商业使用或再分发授权，请联系本仓库维护者。
-
-插件格式依据：[OpenAI 插件文档](https://developers.openai.com/plugins/build/plugins)。
+The original materials may be used for personal or internal non-commercial use, study, evaluation, and private modifications for those purposes. Commercial use, resale, and redistribution to third parties require prior written authorization. Third-party components and fonts retain their own licenses. [Full license](LICENSE) · [Third-party notices](plugins/yuuu-san/THIRD_PARTY_NOTICES.md)

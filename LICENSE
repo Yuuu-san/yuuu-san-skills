@@ -1,74 +1,101 @@
-雨伞设计限制性使用许可
+Yuuu-san Design Restricted Use License
 
-Copyright (c) 2026 华年集。保留所有未明确授予的权利。
-许可标识：LicenseRef-Huanianji-Restricted
+Copyright (c) 2026 Huanianji (华年集). All rights not expressly granted are reserved.
+License identifier: LicenseRef-Huanianji-Restricted
 
-一、适用范围
+1. Scope
 
-本许可适用于华年集有权授权的本仓库原创代码、规则文档、模板、配置、
-示例及其他材料（以下称“本系统”）。另有许可标记的第三方材料除外。
-本系统公开源代码，但不按开源许可分发。
+This license covers the original code, design guidance, templates, configuration,
+examples, and other materials in this repository that Huanianji is entitled to
+license (the “System”). Third-party materials carrying their own licenses are
+excluded. The source is publicly available. The System is distributed under
+this restricted license and is not licensed as open source.
 
-二、允许的非商业自用
+2. Permitted non-commercial use
 
-在遵守本许可的前提下，你可以免费为自身的非商业目的，下载、安装、
-运行、学习、评估本系统，在自己合法控制的设备上保留必要备份，以及
-为上述用途进行不对外分发的修改。组织内部的非商业自用亦在此范围内。
-请保留已有版权、许可与第三方声明。
+Subject to this license, you may download, install, run, study, and evaluate the
+System free of charge for your own non-commercial purposes. You may keep
+necessary backup copies on devices lawfully under your control and make private
+modifications for those purposes. An organization's own internal non-commercial
+use is also permitted. Retain existing copyright, license, and third-party notices.
 
-你可以授权 AI 助手代表你读取、下载、校验、安装或操作本系统，但其
-行为须限于本许可或你另行取得的书面授权范围。AI 自动执行不扩大许可。
+You may authorize an AI assistant to read, download, verify, install, or operate
+the System on your behalf within the rights granted by this license or by a
+separate written authorization you hold. Automated execution does not expand
+those rights.
 
-三、需要另行书面授权的行为
+3. Activities requiring prior written authorization
 
-除适用法律不可排除的权利、下述 GitHub 平台权利或单独有效授权外，
-未经权利人事先明确书面授权，不得：
+Except where applicable law grants rights that cannot be excluded, the GitHub
+platform rights in section 4 apply, or you hold a separate valid authorization,
+you must obtain the rights holder's express written authorization in advance to:
 
-1. 转售、再许可，或向第三方再分发本系统全部或受保护部分，包括修改版、
-   改名版、打包副本，以及内嵌于其他软件、插件、模板或资源包中的副本；
-2. 将本系统用于商业目的，包括商业组织的营利性内部用途、商业产品的
-   设计或开发、收费产品或服务、面向客户的商业交付，以及商业托管服务；
-3. 通过 AI、自动化工具或代理执行上述行为，规避本许可要求。
+(a) resell, sublicense, or redistribute all or any protected part of the System
+    to third parties, including modified or renamed editions, packaged copies,
+    and copies embedded in other software, plugins, templates, or resource packs;
+(b) use the System commercially, including for a commercial organization's
+    profit-making internal activities, the design or development of commercial
+    products, paid products or services, commercial deliverables for clients,
+    or commercial hosting services; or
+(c) use AI, automation, or agents to carry out any of the above in circumvention
+    of this license.
 
-“商业使用需授权”同时适用于使用本系统开展商业工作，以及把本系统中
-受保护的代码、模板或其他内容用于商业交付。未直接销售本插件、未复制
-完整仓库，或工作由 AI 完成，均不自动豁免商业使用的授权要求。
+The authorization requirement applies both to performing commercial work using
+the System and to incorporating protected code, templates, or other System
+content into a commercial deliverable. It applies even if you do not sell the
+plugin itself, copy only part of the repository, or have an AI perform the work.
 
-仅提供指向官方仓库的链接，不属于本条所称再分发。
-授权申请可联系 https://github.com/huanianji/design-system 的维护者。
-提交申请、未收到回复或公开可下载，均不视为已获得额外授权。
+Providing only a link to the official repository is not redistribution under
+this section. For authorization, contact the maintainers at
+https://github.com/huanianji/yuuu-san-design. A request, a lack of response,
+or the public availability of a download does not grant additional rights.
 
-四、GitHub 公开仓库
+4. Public repository on GitHub
 
-本许可不限制 GitHub 及其用户依 GitHub 服务条款享有的公开仓库查看、
-站内 Fork 等权利。上述平台权利不应被解释为本许可另行授予了商业使用、
-转售或平台条款范围以外的再分发权。
+This license does not restrict rights granted to GitHub or its users under the
+GitHub Terms of Service for public repositories, including viewing the
+repository and forking it on GitHub. Those platform rights do not confer
+additional rights under this license to use the System commercially, resell
+it, or redistribute it beyond the scope of the platform terms.
 
-五、独立作品与品牌
+5. Independent works and branding
 
-本许可不当然赋予华年集对你独立创作内容的所有权。作品中复制或改编的
-本系统受保护内容仍须遵守适用许可，使用本系统开展商业工作仍需依第三条
-取得授权。独立作品的权利归属依适用法律及其他有效协议确定。
+This license does not, by itself, give Huanianji ownership of content you
+create independently. Protected System content copied or adapted in your work
+remains subject to the applicable license. Commercial work using the System
+still requires authorization under section 3. Ownership of independent works
+is determined by applicable law and any other valid agreements.
 
-本许可不授予将华年集或相关产品的名称、Logo、商标用作你自己品牌的权利，
-也不授予暗示官方出品、合作或背书的权利。真实说明材料来源不受此限制。
-本许可不限制合法权利人对其自有材料本来享有的使用与另行授权权利。
+No right is granted to use the names, logos, or trademarks of Huanianji or its
+related products as your own brand or to imply official authorship, partnership,
+or endorsement. You may accurately identify the source of materials. This
+license does not limit a lawful rights holder's pre-existing rights to use or
+separately license its own materials.
 
-六、第三方材料
+6. Third-party materials
 
-第三方材料按其各自许可使用。本许可不覆盖、替代或收紧这些独立许可。
-随包资源圆体及相关字体文件保持 SIL Open Font License 1.1，原始版权、
-许可与来源随文件保留；字体的许可权利不因本系统的限制性许可而改变。
-具体清单见插件目录内 THIRD_PARTY_NOTICES.md。
+Third-party materials remain subject to their respective licenses. This license
+does not replace, override, or narrow those licenses. The bundled Resource Han
+Rounded font and associated font files remain under the SIL Open Font License
+1.1. Their original copyright notices, license, and source information are
+included with the files. The restrictions on the System do not change the
+rights granted under the font license. See THIRD_PARTY_NOTICES.md in the plugin
+directory for details.
 
-七、使用条件与责任
+7. Conditions, warranty, and liability
 
-在本许可允许范围之外，没有授予其他权利。超出范围的使用应停止；获得
-额外书面授权后，按该授权明确约定的对象、用途、范围与期限执行。
+No rights are granted beyond those described in this license. Use outside its
+scope must cease. If additional written authorization is granted, it applies
+to the parties, purposes, scope, and duration specified in that authorization.
 
-在适用法律允许的范围内，本系统按现状提供，不承诺适销性、特定用途
-适用性、持续维护或不侵权等保证，权利人不对因使用或无法使用本系统
-产生的损失承担责任。适用法律不允许排除或限制的责任不受本条影响。
+To the extent permitted by applicable law, the System is provided as is. The
+rights holder gives no warranties, including warranties of merchantability,
+fitness for a particular purpose, continued maintenance, or non-infringement,
+and accepts no liability for losses arising from use of, or inability to use,
+the System. Liability that applicable law does not allow to be excluded or
+limited is unaffected.
 
-除适用法律不可排除的权利以及 GitHub 平台权利外，安装、运行、修改或
-以其他方式行使本许可授予的权限，应以接受并遵守本许可为前提。
+Except when exercising rights that applicable law does not allow to be excluded
+or the GitHub platform rights in section 4, installing, running, modifying, or
+otherwise exercising permissions under this license is subject to acceptance of
+and compliance with its terms.
