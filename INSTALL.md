@@ -2,7 +2,7 @@
 
 本说明用于帮助具备终端／文件／网络能力的 AI 助手，将 `huanianji/yuuu-san-design` 中的设计系统安装到 **Codex**。仓库地址：`https://github.com/huanianji/yuuu-san-design`。
 
-当前显示名为「雨伞设计」，旧称「华年集设计系统」。插件、GitHub 插件源与主 Skill 的技术标识为 `yuuu-san-design`。旧版用户先安装并验证新标识，再在 Codex 插件目录停用旧的雨伞设计入口。
+当前显示名为「雨伞设计」，旧称「华年集设计系统」。插件、GitHub 插件源与主 Skill 的技术标识为 `yuuu-san-design`。此前通过旧名安装的用户，先按下方说明迁移已有登记。
 
 只有在用户要求安装或更新本插件时，才执行会写入插件配置的步骤；用户仅要求阅读或评估时，提供说明即可。安装范围为 Codex 插件与必要的本地来源登记，不包含业务项目改造、其他插件清理或账号配置迁移。
 
@@ -27,7 +27,18 @@ codex plugin add --help
 
 ## 2. 下载并安装
 
-以下命令由 Codex 下载 Git 仓库、登记插件源并安装插件，无需手工填写路径：
+### 迁移旧版 CLI 安装
+
+如果 `codex plugin marketplace list --json` 显示同一 GitHub 仓库已经登记为 `yuuu-san`，CLI 会复用旧登记。已安装旧插件时，先执行第一条卸载它，再执行第二条移除旧登记。只有旧源登记时只需第二条。
+
+```sh
+codex plugin remove yuuu-san@yuuu-san
+codex plugin marketplace remove yuuu-san
+```
+
+### 安装当前版本
+
+首次安装或完成上述迁移后，运行以下命令登记插件源并安装：
 
 ```sh
 codex plugin marketplace add https://github.com/huanianji/yuuu-san-design.git --ref main --json

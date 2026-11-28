@@ -8,14 +8,14 @@
 
 ### 安装
 
-在支持插件的 Codex CLI 中运行以下命令。第一条登记 GitHub 上的插件源，第二条安装雨伞设计。
+首次安装时，在支持插件的 Codex CLI 中运行以下命令。第一条登记插件源，第二条安装雨伞设计。曾用短名 `yuuu-san` 安装的用户，请先按[旧版迁移说明](INSTALL.md#迁移旧版-cli-安装)移除旧登记。
 
 ```sh
 codex plugin marketplace add https://github.com/huanianji/yuuu-san-design.git --ref main
 codex plugin add yuuu-san-design@yuuu-san-design
 ```
 
-安装后打开一个新会话，直接描述界面需求，也可以点名 `$yuuu-san-design`。首次使用可运行 `$yuuu-san-design-setup` 检查 Python 和 Godot 环境。脚本需要 Python 3.9 或更高版本，运行 Godot 示例还需要本机引擎。旧版用户先确认新入口可用，再停用旧插件。离线安装和更新步骤见[安装指南](INSTALL.md)。
+安装后打开一个新会话，直接描述界面需求，也可以点名 `$yuuu-san-design`。首次使用可运行 `$yuuu-san-design-setup` 检查 Python 和 Godot 环境。脚本需要 Python 3.9 或更高版本，运行 Godot 示例还需要本机引擎。离线安装和更新步骤见[安装指南](INSTALL.md)。
 
 ### 可以怎样用
 
@@ -43,14 +43,14 @@ Yuuu-san Design is a Codex plugin for designing and reviewing product interfaces
 
 ### Install
 
-Run these commands in a version of the Codex CLI that supports plugins. The first registers the GitHub marketplace. The second installs the plugin.
+For a first installation, run these commands in a Codex CLI that supports plugins. If you previously installed the plugin as `yuuu-san`, first run `codex plugin remove yuuu-san@yuuu-san` and `codex plugin marketplace remove yuuu-san` to release the old registration for the same repository.
 
 ```sh
 codex plugin marketplace add https://github.com/huanianji/yuuu-san-design.git --ref main
 codex plugin add yuuu-san-design@yuuu-san-design
 ```
 
-Open a new Codex chat and describe the interface, or invoke `$yuuu-san-design` explicitly. On a new machine, `$yuuu-san-design-setup` can check Python and Godot availability. The scripts require Python 3.9 or later. Running the Godot examples also requires a local engine. If you used the previous plugin, verify the new entry before disabling the old one. For offline installation and updates, see the [installation guide (Chinese)](INSTALL.md).
+Open a new Codex chat and describe the interface, or invoke `$yuuu-san-design` explicitly. On a new machine, `$yuuu-san-design-setup` can check Python and Godot availability. The scripts require Python 3.9 or later. Running the Godot examples also requires a local engine. For offline installation and updates, see the [installation guide (Chinese)](INSTALL.md).
 
 ### Example requests
 
