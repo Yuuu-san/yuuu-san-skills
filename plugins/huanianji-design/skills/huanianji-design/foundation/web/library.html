@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN" data-profile="management" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>华年集 · 组件库</title><link rel="icon" href="data:,"><link id="tokens" rel="stylesheet"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="../components/web/inputs.css"><link rel="stylesheet" href="../components/web/dynamic-icon.css"><link rel="stylesheet" href="../components/web/collections.css"><link rel="stylesheet" href="library.css"><script type="module" src="library.js"></script></head>
+<body><div class="shell library">
+  <nav class="toolbar" aria-label="组件库设置">
+    <span id="source-status" role="status">正在读取共同源…</span>
+    <button id="mode"><span class="surface">切换深色</span></button>
+    <button id="style" aria-pressed="false"><span class="surface">字号 125%</span></button>
+    <button id="reduce" aria-pressed="false"><span class="surface">减少动态</span></button>
+    <button id="simulate-failure" aria-pressed="false"><span class="surface">模拟失败</span></button>
+  </nav>
+  <p id="design-error" role="alert" hidden></p>
+
+  <div class="library-layout">
+    <nav class="library-nav" aria-label="组件分组"><h2>组件分组</h2><ol id="group-links"></ol></nav>
+
+    <main id="groups" class="library-main" hidden>
+
+      <!-- 操作 -->
+      <section class="group" id="group-actions" data-group="actions" aria-labelledby="group-actions-title">
+        <header class="group-head"><h1 id="group-actions-title">操作</h1><p class="muted">一屏只留一个实心主操作；危险操作使用独立危险色，不与主操作同权。</p></header>
+        <div class="row" role="group" aria-label="按钮层级">
+          <button class="primary"><span class="surface">主操作</span></button>
+          <button><span class="surface">次操作</span></button>
+          <button disabled><span class="surface">不可用</span></button>
+          <button class="danger"><span class="surface">删除场次</span></button>
+        </div>
+        <div class="row" role="group" aria-label="图标按钮">
+          <button id="icon-liked" aria-pressed="false" aria-label="收藏（本地演示）"><span class="surface"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7 3c0 5-7 9.4-7 9.4Z"/></svg></span></button>
+          <button aria-label="提醒设置（本地演示）"><span class="surface"><span id="bell-icon"></span></span></button>
+        </div>
+        <div class="row" role="group" aria-label="按钮状态">
+          <button id="busy-action"><span class="surface">可重试操作</span></button>
+          <button aria-pressed="true"><span class="surface">已开启</span></button>
+          <span id="busy-result" class="muted" role="status">点按钮看处理中与失败重试。</span>
+        </div>
+        <div class="sample-notes muted">主操作、次操作、危险操作、不可用、处理中、持续开启。</div>
+      </section>
+
+      <!-- 选择 -->
+      <section class="group" id="group-selection" data-group="selection" aria-labelledby="group-selection-title">
+        <header class="group-head"><h1 id="group-selection-title">选择</h1><p class="muted">Tab、分段、单选与开关各自表达不同含义；开关用持续状态，不画待办对勾。</p></header>
+        <div class="sample-block">
+          <h2>Tab 与内容</h2>
+          <div class="tabs"><div class="tab-row" role="tablist" aria-label="场次阶段"><div class="plate" aria-hidden="true"></div><button id="tab-0"><span class="surface">开播前</span></button><button id="tab-1"><span class="surface">直播中</span></button><button id="tab-2"><span class="surface">结束后</span></button></div></div>
+          <section id="panel-0" class="tab-panel"><p class="muted">开播前：确认麦克风、画面与今晚的话题。</p></section>
+          <section id="panel-1" class="tab-panel"><p class="muted">直播中：关注互动与实时提醒。</p></section>
+          <section id="panel-2" class="tab-panel"><p class="muted">结束后：整理回放与数据。</p></section>
+        </div>
+        <div class="split">
+          <div class="sample-block">
+            <h2>下拉菜单</h2>
+            <div class="hj-menu-wrap">
+              <button id="menu-trigger" aria-pressed="false"><span class="surface">更多操作 <svg viewBox="0 0 16 16" width="16" height="16"><path d="m4 6 4 4 4-4"/></svg></span></button>
+              <div id="menu-list" class="hj-menu">
+                <p class="hj-menu-caption">场次</p>
+                <button class="hj-menu-item" data-value="open">打开详情</button>
+                <button class="hj-menu-item" data-value="copy">复制链接</button>
+                <div class="hj-menu-separator" role="separator"></div>
+                <button class="hj-menu-item" data-value="archive">归档</button>
+                <button class="hj-menu-item" data-value="delete" disabled>删除（无权限）</button>
+              </div>
+            </div>
+            <p id="menu-result" class="muted" role="status">尚未选择。</p>
+          </div>
+          <div class="sample-block">
+            <h2>下拉选择</h2>
+            <div class="hj-field"><span class="hj-field-label" id="status-label">开播状态</span>
+              <div id="status-select" class="hj-select">
+                <button class="hj-select-toggle" aria-labelledby="status-label"><span class="hj-select-value">全部</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+                <div id="status-select-list" class="hj-menu">
+                  <button class="hj-menu-item" data-value="all" aria-selected="true">全部</button>
+                  <button class="hj-menu-item" data-value="pending">待确认</button>
+                  <button class="hj-menu-item" data-value="live">直播中</button>
+                  <button class="hj-menu-item" data-value="upcoming">待开播</button>
+                </div>
+              </div>
+            </div>
+            <p id="select-result" class="muted" role="status">当前：全部</p>
+          </div>
+        </div>
+        <div class="split">
+          <div class="sample-block">
+            <h2>单选组</h2>
+            <div id="choice-group" class="hj-choice-group" aria-label="角色">
+              <button class="hj-choice" data-value="host">主播</button>
+              <button class="hj-choice" data-value="operator">运营</button>
+              <button class="hj-choice" data-value="viewer">观察者</button>
+            </div>
+            <p id="choice-result" class="muted" role="status"></p>
+          </div>
+          <div class="sample-block">
+            <h2>开关</h2>
+            <div class="stack">
+              <button id="switch-remind" class="hj-switch">开播前提醒</button>
+              <button id="switch-quiet" class="hj-switch">免打扰</button>
+            </div>
+            <p id="switch-result" class="muted" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 输入 -->
+      <section class="group" id="group-fields" data-group="fields" aria-labelledby="group-fields-title">
+        <header class="group-head"><h1 id="group-fields-title">输入</h1><p class="muted">标签、说明与错误共用一套纵向节奏；状态跟随真实结果。</p></header>
+        <div class="split">
+          <div class="sample-block">
+            <h2>文本与说明</h2>
+            <label class="hj-field"><span class="hj-field-label">开播备注</span><input id="field-note" class="hj-input" type="text" placeholder="例如：今晚先聊新歌" autocomplete="off"><span id="field-note-help" class="hj-field-help">只影响本窗口的演示，不发送到服务。</span></label>
+            <p id="field-note-message" class="hj-field-message" role="status"></p>
+            <button id="field-check"><span class="surface">校验备注</span></button>
+          </div>
+          <div class="sample-block">
+            <h2>长文本</h2>
+            <label class="hj-field"><span class="hj-field-label">直播大纲</span><textarea id="field-outline" class="hj-input hj-field-textarea" rows="4" placeholder="写下今晚的三段内容…"></textarea><span id="field-outline-count" class="hj-field-help">0 / 200</span></label>
+          </div>
+        </div>
+        <div class="split">
+          <div class="sample-block">
+            <h2>搜索与组合框</h2>
+            <div class="hj-field"><label class="hj-field-label" for="combo-input">搜索主播</label>
+              <span class="hj-combobox">
+                <input id="combo-input" class="hj-input" type="text" placeholder="输入名字开始筛选" aria-describedby="combo-result">
+                <div id="combo-list" class="hj-menu">
+                  <button class="hj-menu-item" data-value="linxi">林溪</button>
+                  <button class="hj-menu-item" data-value="tangli">棠梨</button>
+                  <button class="hj-menu-item" data-value="qianyu">千羽</button>
+                  <button class="hj-menu-item" data-value="xiaocheng">小澄</button>
+                </div>
+              </span>
+            </div>
+            <p id="combo-result" class="muted" role="status">尚未选择。</p>
+          </div>
+          <div class="sample-block">
+            <h2>验证码</h2>
+            <div id="otp" aria-label="六位验证码"></div>
+            <p id="otp-message" class="hj-field-message" role="status"></p>
+            <div class="row"><button id="otp-verify"><span class="surface">本地验证</span></button><button id="otp-clear"><span class="surface">清空</span></button></div>
+          </div>
+        </div>
+        <div class="sample-block">
+          <h2>滑块</h2>
+          <div class="hj-slider">
+            <div class="hj-slider-head"><label for="slider-zoom">缩放</label><output id="slider-zoom-value">100%</output></div>
+            <input id="slider-zoom" type="range" min="50" max="140" value="100">
+          </div>
+        </div>
+        <div class="sample-block">
+          <h2>勾选（待办与核对）</h2>
+          <div class="hj-checks" role="group" aria-label="开播准备">
+            <button class="hj-check" aria-pressed="true" data-check="mic">麦克风与音量已确认</button>
+            <button class="hj-check" aria-pressed="false" data-check="cover">封面与标题已上传</button>
+            <button class="hj-check" aria-pressed="false" data-check="music">开场曲已就位</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 展示 -->
+      <section class="group" id="group-display" data-group="display" aria-labelledby="group-display-title">
+        <header class="group-head"><h1 id="group-display-title">展示</h1><p class="muted">标签、头像、统计与卡片；同类角色保持同一强调方式。</p></header>
+        <div class="sample-block">
+          <h2>标签与徽标</h2>
+          <div class="hj-tags">
+            <span class="hj-tag">默认</span>
+            <span class="hj-tag" data-tone="accent">强调</span>
+            <span class="hj-tag" data-tone="success">已准备</span>
+            <span class="hj-tag" data-tone="warning">待确认</span>
+            <span class="hj-tag" data-tone="error">有问题</span>
+            <span class="hj-tag">可移除<button class="hj-tag-close" aria-label="移除标签">×</button></span>
+          </div>
+        </div>
+        <div class="split">
+          <div class="sample-block">
+            <h2>身份行</h2>
+            <div class="hj-identity"><span class="hj-avatar" data-shape="circle">林溪</span><span class="hj-identity-text"><span class="hj-identity-name">林溪</span><span class="muted">19:30—22:00 · 待确认</span></span></div>
+            <div class="hj-identity"><span class="hj-avatar" data-size="large">棠梨</span><span class="hj-identity-text"><span class="hj-identity-name">棠梨</span><span class="muted">22:00—00:30 · 直播中</span></span></div>
+          </div>
+          <div class="sample-block">
+            <h2>统计</h2>
+            <div class="hj-stats">
+              <div class="hj-stat"><span class="hj-stat-value">6</span><span class="hj-stat-label">今晚场次</span></div>
+              <div class="hj-stat"><span class="hj-stat-value">2</span><span class="hj-stat-label">待确认</span></div>
+              <div class="hj-stat"><span class="hj-stat-value">96.5%</span><span class="hj-stat-label">准时率</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="split">
+          <div class="hj-card"><div class="hj-card-head"><h3>卡片</h3><span class="hj-tag" data-tone="accent">本周</span></div><p class="muted">卡片用抬起阴影与面差分层，不再靠加框。</p></div>
+          <div class="sample-block">
+            <h2>列表</h2>
+            <div class="hj-list" role="listbox" aria-label="近期场次">
+              <button class="hj-list-item" aria-selected="true">新歌推荐 · 19:30</button>
+              <button class="hj-list-item" aria-selected="false">深夜闲聊 · 22:00</button>
+              <button class="hj-list-item" aria-selected="false">周末歌友会 · 周六</button>
+            </div>
+          </div>
+        </div>
+        <div class="sample-block">
+          <h2>面包屑与分页</h2>
+          <nav class="hj-breadcrumb" aria-label="位置"><a href="#group-display">工作台</a><span class="hj-breadcrumb-separator">/</span><a href="#group-display">主播</a><span class="hj-breadcrumb-separator">/</span><span aria-current="page">林溪</span></nav>
+          <div class="hj-pagination" aria-label="分页">
+            <button class="hj-page" disabled aria-label="上一页">‹</button>
+            <button class="hj-page" aria-current="page">1</button>
+            <button class="hj-page">2</button>
+            <button class="hj-page">3</button>
+            <button class="hj-page" aria-label="下一页">›</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 结构 -->
+      <section class="group" id="group-structure" data-group="structure" aria-labelledby="group-structure-title">
+        <header class="group-head"><h1 id="group-structure-title">数据与结构</h1><p class="muted">表格承担比较，描述列表承担字段，步骤条承担顺序；三者都不靠加边框区分。</p></header>
+        <div class="sample-block">
+          <h2>表格与排序</h2>
+          <div class="hj-table-wrap">
+            <table id="session-table" class="hj-table">
+              <caption class="sr-only">本周直播场次</caption>
+              <thead><tr>
+                <th data-sort="name" aria-sort="ascending"><button class="hj-table-sort">场次<span class="hj-sort-mark" aria-hidden="true"></span></button></th>
+                <th data-sort="time"><button class="hj-table-sort">时间<span class="hj-sort-mark" aria-hidden="true"></span></button></th>
+                <th data-sort="status"><button class="hj-table-sort">状态<span class="hj-sort-mark" aria-hidden="true"></span></button></th>
+                <th data-align="end" data-sort="duration"><button class="hj-table-sort">时长<span class="hj-sort-mark" aria-hidden="true"></span></button></th>
+              </tr></thead>
+              <tbody>
+                <tr data-selected="true"><td>新歌推荐</td><td>19:30</td><td><span class="hj-tag" data-tone="accent">待确认</span></td><td data-align="end">2 小时 30 分</td></tr>
+                <tr><td>深夜闲聊</td><td>22:00</td><td><span class="hj-tag" data-tone="success">直播中</span></td><td data-align="end">1 小时 45 分</td></tr>
+                <tr><td>周末歌友会</td><td>周六 20:00</td><td><span class="hj-tag">未开始</span></td><td data-align="end">3 小时</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="sort-result" class="muted" role="status">已按场次升序排列（本地演示）。</p>
+        </div>
+        <div class="split">
+          <div class="sample-block">
+            <h2>描述列表</h2>
+            <dl class="hj-desc">
+              <div><dt>主播</dt><dd>林溪</dd></div>
+              <div><dt>时段</dt><dd>19:30—22:00</dd></div>
+              <div><dt>话题</dt><dd>新歌与翻唱</dd></div>
+              <div><dt>负责人</dt><dd>运营 · 千羽</dd></div>
+            </dl>
+          </div>
+          <div class="sample-block">
+            <h2>步骤条</h2>
+            <ol id="steps" class="hj-steps">
+              <li class="hj-step">填写基本信息</li>
+              <li class="hj-step-separator" aria-hidden="true"></li>
+              <li class="hj-step">上传封面</li>
+              <li class="hj-step-separator" aria-hidden="true"></li>
+              <li class="hj-step">确认并提交</li>
+            </ol>
+            <div class="row"><button id="steps-next"><span class="surface">下一步</span></button><button id="steps-reset"><span class="surface">回到第一步</span></button></div>
+          </div>
+        </div>
+        <div class="split">
+          <div class="sample-block">
+            <h2>侧栏导航</h2>
+            <nav class="hj-sidenav" aria-label="设置分区">
+              <p class="hj-sidenav-title">工作台</p>
+              <a class="hj-sidenav-link" href="#group-structure" aria-current="page">今晚场次</a>
+              <a class="hj-sidenav-link" href="#group-structure">主播管理</a>
+              <a class="hj-sidenav-link" href="#group-structure">素材库</a>
+              <p class="hj-sidenav-title">账号</p>
+              <a class="hj-sidenav-link" href="#group-structure">账号中心 <span class="hj-badge">2</span></a>
+              <a class="hj-sidenav-link" href="#group-structure">提醒设置</a>
+            </nav>
+          </div>
+          <div class="sample-block">
+            <h2>工具条与手风琴</h2>
+            <div class="hj-toolbar" role="toolbar" aria-label="列表操作">
+              <button><span class="surface">新建</span></button>
+              <button><span class="surface">导出</span></button>
+              <span class="hj-toolbar-spacer"></span>
+              <span class="muted">已选 1 项</span>
+            </div>
+            <div class="hj-accordion" id="accordion">
+              <div class="hj-accordion-item">
+                <button class="hj-accordion-trigger" aria-expanded="true">直播须知<svg viewBox="0 0 16 16" width="16" height="16"><path d="m4 6 4 4 4-4"/></svg></button>
+                <div class="hj-accordion-region"><div class="hj-accordion-inner"><p>开播前十分钟确认麦克风与画面，回复一次提醒。</p></div></div>
+              </div>
+              <div class="hj-accordion-item">
+                <button class="hj-accordion-trigger" aria-expanded="false">回放规则<svg viewBox="0 0 16 16" width="16" height="16"><path d="m4 6 4 4 4-4"/></svg></button>
+                <div class="hj-accordion-region"><div class="hj-accordion-inner"><p>回放于结束后两小时开放，保留七天。</p></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 浮层与流程 -->
+      <section class="group" id="group-overlays" data-group="overlays" aria-labelledby="group-overlays-title">
+        <header class="group-head"><h1 id="group-overlays-title">浮层与流程</h1><p class="muted">气泡做轻量编辑，抽屉做补充信息，对话框只留给必须打断的确认。</p></header>
+        <div class="row" role="group" aria-label="浮层入口">
+          <div class="hj-popover-wrap">
+            <button id="popover-trigger" aria-expanded="false"><span class="surface">改提醒时间</span></button>
+            <div id="popover" class="hj-popover" role="dialog" aria-label="提醒时间">
+              <strong>开播前提醒</strong>
+              <label class="hj-field"><span class="hj-field-label">提前多少分钟</span><span class="hj-number"><button type="button" data-step="-1" aria-label="减少">−</button><input id="popover-minutes" type="number" value="10" min="0" max="60" step="5" aria-label="提前分钟数"><button type="button" data-step="1" aria-label="增加">+</button></span></label>
+              <div class="row"><button id="popover-save" class="primary"><span class="surface">保存</span></button><button id="popover-cancel"><span class="surface">取消</span></button></div>
+            </div>
+          </div>
+          <button id="open-drawer"><span class="surface">打开抽屉</span></button>
+          <button id="open-sheet-dialog"><span class="surface">打开对话框</span></button>
+        </div>
+        <p id="overlay-result" class="muted" role="status">尚未调整提醒。</p>
+        <div class="sample-block">
+          <h2>搜索、密码与数字</h2>
+          <div class="split">
+            <div class="hj-field"><label class="hj-field-label" for="search-input">搜索场次</label>
+              <span class="hj-search">
+                <input id="search-input" class="hj-input" type="search" placeholder="输入场次名称" aria-describedby="search-result">
+                <button id="search-clear" class="hj-search-clear" aria-label="清空搜索" hidden>×</button>
+                <div id="search-list" class="hj-menu">
+                  <button class="hj-menu-item" data-value="新歌推荐">新歌推荐</button>
+                  <button class="hj-menu-item" data-value="深夜闲聊">深夜闲聊</button>
+                  <button class="hj-menu-item" data-value="周末歌友会">周末歌友会</button>
+                </div>
+              </span>
+            </div>
+            <label class="hj-field"><span class="hj-field-label">登录密码</span>
+              <span class="hj-password"><input id="password-input" class="hj-input" type="password" value="huaniangji2026" autocomplete="off"><button id="password-toggle" class="hj-password-toggle" aria-pressed="false" aria-label="显示密码"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span>
+            </label>
+          </div>
+          <p id="search-result" class="muted" role="status">输入后实时筛选。</p>
+        </div>
+        <div class="split">
+          <div class="sample-block">
+            <h2>上传</h2>
+            <div class="hj-upload">
+              <div id="file-drop" class="hj-file-drop" tabindex="0" role="button" aria-controls="file-input"><strong>选择或拖入封面</strong><span>PNG 或 JPG，不超过 5 MB</span></div>
+              <input id="file-input" type="file" multiple hidden>
+              <ul id="file-list" class="hj-file-list" aria-live="polite"></ul>
+            </div>
+          </div>
+          <div class="sample-block">
+            <h2>标签输入</h2>
+            <div id="tag-input" class="hj-tag-input">
+              <span class="hj-tag" data-value="翻唱">翻唱<button class="hj-tag-close" aria-label="移除 翻唱">×</button></span>
+              <span class="hj-tag" data-value="新歌">新歌<button class="hj-tag-close" aria-label="移除 新歌">×</button></span>
+              <input id="tag-field" type="text" placeholder="回车添加标签" aria-label="添加标签">
+            </div>
+            <p id="tag-result" class="muted" role="status">已选：翻唱、新歌</p>
+          </div>
+        </div>
+        <div class="sample-block">
+          <h2>徽标、状态点与加载</h2>
+          <div class="row" style="row-gap:var(--hj-space-label)">
+            <span class="hj-badge">12</span>
+            <span class="hj-badge" data-tone="error">3</span>
+            <span class="row"><span class="hj-dot" data-tone="success"></span>已准备</span>
+            <span class="row"><span class="hj-dot" data-tone="warning"></span>待确认</span>
+            <span class="row"><span class="hj-dot" data-tone="error"></span>有问题</span>
+            <span class="hj-spinner" role="img" aria-label="正在加载"></span>
+            <span class="muted">加载中</span>
+          </div>
+        </div>
+        <div class="split">
+          <div class="sample-block">
+            <h2>头像组与分割按钮</h2>
+            <div class="row">
+              <span class="hj-avatar-group"><span class="hj-avatar" data-shape="circle">林溪</span><span class="hj-avatar">棠梨</span><span class="hj-avatar">千羽</span><span class="hj-avatar-group-more">+4</span></span>
+            </div>
+            <div class="hj-split-button">
+              <button class="primary"><span class="surface">开始直播</span></button>
+              <button class="primary" aria-label="更多开播选项"><span class="surface"><svg viewBox="0 0 16 16" width="16" height="16"><path d="m4 6 4 4 4-4"/></svg></span></button>
+            </div>
+          </div>
+          <div class="sample-block">
+            <h2>链接与键帽</h2>
+            <p class="row">按 <kbd class="hj-kbd">⌘</kbd><kbd class="hj-kbd">K</kbd> 打开快捷入口，或用 <button id="link-action" class="hj-link">邀请协作者</button>。</p>
+            <p id="link-result" class="muted" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 反馈 -->
+      <section class="group" id="group-feedback" data-group="feedback" aria-labelledby="group-feedback-title">
+        <header class="group-head"><h1 id="group-feedback-title">反馈</h1><p class="muted">对话框、提示、通知、进度、骨架与空状态；不确定进度不伪造百分比。</p></header>
+        <div class="row" role="group" aria-label="浮层样例">
+          <button id="open-dialog" class="primary"><span class="surface">打开对话框</span></button>
+          <button id="show-tooltip"><span class="surface">看提示</span></button>
+          <button id="push-toast"><span class="surface">显示通知</span></button>
+        </div>
+        <div class="sample-block">
+          <h2>进度</h2>
+          <div class="hj-slider">
+            <div class="hj-slider-head"><span>已知进度</span><output id="progress-value">42%</output></div>
+            <div id="progress-known"></div>
+          </div>
+          <div class="hj-slider">
+            <div class="hj-slider-head"><span>未知进度</span><span class="muted">准备中…</span></div>
+            <div id="progress-unknown"></div>
+          </div>
+        </div>
+        <div class="sample-block">
+          <h2>内联提示</h2>
+          <div class="stack">
+            <div class="hj-alert"><strong>保存失败</strong>备注已保留，可以直接重试。</div>
+            <div class="hj-alert" data-tone="warning"><strong>待确认</strong>这场还差一份封面。</div>
+            <div class="hj-alert" data-tone="success"><strong>已准备</strong>三项准备都已完成。</div>
+            <div class="hj-alert" data-tone="error"><strong>验证码不匹配</strong>请检查后重新输入。</div>
+          </div>
+        </div>
+        <div class="split">
+          <div class="sample-block">
+            <h2>骨架屏</h2>
+            <div class="stack"><div class="hj-skeleton skeleton-line"></div><div class="hj-skeleton skeleton-line short"></div><div class="hj-skeleton skeleton-block"></div></div>
+          </div>
+          <div class="sample-block">
+            <h2>空状态</h2>
+            <div class="hj-empty"><strong>这里还没有场次</strong><span>新建一场后，准备事项会出现在这里。</span><button><span class="surface">新建场次</span></button></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast-stack" class="hj-toast-stack" aria-live="polite"></div>
+
+  <dialog id="dialog" class="hj-dialog" aria-labelledby="dialog-title">
+    <div class="hj-dialog-head"><h2 id="dialog-title">删除这场直播？</h2><button id="dialog-close" aria-label="关闭"><span class="surface"><svg viewBox="0 0 16 16" width="16" height="16"><path d="m4 4 8 8M12 4l-8 8"/></svg></span></button></div>
+    <div class="hj-dialog-body"><p class="muted">回放与数据会一并移除，此操作不可撤销。</p></div>
+    <div class="hj-dialog-actions"><button id="dialog-cancel"><span class="surface">取消</span></button><button id="dialog-confirm" class="danger"><span class="surface">确认删除</span></button></div>
+  </dialog>
+
+  <dialog id="drawer" class="hj-drawer" aria-labelledby="drawer-title">
+    <div class="hj-dialog-head"><h2 id="drawer-title">场次详情</h2><button id="drawer-close" aria-label="关闭"><span class="surface"><svg viewBox="0 0 16 16" width="16" height="16"><path d="m4 4 8 8M12 4l-8 8"/></svg></span></button></div>
+    <dl class="hj-desc">
+      <div><dt>主播</dt><dd>林溪</dd></div>
+      <div><dt>时段</dt><dd>19:30—22:00</dd></div>
+      <div><dt>话题</dt><dd>新歌与翻唱</dd></div>
+    </dl>
+    <p class="muted">抽屉用于补充信息，保留背后的列表上下文。</p>
+    <div class="hj-dialog-actions"><button id="drawer-done"><span class="surface">知道了</span></button></div>
+  </dialog>
+
+  <footer class="muted library-footer"><span>华年集出品</span><span id="build-stamp"></span></footer>
+</div>
+</body></html>

@@ -16,47 +16,93 @@
     "frame": 24,
     "scene": 18,
     "group": 16,
+    "section": 40,
+    "label": 8,
+    "control_height": 40,
+    "control_height_small": 32,
     "tight": 8,
     "code_cell": 60,
-    "code_gap": 10
+    "code_gap": 10,
+    "overlay_offset": 6
   },
   "shape": {
     "panel": [
       32,
-      52,
+      44,
       32,
       32
     ],
     "frame": [
-      24,
-      38,
-      24,
-      24
+      22,
+      30,
+      22,
+      22
     ],
     "button": [
-      14,
-      26,
-      14,
-      14
+      12,
+      20,
+      12,
+      12
+    ],
+    "control": [
+      10,
+      16,
+      10,
+      10
+    ],
+    "compact": [
+      8,
+      12,
+      8,
+      8
+    ],
+    "split-start": [
+      10,
+      0,
+      0,
+      10
+    ],
+    "split-end": [
+      0,
+      16,
+      10,
+      0
     ],
     "small": [
       10,
-      18,
+      10,
       10,
       10
     ],
     "micro": [
       7,
-      11,
+      7,
       7,
       7
     ],
     "check": [
       8,
-      12,
+      8,
       8,
       8
     ]
+  },
+  "elevation": {
+    "raised": {
+      "offset_y": 1,
+      "blur": 2,
+      "alpha": 0.05
+    },
+    "float": {
+      "offset_y": 10,
+      "blur": 30,
+      "alpha": 0.08
+    },
+    "overlay": {
+      "offset_y": 16,
+      "blur": 48,
+      "alpha": 0.12
+    }
   },
   "optical": {
     "bell_x": -1.0,
@@ -118,12 +164,28 @@
       1
     ],
     "input_enter_ratio": 0.65,
-    "input_error_distance": 4
+    "input_error_distance": 4,
+    "overlay_seconds": 0.2,
+    "tooltip_seconds": 0.3,
+    "toast_seconds": 0.24,
+    "progress_seconds": 1.4,
+    "overlay_lift": 6,
+    "overlay_scale": 0.97
+  },
+  "focus": {
+    "width": 2,
+    "offset": 3
+  },
+  "layer": {
+    "raised": 10,
+    "sticky": 20,
+    "overlay": 40,
+    "toast": 50
   },
   "light": {
-    "page": "#f2f2f3",
+    "page": "#e7e7ea",
     "paper": "#ffffff",
-    "soft": "#f5f5f6",
+    "soft": "#f2f2f5",
     "ink": "#27272b",
     "muted": "#62626b",
     "line": "#d4d4dc",
@@ -133,9 +195,9 @@
     "error": "#b43e4b"
   },
   "dark": {
-    "page": "#19191c",
-    "paper": "#252528",
-    "soft": "#303034",
+    "page": "#121215",
+    "paper": "#2a2a2e",
+    "soft": "#34343a",
     "ink": "#eeeef2",
     "muted": "#bcbcc5",
     "line": "#585862",
@@ -149,28 +211,36 @@
       "light": {
         "accent": "#4b60c4",
         "wash": "#ecf0ff",
-        "action": "#303a61",
-        "action_ink": "#ffffff"
+        "action": "#3f4fa8",
+        "action_ink": "#ffffff",
+        "danger": "#a6333f",
+        "danger_ink": "#ffffff"
       },
       "dark": {
         "accent": "#c3cdff",
         "wash": "#3b4468",
-        "action": "#c4ceff",
-        "action_ink": "#252d48"
+        "action": "#b6c2ff",
+        "action_ink": "#1f2545",
+        "danger": "#d8565f",
+        "danger_ink": "#1a1113"
       }
     },
     "jade": {
       "light": {
         "accent": "#256f5a",
         "wash": "#e8f4ef",
-        "action": "#285e50",
-        "action_ink": "#ffffff"
+        "action": "#1f5d4a",
+        "action_ink": "#ffffff",
+        "danger": "#a6333f",
+        "danger_ink": "#ffffff"
       },
       "dark": {
         "accent": "#a4e1cc",
         "wash": "#304c43",
-        "action": "#a4e1cc",
-        "action_ink": "#203a30"
+        "action": "#8ad4ba",
+        "action_ink": "#123028",
+        "danger": "#e5737c",
+        "danger_ink": "#221114"
       }
     }
   },
