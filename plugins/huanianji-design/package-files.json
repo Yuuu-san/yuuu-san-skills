@@ -1,13 +1,13 @@
 {
   "name": "huanianji-design",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "files": {
-    ".codex-plugin/plugin.json": "ab06911b554319ce8264c188130b926bf587d413101731efd5f1a6d3aacdaf3d",
+    ".codex-plugin/plugin.json": "02a758d0bc41742b11ded5fcded766e4b3040495cbc20d1dc8ef8185a1b6c2b1",
     "LICENSE": "28ce5ec971b69e5d67ce3fb7db77afe7bf86eed2a0295ed87ba003744bb06efe",
     "THIRD_PARTY_NOTICES.md": "fa89b15a82efe9d40ba0a7f0edb01d1a80cbc54a0f79c58a53b95b59eb764bd5",
     "assets/icon.svg": "a0eb3b646b06f03559d7f3aa46a5bc554ac276f807876f472d168b7ffe7ef7cb",
-    "plugin.json": "e10928cd80d96eafb52c540988590a39b27aefad2f1d0d315485ec1406752eb6",
-    "skills/huanianji-design/SKILL.md": "db1ca7707c04c3eda4eb27a2c7668e6f2eef2128287c7ae5b2566da6b92ef2cb",
+    "plugin.json": "96482b58d4c69578faf2d9a76bcd488fd3acae5d3909672d17a56a513bcaa873",
+    "skills/huanianji-design/SKILL.md": "6e329e1b7820bb7dbab5f8da8c9639e6c6b918df22f790dc4054ea0104ecba7b",
     "skills/huanianji-design/agents/openai.yaml": "7aec539afedb9d76bdba22ed97dce747235246849420d57c0e66e6e1dc8ea447",
     "skills/huanianji-design/examples/lumina-workspace/keyframe_button.gd": "cc72ec462f131eb1bbfce572e1bca84942b8635006c5ef815d08cd754b3f9d3a",
     "skills/huanianji-design/examples/lumina-workspace/motion.json": "0f3978a686baa96f7fc3a80e85018288165b04524e0c521c485e55f202aa2a9a",
@@ -212,7 +212,7 @@
     "skills/huanianji-design/references/platforms/godot.md": "305378c9bb8b54194d05eb6f6d34f5616433587382bf79f04f4143edd8488de1",
     "skills/huanianji-design/references/platforms/web.md": "ae3425fdb29f0b79ecf461b7d58b0b7720a5358a7ceb31f9a3473497a9e560c4",
     "skills/huanianji-design/references/project-record.md": "4a4d98c883f8b7309576f630ff041e0d5f718b31e1ed02c208be2651a9d8e3d1",
-    "skills/huanianji-design/references/resources.json": "0a957e659fe731774d19cb59d60ca39ae8d36961d7b7ed578f758896ab2fc28d",
+    "skills/huanianji-design/references/resources.json": "64b1930a63cf09f5376efd2f28f9a6cbe32011dc8d9fe330055d204b008f6839",
     "skills/huanianji-design/references/runtime-status.md": "73e8d5f5a5e4dbdceeebd362ad4faf3b2b5c633c5a1c1951e2e3cf0a6340890d",
     "skills/huanianji-design/references/shared-foundation.md": "f1966f95f9b7e0d6e2c98512cb94153898f35abd011f809382b598428b91b2df",
     "skills/huanianji-design/references/visual-baselines/creator-dark.png": "840c1306eff2d4de63695afeeb2b661183487369e13790fe967c712bfbbc1f56",
@@ -228,6 +228,6 @@
     "skills/huanianji-design/scripts/portable.py": "b7e49beb8dffdf9d4946ccd525fc1fde09c15b17ce8f8aa1a0ac9b78c70fa7c9",
     "skills/huanianji-design/scripts/test_compare_interactions.py": "092edfaef670de6259be4683aa79c5b92ac31e8c9f2bab9f5f75dc4bbf1a558a",
     "skills/huanianji-design/templates/PROJECT-DESIGN.md": "73739253ed69996a922b372c3f2e6c44c948bf77add79bab8129355f7ecaa13f",
-    "skills/huanianji-setup/SKILL.md": "dcbfc53b5454ec2528393577c573a46741d259410c450fb2f37b0b2c96dcceb2"
+    "skills/huanianji-setup/SKILL.md": "e2b8f9b42941bd0f92a3c2311d27403521fb063fd5fe1ef19a563eec9c79701f"
   }
 }

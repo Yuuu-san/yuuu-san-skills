@@ -1,5 +1,5 @@
 {
-  "phase": "portable-plugin-0.1.1-target-environment-verification-required",
+  "phase": "portable-plugin-0.1.2-target-environment-verification-required",
   "resources": [
     {
       "id": "common-rules",
