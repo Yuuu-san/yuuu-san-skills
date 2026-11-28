@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "huanianji-design",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "雨伞设计：产品改版、参考复现、Web/Godot 实现与实际画面检查。",
   "author": {
     "name": "华年集"
