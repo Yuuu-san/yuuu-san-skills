@@ -14,7 +14,7 @@ PACKAGE = Path(__file__).resolve().parent
 PLUGIN = PACKAGE/'plugins/huanianji-design'
 NAME = 'huanianji-design'
 # 需要按 LF 归一后再校验的文本类型；二进制（字体、图片）保持原字节。
-TEXT_SUFFIXES = {'.md','.json','.py','.js','.mjs','.css','.html','.gd','.uid','.tscn','.tres','.godot','.svg','.txt','.yaml','.yml','.sh','.cfg'} | {''}
+TEXT_SUFFIXES = {'.md','.json','.py','.js','.mjs','.css','.html','.gd','.uid','.tscn','.tres','.godot','.svg','.txt','.yaml','.yml','.sh','.cfg','.cmd','.toml'} | {''}
 
 
 def read(path):

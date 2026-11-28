@@ -26,20 +26,29 @@ def require_project_directory(project):
         raise ValueError("目标项目路径不是目录，请核对 --project 路径。")
 
 
-def context(project):
+def record_context(project):
+    existing = records(project)
+    return {
+        "project_record": str(existing[0] if existing else project / RECORD_NAMES[0]),
+        "project_record_exists": bool(existing),
+        "other_record_candidates": [str(path) for path in existing[1:]],
+    }
+
+
+def context(project, record_only=False):
     require_project_directory(project)
+    record = record_context(project)
+    if record_only:
+        return record
     registry = read_registry()
     entries = []
     for entry in registry["resources"]:
         path = ROOT / entry["path"]
         entries.append({**entry, "path": str(path), "resolved_path": str(path.resolve()), "exists": path.is_file()})
-    existing = records(project)
     return {
         "skill_root": str(ROOT), "phase": registry["phase"], "project": str(project), "project_exists": True,
-        "project_record": str(existing[0] if existing else project / RECORD_NAMES[0]),
-        "project_record_exists": bool(existing),
+        **record,
         "record_names_checked": list(RECORD_NAMES),
-        "other_record_candidates": [str(path) for path in existing[1:]],
         "resources": entries, "capabilities": registry["capabilities"],
     }
 
@@ -84,6 +93,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     current = commands.add_parser("context", help="只读列出本次任务的资料入口")
     current.add_argument("--project", type=Path, required=True)
+    current.add_argument("--record-only", action="store_true", help="仅返回已有档案及其他候选")
     commands.add_parser("check", help="检查资源是否存在并记录摘要")
     create = commands.add_parser("init-record", help="仅为尚无档案的项目写入模板")
     create.add_argument("--project", type=Path, required=True)
@@ -94,7 +104,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "context":
-            result = context(args.project.expanduser().resolve())
+            result = context(args.project.expanduser().resolve(), args.record_only)
         elif args.command == "check":
             result = check()
         elif args.command == "init-record":

@@ -13,7 +13,7 @@ Web入口：`foundation/web/fragments.html`。Godot入口：`foundation/sample/f
 
 ## AI 从入口到实际修改
 
-1. 在Skill源目录用 `python3 scripts/kit.py context --project <foundation或实际产品绝对路径>` 定位已存在档案；读取当前决定与本次相关资源。`context`不负责自动选择组件。
+1. 在Skill源目录用 `python3 scripts/kit.py context --record-only --project <foundation或实际产品绝对路径>` 定位已存在档案；读取当前决定与本次相关资源。`context`不负责自动选择组件。
 2. 新产品先走方向方法；已有产品沿用档案。当前两类布局、密度、字号和A来自已认可基准，强调色不承担家族识别验收。
 3. 按所需交互读取公共实现。按钮/Tab/展开见`components-first-batch.md`；普通输入/验证码见`components-inputs.md`；图标见`components-dynamic-icons.md`。共同参数见`shared-foundation.md`。不复制片段里的业务数据或演示失败开关到真实产品。
 4. Web组织层在`foundation/web/fragments.js`，布局在同名HTML/CSS；Godot组织层在`foundation/adapters/godot/fragments.gd`，场景由`create_fragments.py`生成。改布局源而非手改生成场景；只改行为不需要虚构新的token构建。
