@@ -186,6 +186,18 @@
       "purpose": "普通备注与独立验证码；Godot对应sample/inputs.tscn；本地保存/验证模拟、浅深、放大、只读、禁用、失败重试"
     },
     {
+      "id": "public-library",
+      "path": "references/components-library.md",
+      "state": "usable-web-godot-not-implemented",
+      "purpose": "菜单、组合框、开关、单选、表格、步骤、手风琴、气泡、对话框、抽屉、提示、通知、进度、搜索、密码、数字、上传、标签输入等组件族的公共实现与状态约定；本机 Web 自检 30 项通过，Godot 端未实现"
+    },
+    {
+      "id": "public-library-lab",
+      "path": "foundation/web/library.html",
+      "state": "actual-public-library-consumer",
+      "purpose": "七个分组一次展示全部组件；本地演示，不接服务；可在浅深、125% 字号与减少动态下逐屏核对"
+    },
+    {
       "id": "phase3-inputs-evidence",
       "path": "references/packaged-status.md",
       "state": "user-accepted-current-local-sample-ime-pending",
@@ -241,7 +253,7 @@
     "final_brand_identity": "existing-logos-parent-logo-excluded-from-software",
     "final_font_and_motion_parameters": "local-baseline-accepted-revisable-not-universal",
     "theme_tokens": "initial-shared-source-and-platform-mapping",
-    "web_component_package": "buttons-tabs-disclosure-inputs-code-dynamic-icons-usable-local",
+    "web_component_package": "buttons-tabs-disclosure-inputs-code-dynamic-icons-collections-usable-local",
     "godot_component_package": "native-buttons-tabs-disclosure-inputs-code-dynamic-icons-usable-local",
     "godot_theme_comparison": "verified-macos-experiment-only",
     "ios_adapter": "not-implemented",

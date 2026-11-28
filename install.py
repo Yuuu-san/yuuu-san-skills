@@ -13,10 +13,21 @@ from pathlib import Path
 PACKAGE = Path(__file__).resolve().parent
 PLUGIN = PACKAGE/'plugins/huanianji-design'
 NAME = 'huanianji-design'
+# 需要按 LF 归一后再校验的文本类型；二进制（字体、图片）保持原字节。
+TEXT_SUFFIXES = {'.md','.json','.py','.js','.mjs','.css','.html','.gd','.uid','.tscn','.tres','.godot','.svg','.txt','.yaml','.yml','.sh','.cfg'} | {''}
 
 
 def read(path):
     return json.loads(path.read_text(encoding='utf-8'))
+
+
+def file_digest(path):
+    # 文本文件按 LF 归一：仓库里存的是 LF，Windows 检出会被转成 CRLF，
+    # 直接比对字节会让同一份内容在不同平台得出不同校验和。
+    raw = path.read_bytes()
+    if path.suffix.lower() in TEXT_SUFFIXES:
+        raw = raw.replace(b'\r\n', b'\n')
+    return hashlib.sha256(raw).hexdigest()
 
 
 def write_json(path, data):
@@ -31,14 +42,16 @@ def verify(root):
     for path in root.rglob('*'):
         relative = path.relative_to(root)
         if path.is_symlink(): raise ValueError('插件包含符号链接：'+str(relative))
+        # 引擎与解释器现场生成的缓存不参与校验：.import 里记的是本机缓存路径。
         if any(part in {'.godot','__pycache__'} for part in relative.parts):continue
+        if path.suffix=='.import':continue
         if path.is_file() and relative.as_posix() not in receipt['files'] and relative.as_posix()!='package-files.json':
             raise ValueError('插件包含未登记的文件：'+str(relative))
     for name, expected in receipt['files'].items():
         path = root/name
         if not path.resolve().is_relative_to(root.resolve()) or path.is_symlink() or not path.is_file():
             raise ValueError('包内文件缺失、链接或路径越界：'+name)
-        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+        if file_digest(path) != expected:
             raise ValueError('包内文件校验失败：'+name)
     return hashlib.sha256((root/'package-files.json').read_bytes()).hexdigest()
 
@@ -83,7 +96,8 @@ def install(home, dry_run=False):
     if not destination.exists():
         destination.parent.mkdir(parents=True, exist_ok=True)
         stage = destination.with_name(version+'.pending-'+uuid.uuid4().hex)
-        shutil.copytree(PLUGIN,stage)
+        # 跳过引擎缓存，否则会把写有本机路径的 .import 复制进发布目录。
+        shutil.copytree(PLUGIN,stage,ignore=shutil.ignore_patterns('.godot','__pycache__','*.import'))
         verify(stage);stage.rename(destination)
     if old and old[0] == entry: return result
     current_catalog = catalog_path.read_bytes() if catalog_path.exists() else None

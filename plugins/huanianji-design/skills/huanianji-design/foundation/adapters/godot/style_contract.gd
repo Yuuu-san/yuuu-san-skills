@@ -9,6 +9,12 @@ static func palette(data: Dictionary, mode: String, accent: String) -> Dictionar
 static func box(bg: Color, radii: Array, margin: float = 0, border: Color = Color.TRANSPARENT, width: int = 0) -> Dictionary:
 	return {"bg_color":bg, "corner_radius_top_left":int(radii[0]), "corner_radius_top_right":int(radii[1]), "corner_radius_bottom_right":int(radii[2]), "corner_radius_bottom_left":int(radii[3]), "content_margin_left":margin, "content_margin_right":margin, "content_margin_top":margin, "content_margin_bottom":margin, "border_color":border, "border_width_left":width, "border_width_top":width, "border_width_right":width, "border_width_bottom":width, "anti_aliasing":true}
 
+# 阴影跟随数据中的层级；只用一种颜色随背景翻转，深色下靠更深的外扩区分层次。
+static func shadow(spec: Dictionary, layer: String) -> Dictionary:
+	if not spec.has(layer): return {}
+	var data: Dictionary = spec[layer]
+	return {"shadow_color":Color(0,0,0,data.alpha), "shadow_size":int(data.blur), "shadow_offset":Vector2(0,int(data.offset_y))}
+
 static func build(data: Dictionary, mode: String, accent: String, font: Font, heading: Font) -> Dictionary:
 	var p := palette(data, mode, accent)
 	var s: Dictionary = data.shape
@@ -20,7 +26,9 @@ static func build(data: Dictionary, mode: String, accent: String, font: Font, he
 	styles["HBoxContainer"] = {"separation":int(data.space.tight)}
 	styles["HFlowContainer"] = {"h_separation":8, "v_separation":8}
 	styles["Button"] = {"font_color":Color(p.ink), "font_hover_color":Color(p.ink), "font_pressed_color":Color(p.accent), "font_focus_color":Color(p.ink), "font_disabled_color":Color(p.muted), "font_size":body, "normal":box(Color(p.paper), s.small, 10, Color(p.line), 1), "hover":box(Color(p.soft), s.small, 10, Color(p.accent), 1), "pressed":box(Color(p.wash), s.small, 10, Color(p.accent), 1), "disabled":box(Color(p.soft), s.small, 10, Color(p.line), 1), "focus":box(Color.TRANSPARENT, s.small, 0, Color(p.accent), 2)}
-	styles["PanelContainer"] = {"panel":box(Color(p.paper), s.panel, float(data.space.panel), Color(p.line), 1)}
+	var panel_box: Dictionary = box(Color(p.paper), s.panel, float(data.space.panel), Color(p.line), 1)
+	panel_box.merge(shadow(data.elevation, "float"))
+	styles["PanelContainer"] = {"panel":panel_box}
 	styles["Panel"] = {"panel":box(Color(p.soft), s.small)}
 	styles["LineEdit"] = {"font_size":body, "font_color":Color(p.ink), "font_placeholder_color":Color(p.muted), "caret_color":Color(p.accent), "selection_color":Color(p.wash), "normal":box(Color(p.soft), s.small, 12, Color(p.control_line), 1), "focus":box(Color.TRANSPARENT, s.small, 0, Color(p.accent), 2)}
 	styles["CheckBox"] = {"font_color":Color(p.ink), "font_focus_color":Color(p.ink), "font_pressed_color":Color(p.ink), "font_hover_color":Color(p.ink), "font_size":body, "h_separation":12, "normal":box(Color.TRANSPARENT, s.small, 10), "hover":box(Color(p.soft), s.small, 10), "pressed":box(Color(p.soft), s.small, 10), "focus":box(Color.TRANSPARENT, s.small, 0, Color(p.accent), 2), "checked":load("res://assets/icons/blank.svg"), "unchecked":load("res://assets/icons/blank.svg")}
@@ -42,13 +50,19 @@ static func build(data: Dictionary, mode: String, accent: String, font: Font, he
 	bases["SmallButton"] = "Button"
 	styles["Action"] = {"font":heading, "font_color":Color(p.action_ink), "font_hover_color":Color(p.action_ink), "font_focus_color":Color(p.action_ink), "font_pressed_color":Color(p.action_ink), "normal":box(Color(p.action), s.button, 12), "hover":box(Color(p.action).lightened(0.06), s.button, 12), "pressed":box(Color(p.action), s.button, 12), "focus":box(Color.TRANSPARENT, s.button, 0, Color(p.accent), 2)}
 	bases["Action"] = "Button"
+	var danger_box: Dictionary = box(Color(p.danger), s.button, 12)
+	danger_box.merge(shadow(data.elevation, "raised"))
+	styles["Danger"] = {"font":heading, "font_color":Color(p.danger_ink), "font_hover_color":Color(p.danger_ink), "font_focus_color":Color(p.danger_ink), "font_pressed_color":Color(p.danger_ink), "normal":danger_box, "hover":box(Color(p.danger).lightened(0.08), s.button, 12), "pressed":box(Color(p.danger), s.button, 12), "focus":box(Color.TRANSPARENT, s.button, 0, Color(p.accent), 2)}
+	bases["Danger"] = "Button"
 	styles["TabButton"] = {"normal":box(Color.TRANSPARENT, s.small, 8), "hover":box(Color(Color(p.paper),0.25), s.small, 8), "pressed":box(Color.TRANSPARENT, s.small, 8), "font_pressed_color":Color(p.accent)}
 	bases["TabButton"] = "Button"
 	styles["SmallTabButton"] = {"font_size":int(data.font.small)}
 	bases["SmallTabButton"] = "TabButton"
 	styles["TabsPanel"] = {"panel":box(Color(p.soft), s.button, 6)}
 	bases["TabsPanel"] = "PanelContainer"
-	styles["FramePanel"] = {"panel":box(Color(p.paper), s.frame, float(data.space.frame), Color(p.line), 1)}
+	var frame_box: Dictionary = box(Color(p.paper), s.frame, float(data.space.frame), Color(p.line), 1)
+	frame_box.merge(shadow(data.elevation, "raised"))
+	styles["FramePanel"] = {"panel":frame_box}
 	bases["FramePanel"] = "PanelContainer"
 	styles["ScenePanel"] = {"panel":box(Color(p.soft), s.small, float(data.space.scene))}
 	bases["ScenePanel"] = "PanelContainer"

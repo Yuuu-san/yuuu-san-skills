@@ -16,8 +16,8 @@ import uuid
 ROOT = Path(__file__).resolve().parent
 FONT_SIZES = ('body', 'small', 'title', 'section')
 COLORS = ('page', 'paper', 'soft', 'ink', 'muted', 'line', 'control_line', 'success', 'warning', 'error')
-ACCENT_COLORS = ('accent', 'wash', 'action', 'action_ink')
-MOTION_NUMBERS = ('press_scale','press_seconds','release_peak','release_return','release_seconds','select_seconds','expand_seconds','bell_seconds','tab_release_peak','check_press_scale','check_press_seconds','check_release_seconds','check_draw_seconds','expand_limit','expand_ratio','collapse_lift_ratio','expand_return_ratio','detail_start_scale','detail_peak_scale','detail_return_scale','detail_distance','input_enter_ratio','input_error_distance')
+ACCENT_COLORS = ('accent', 'wash', 'action', 'action_ink', 'danger', 'danger_ink')
+MOTION_NUMBERS = ('press_scale','press_seconds','release_peak','release_return','release_seconds','select_seconds','expand_seconds','bell_seconds','tab_release_peak','check_press_scale','check_press_seconds','check_release_seconds','check_draw_seconds','expand_limit','expand_ratio','collapse_lift_ratio','expand_return_ratio','detail_start_scale','detail_peak_scale','detail_return_scale','detail_distance','input_enter_ratio','input_error_distance','overlay_seconds','overlay_lift','overlay_scale','tooltip_seconds','toast_seconds','progress_seconds')
 
 
 def read(path):
@@ -51,18 +51,36 @@ def validate(data, root):
     font = (root/data['font']['file']).resolve()
     if not font.is_relative_to(root.resolve()) or not font.is_file():
         raise ValueError('字体文件不存在或越出工程目录')
-    for group in ('space', 'shape', 'motion', 'optical', 'light', 'dark', 'accents', 'platforms'):
+    for group in ('space', 'shape', 'elevation', 'motion', 'optical', 'focus', 'layer', 'light', 'dark', 'accents', 'platforms'):
         if not isinstance(data[group], dict):
             raise ValueError(f'缺失角色组：{group}')
-    for key in ('page_large','page_small','panel','frame','scene','group','tight','code_cell','code_gap'):
+    for key in ('width','offset'):
+        number(data['focus'][key], f'focus.{key}')
+    for key in ('raised','sticky','overlay','toast'):
+        value=data['layer'][key]
+        if type(value) is not int:
+            raise ValueError(f'层叠顺序须为整数：layer.{key}')
+    if not data['layer']['raised']<data['layer']['sticky']<data['layer']['overlay']<data['layer']['toast']:
+        raise ValueError('层叠顺序须依次抬升：raised < sticky < overlay < toast')
+    for key in ('page_large','page_small','panel','frame','scene','group','section','label','control_height','control_height_small','tight','overlay_offset','code_cell','code_gap'):
         number(data['space'][key], f'space.{key}')
-    for key in ('panel','frame','button','small','micro','check'):
+    if data['space']['control_height_small'] >= data['space']['control_height']:
+        raise ValueError('紧凑控件高度必须小于常规控件高度：space.control_height_small')
+    for key in ('panel','frame','button','control','compact','split-start','split-end','small','micro','check'):
         values = data['shape'][key]
         if not isinstance(values,list) or len(values)!=4:
             raise ValueError(f'圆角须按左上、右上、右下、左下给四个值：{key}')
         for value in values:
             number(value, f'shape.{key}', positive=False)
             if value<0: raise ValueError(f'圆角不能为负数：{key}')
+    for name in ('raised','float','overlay'):
+        if name not in data['elevation']: raise ValueError(f'缺失阴影层级：elevation.{name}')
+        layer=data['elevation'][name]
+        if not isinstance(layer,dict): raise ValueError(f'阴影层级须为对象：elevation.{name}')
+        if set(layer)-{'offset_y','blur','alpha'}: raise ValueError(f'阴影层级有未知字段：elevation.{name}')
+        for key in ('offset_y','blur'): number(layer.get(key), f'elevation.{name}.{key}', positive=False)
+        if layer.get('alpha') is None: raise ValueError(f'缺失透明度：elevation.{name}.alpha')
+        if not 0<=layer['alpha']<=1: raise ValueError(f'阴影透明度须位于 0—1：elevation.{name}.alpha')
     for key in ('bell_x','check_x'): number(data['optical'][key], 'optical.'+key, positive=False)
     for mode in ('light','dark'):
         for key in COLORS: color(data[mode].get(key), f'{mode}.{key}')
@@ -97,7 +115,7 @@ def merge(target, overrides, trail=''):
 
 def sources(root):
     names=['tokens/base.json','sample/content.json','sample/fragments.json','build.py','adapters/godot/generate.gd','adapters/godot/style_contract.gd','adapters/godot/create_scene.py','adapters/godot/create_fragments.py']
-    names += [str(p.relative_to(root)) for p in sorted((root/'products').glob('*.json'))]
+    names += [rel(p,root) for p in sorted((root/'products').glob('*.json'))]
     return {name:digest(root/name) for name in names}
 
 
@@ -111,7 +129,7 @@ def resolve(root):
         if not re.fullmatch('[a-z][a-z0-9-]*',profile['id']) or profile['id'] in profiles: raise ValueError('产品 id 无效或重复')
         data=copy.deepcopy(base)
         overrides=profile.get('overrides',{})
-        if set(overrides)-{'font','space','shape','motion','optical'}: raise ValueError('产品覆盖范围仅含字体角色数值、间距、形状、运动与视觉偏移；基础背景和状态含义引用共同源')
+        if set(overrides)-{'font','space','shape','elevation','motion','optical'}: raise ValueError('产品覆盖范围仅含字体角色数值、间距、形状、阴影、运动与视觉偏移；基础背景、状态含义、焦点与层叠顺序引用共同源')
         if set(overrides.get('font',{}))-set(FONT_SIZES+('regular_weight','heading_weight')): raise ValueError('产品不能在此入口覆盖共同字族/字库路径')
         merge(data,overrides)
         accent=profile['accent']
@@ -130,6 +148,9 @@ def resolve(root):
             for key in item['space']: item['space'][key]=int(math.floor(item['space'][key]*mapping['space_scale']+0.5))
             for key in item['shape']: item['shape'][key]=[int(math.floor(v*mapping['space_scale']+0.5)) for v in item['shape'][key]]
             for key in item['optical']: item['optical'][key]*=mapping['space_scale']
+            for layer in item['elevation'].values():
+                layer['offset_y']=int(math.floor(layer['offset_y']*mapping['space_scale']+0.5))
+                layer['blur']=int(math.floor(layer['blur']*mapping['space_scale']+0.5))
             for key in ['detail_distance','input_error_distance']: item['motion'][key]*=mapping['space_scale']
             item['palette']={mode:{**item[mode],**item['accents'][accent_key][mode]} for mode in ('light','dark')}
             mapped[platform]=item
@@ -169,6 +190,11 @@ def css(bundle):
         for key,value in data['space'].items():fields[f'space-{key.replace("_","-")}']=f'{value}px'
         for key,value in data['shape'].items():fields[f'radius-{key}']=' '.join(f'{v}px' for v in value)
         for key,value in data['optical'].items(): fields['optical-'+key.replace('_','-')]=f'{value}px'
+        for layer_name,layer_spec in data['elevation'].items():
+            fields[f'shadow-{layer_name}']=f'0 {layer_spec["offset_y"]}px {layer_spec["blur"]}px rgba(0,0,0,{layer_spec["alpha"]:g})'
+        fields['focus-width']=f'{data["focus"]["width"]}px'
+        fields['focus-offset']=f'{data["focus"]["offset"]}px'
+        for key,value in data['layer'].items(): fields[f'layer-{key}']=str(value)
         for key,value in data['motion'].items():
             if key.endswith('_seconds'):fields[f'motion-{key[:-8].replace("_","-")}']=f'{value*1000:g}ms'
         prefix=f':root[data-profile="{name}"]'
@@ -191,6 +217,10 @@ def find_engine(root, supplied):
     raise ValueError('未找到 Godot，请按目标机器实际路径传入 --godot')
 
 
+def rel(path, root):
+    return path.relative_to(root).as_posix()
+
+
 def write_json(path,data):
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
@@ -208,7 +238,7 @@ def check(root):
 def build(root, engine):
     # 先校验全部配置，再产生文件；失败时 manifest 保持原来成功版本。
     bundle=resolve(root);inputs=sources(root)
-    assets={str(p.relative_to(root)):digest(p) for p in (root/'assets').rglob('*') if p.is_file() and p.suffix in {'.otf','.svg','.txt','.json'}}
+    assets={rel(p,root):digest(p) for p in (root/'assets').rglob('*') if p.is_file() and p.suffix in {'.otf','.svg','.txt','.json'}}
     build_id=hashlib.sha256(json.dumps({'inputs':inputs,'assets':assets},sort_keys=True).encode()).hexdigest()[:20]
     destination=root/'generated/builds'/build_id
     if destination.exists():
@@ -217,29 +247,33 @@ def build(root, engine):
     destination.mkdir(parents=True)
     write_json(destination/'profiles.json',bundle)
     (destination/'tokens.css').write_text(css(bundle),encoding='utf-8')
-    subprocess.run([sys.executable,str(root/'adapters/godot/create_scene.py')],check=True,capture_output=True,text=True)
-    subprocess.run([sys.executable,str(root/'adapters/godot/create_fragments.py')],check=True,capture_output=True,text=True)
+    subprocess.run([sys.executable,str(root/'adapters/godot/create_scene.py')],check=True,capture_output=True,text=True,encoding='utf-8',errors='replace')
+    subprocess.run([sys.executable,str(root/'adapters/godot/create_fragments.py')],check=True,capture_output=True,text=True,encoding='utf-8',errors='replace')
     logs=[]
+    # 编辑器首次扫描会为缺失的 .uid 自建缓存并打印 WARNING，这不影响主题产出；
+    # 只有脚本错误、引擎错误或非该类的警告才中止，避免新检出或新增脚本被误判为构建失败。
+    benign=re.compile(r'WARNING: Missing \.uid file for path "[^"]+"\. The file was re-created from cache\.')
     for args in [
         [engine,'--headless','--editor','--path',str(root),'--import','--quit'],
         [engine,'--headless','--path',str(root),'--script','adapters/godot/generate.gd','--',f'--bundle={destination / "profiles.json"}',f'--output={destination / "themes"}']]:
-        result=subprocess.run(args,text=True,capture_output=True,timeout=120)
+        result=subprocess.run(args,text=True,capture_output=True,encoding='utf-8',errors='replace',timeout=120)
         logs.append(result.stdout+result.stderr)
-        if result.returncode or re.search(r'(^|\n)(SCRIPT ERROR|ERROR|WARNING):',logs[-1]):
+        blocking=[line for line in logs[-1].splitlines() if re.match(r'(SCRIPT ERROR|ERROR|WARNING):',line) and not benign.fullmatch(line.strip())]
+        if result.returncode or blocking:
             (destination/'generation.log').write_text('\n'.join(logs),encoding='utf-8')
             raise ValueError(f'Godot 生成失败，原 manifest 未变；见 {destination / "generation.log"}')
     (destination/'generation.log').write_text('\n'.join(logs),encoding='utf-8')
     expected={f'{name}_{mode}.tres' for name in bundle['profiles'] for mode in ('light','dark')}
     if {p.name for p in (destination/'themes').glob('*.tres')}!=expected:raise ValueError('Godot 输出主题不完整，未发布 manifest')
     if sources(root)!=inputs:raise ValueError('构建期间共同源发生变化，未发布 manifest，请重试')
-    outputs={str(p.relative_to(root)):digest(p) for p in destination.rglob('*') if p.is_file() and p.name!='generation.log'}
-    manifest={'format_version':1,'build_id':destination.name,'bundle':str(destination.relative_to(root)),'profiles':list(bundle['profiles']),'inputs':inputs,'assets':assets,'outputs':outputs,'default_profile':'baseline'}
+    outputs={rel(p,root):digest(p) for p in destination.rglob('*') if p.is_file() and p.name!='generation.log'}
+    manifest={'format_version':1,'build_id':destination.name,'bundle':rel(destination,root),'profiles':list(bundle['profiles']),'inputs':inputs,'assets':assets,'outputs':outputs,'default_profile':'baseline'}
     # 编辑器预览使用稳定引用；运行时从 manifest 读取不可变主题文件。
     editor=root/'generated/editor-theme.tres'
     shutil.copyfile(destination/'themes/baseline_light.tres',editor)
-    outputs[str(editor.relative_to(root))]=digest(editor)
-    subprocess.run([sys.executable,str(root/'adapters/godot/create_scene.py'),str(destination/'profiles.json')],check=True,capture_output=True,text=True)
-    subprocess.run([sys.executable,str(root/'adapters/godot/create_fragments.py'),str(destination/'profiles.json')],check=True,capture_output=True,text=True)
+    outputs[rel(editor,root)]=digest(editor)
+    subprocess.run([sys.executable,str(root/'adapters/godot/create_scene.py'),str(destination/'profiles.json')],check=True,capture_output=True,text=True,encoding='utf-8',errors='replace')
+    subprocess.run([sys.executable,str(root/'adapters/godot/create_fragments.py'),str(destination/'profiles.json')],check=True,capture_output=True,text=True,encoding='utf-8',errors='replace')
     pending=root/('generated/manifest.pending-'+uuid.uuid4().hex+'.json');write_json(pending,manifest)
     os.replace(pending,root/'generated/manifest.json')
     return check(root)

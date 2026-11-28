@@ -1,0 +1,88 @@
+/* 组件库展示页：只负责摆样例与分区，不给控件另写外观。 */
+.library { --library-max: 1320px; }
+.library-layout {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: var(--hj-space-section);
+  max-width: var(--library-max);
+  margin-inline: auto;
+  align-items: start;
+}
+.library-nav {
+  position: sticky;
+  top: var(--hj-space-group);
+  display: grid;
+  gap: var(--hj-space-label);
+  padding: var(--hj-space-frame);
+  border-radius: var(--hj-radius-frame);
+  background: var(--hj-paper);
+  box-shadow: var(--hj-shadow-raised);
+}
+.library-nav h2 {
+  margin: 0 0 var(--hj-space-label);
+  font-size: calc(var(--hj-font-small) * var(--text-scale, 1));
+  font-weight: var(--hj-font-weight);
+  color: var(--hj-muted);
+}
+.library-nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.library-nav a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: var(--hj-radius-small);
+  color: var(--hj-ink);
+  text-decoration: none;
+  font-size: calc(var(--hj-font-small) * var(--text-scale, 1));
+}
+.library-nav a:hover { background: var(--hj-soft); }
+.library-nav a[aria-current="true"] { background: var(--hj-wash); color: var(--hj-accent); }
+
+.library-main { display: grid; gap: var(--hj-space-section); min-width: 0; }
+.group {
+  display: grid;
+  gap: calc(var(--hj-space-section) * .85);
+  padding: var(--hj-space-panel);
+  border-radius: var(--hj-radius-panel);
+  background: var(--hj-paper);
+  box-shadow: var(--hj-shadow-float);
+  min-width: 0;
+  scroll-margin-top: var(--hj-space-group);
+}
+.group-head { display: grid; gap: 6px; }
+.group-head h1 { margin: 0; font-size: calc(var(--hj-font-title) * var(--text-scale, 1)); font-weight: var(--hj-heading-weight); line-height: 1.3; }
+.group-head p { max-width: 62ch; line-height: 1.65; }
+
+.sample-block { display: grid; gap: var(--hj-space-group); min-width: 0; align-content: start; justify-items: stretch; }
+/* 按钮按内容宽度排布，不随网格拉成整行。 */
+.sample-block > button, .sample-block > .row > .hj-menu-wrap { justify-self: start; }
+.sample-block h2 {
+  margin: 0;
+  font-size: calc(var(--hj-font-section) * var(--text-scale, 1));
+  font-weight: var(--hj-heading-weight);
+}
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hj-space-section); align-items: start; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hj-space-tight); }
+.stack { display: grid; gap: var(--hj-space-tight); align-items: start; justify-items: start; }
+.sample-notes { font-size: calc(var(--hj-font-small) * var(--text-scale, 1)); line-height: 1.6; }
+.tab-panel { display: grid; gap: var(--hj-space-label); }
+.tab-panel p { margin: 0; }
+
+
+
+.skeleton-line { height: 14px; width: 100%; }
+.skeleton-line.short { width: 62%; }
+.skeleton-block { height: 84px; width: 100%; }
+
+.library-footer { display: flex; justify-content: space-between; gap: var(--hj-space-tight); flex-wrap: wrap; max-width: var(--library-max); margin: var(--hj-space-section) auto 0; }
+/* 只给读屏的最小文字，视觉上不占位。 */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+
+@media (max-width: 1000px) {
+  .library-layout { grid-template-columns: minmax(0, 1fr); }
+  .library-nav { position: static; }
+  .library-nav ol { display: flex; flex-wrap: wrap; gap: 4px; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .group { padding: var(--hj-space-frame); }
+  .library { padding-inline: var(--hj-space-page-small); }
+}
