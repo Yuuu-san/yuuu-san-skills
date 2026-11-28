@@ -1,14 +1,14 @@
 {
-  "name": "yuuu-san",
+  "name": "yuuu-san-design",
   "interface": {
     "displayName": "雨伞设计"
   },
   "plugins": [
     {
-      "name": "yuuu-san",
+      "name": "yuuu-san-design",
       "source": {
         "source": "local",
-        "path": "./plugins/yuuu-san"
+        "path": "./plugins/yuuu-san-design"
       },
       "policy": {
         "installation": "AVAILABLE",

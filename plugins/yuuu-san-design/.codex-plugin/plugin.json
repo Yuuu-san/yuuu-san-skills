@@ -1,5 +1,5 @@
 {
-  "name": "yuuu-san",
+  "name": "yuuu-san-design",
   "version": "0.1.2",
   "description": "雨伞设计统一处理通用界面设计、已有产品精修、参考复现和设计审查。",
   "author": {
@@ -33,7 +33,7 @@
   },
   "extensions": {
     "com.openai": {
-      "onboardingSkill": "./skills/yuuu-san-setup/SKILL.md"
+      "onboardingSkill": "./skills/yuuu-san-design-setup/SKILL.md"
     }
   }
 }

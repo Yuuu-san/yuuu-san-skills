@@ -12,10 +12,10 @@
 
 ```sh
 codex plugin marketplace add https://github.com/huanianji/yuuu-san-design.git --ref main
-codex plugin add yuuu-san@yuuu-san
+codex plugin add yuuu-san-design@yuuu-san-design
 ```
 
-安装后打开一个新会话，直接描述界面需求，也可以点名 `$yuuu-san`。首次使用可运行 `$yuuu-san-setup` 检查 Python 和 Godot 环境。脚本需要 Python 3.9 或更高版本，运行 Godot 示例还需要本机引擎。旧版用户先确认新入口可用，再停用旧插件。离线安装和更新步骤见[安装指南](INSTALL.md)。
+安装后打开一个新会话，直接描述界面需求，也可以点名 `$yuuu-san-design`。首次使用可运行 `$yuuu-san-design-setup` 检查 Python 和 Godot 环境。脚本需要 Python 3.9 或更高版本，运行 Godot 示例还需要本机引擎。旧版用户先确认新入口可用，再停用旧插件。离线安装和更新步骤见[安装指南](INSTALL.md)。
 
 ### 可以怎样用
 
@@ -25,17 +25,17 @@ codex plugin add yuuu-san@yuuu-san
 | 按参考改版 | 按这张图重做素材面板。保留原有操作，对照检查窄屏布局、选中态和键盘焦点。 |
 | 只做审查 | 检查这个结账页的文案、对比度和键盘顺序。请在聊天里列出问题和依据。 |
 
-随包提供通用设计方法、Impeccable 专项手册，以及共用设计数值的 Web 和 Godot 组件。项目有自己的设计档案时，雨伞会沿用它。需要设计品牌标志或由人亲自批注截图时，可以转入另行安装的 Logo 与 EditHere 专项。[设计入口](plugins/yuuu-san/skills/yuuu-san/SKILL.md) · [使用说明](使用说明.md)
+随包提供通用设计方法、Impeccable 专项手册，以及共用设计数值的 Web 和 Godot 组件。项目有自己的设计档案时，雨伞会沿用它。需要设计品牌标志或由人亲自批注截图时，可以转入另行安装的 Logo 与 EditHere 专项。[设计入口](plugins/yuuu-san-design/skills/yuuu-san-design/SKILL.md) · [使用说明](使用说明.md)
 
 ### 随包示例
 
-下图是 Lumina 专业创作工作区的独立 Godot 示例。它演示双预览、时间轴与属性面板如何共存；随包还提供浅色管理界面供对照。[视觉参照与截图来源](plugins/yuuu-san/skills/yuuu-san/references/visual-baselines/index.md)
+下图是 Lumina 专业创作工作区的独立 Godot 示例。它演示双预览、时间轴与属性面板如何共存；随包还提供浅色管理界面供对照。[视觉参照与截图来源](plugins/yuuu-san-design/skills/yuuu-san-design/references/visual-baselines/index.md)
 
-![Lumina 深色工作区，含双预览、时间轴与属性面板 / Dark Lumina workspace with dual previews, timeline and properties](plugins/yuuu-san/skills/yuuu-san/references/visual-baselines/creator-dark.png)
+![Lumina 深色工作区，含双预览、时间轴与属性面板 / Dark Lumina workspace with dual previews, timeline and properties](plugins/yuuu-san-design/skills/yuuu-san-design/references/visual-baselines/creator-dark.png)
 
 ### 许可
 
-原创材料允许非商业自用、学习、评估和相应用途的私下修改。商用、转售及向第三方再分发须事先取得书面授权。字体、Impeccable 等第三方材料保留各自的许可。[英文许可全文](LICENSE) · [第三方声明](plugins/yuuu-san/THIRD_PARTY_NOTICES.md)
+原创材料允许非商业自用、学习、评估和相应用途的私下修改。商用、转售及向第三方再分发须事先取得书面授权。字体、Impeccable 等第三方材料保留各自的许可。[英文许可全文](LICENSE) · [第三方声明](plugins/yuuu-san-design/THIRD_PARTY_NOTICES.md)
 
 ## English
 
@@ -47,10 +47,10 @@ Run these commands in a version of the Codex CLI that supports plugins. The firs
 
 ```sh
 codex plugin marketplace add https://github.com/huanianji/yuuu-san-design.git --ref main
-codex plugin add yuuu-san@yuuu-san
+codex plugin add yuuu-san-design@yuuu-san-design
 ```
 
-Open a new Codex chat and describe the interface, or invoke `$yuuu-san` explicitly. On a new machine, `$yuuu-san-setup` can check Python and Godot availability. The scripts require Python 3.9 or later. Running the Godot examples also requires a local engine. If you used the previous plugin, verify the new entry before disabling the old one. For offline installation and updates, see the [installation guide (Chinese)](INSTALL.md).
+Open a new Codex chat and describe the interface, or invoke `$yuuu-san-design` explicitly. On a new machine, `$yuuu-san-design-setup` can check Python and Godot availability. The scripts require Python 3.9 or later. Running the Godot examples also requires a local engine. If you used the previous plugin, verify the new entry before disabling the old one. For offline installation and updates, see the [installation guide (Chinese)](INSTALL.md).
 
 ### Example requests
 
@@ -60,8 +60,8 @@ Open a new Codex chat and describe the interface, or invoke `$yuuu-san` explicit
 | Reproduce a reference | Rebuild this media panel from the reference. Preserve the existing actions and check the narrow layout, selected state, and keyboard focus. |
 | Review an interface | Review this checkout page for unclear copy, contrast, and keyboard order. Report the findings and evidence in chat. |
 
-The plugin includes interface design guidance, the Impeccable toolkit, and Web and Godot components that share design tokens. It reuses an existing project design record when available. Logo production and human screenshot annotation can use the separately installed Logo and EditHere skills. The screenshot above shows the bundled Lumina Godot example, with two previews, a timeline, and a properties panel. A light management-interface sample is also included. [Design workflow](plugins/yuuu-san/skills/yuuu-san/SKILL.md) · [Visual examples](plugins/yuuu-san/skills/yuuu-san/references/visual-baselines/index.md)
+The plugin includes interface design guidance, the Impeccable toolkit, and Web and Godot components that share design tokens. It reuses an existing project design record when available. Logo production and human screenshot annotation can use the separately installed Logo and EditHere skills. The screenshot above shows the bundled Lumina Godot example, with two previews, a timeline, and a properties panel. A light management-interface sample is also included. [Design workflow](plugins/yuuu-san-design/skills/yuuu-san-design/SKILL.md) · [Visual examples](plugins/yuuu-san-design/skills/yuuu-san-design/references/visual-baselines/index.md)
 
 ### License
 
-The original materials may be used for personal or internal non-commercial use, study, evaluation, and private modifications for those purposes. Commercial use, resale, and redistribution to third parties require prior written authorization. Third-party components and fonts retain their own licenses. [Full license](LICENSE) · [Third-party notices](plugins/yuuu-san/THIRD_PARTY_NOTICES.md)
+The original materials may be used for personal or internal non-commercial use, study, evaluation, and private modifications for those purposes. Commercial use, resale, and redistribution to third parties require prior written authorization. Third-party components and fonts retain their own licenses. [Full license](LICENSE) · [Third-party notices](plugins/yuuu-san-design/THIRD_PARTY_NOTICES.md)

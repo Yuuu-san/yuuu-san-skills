@@ -11,8 +11,8 @@ import uuid
 from pathlib import Path
 
 PACKAGE = Path(__file__).resolve().parent
-PLUGIN = PACKAGE/'plugins/yuuu-san'
-NAME = 'yuuu-san'
+NAME = 'yuuu-san-design'
+PLUGIN = PACKAGE/'plugins'/NAME
 # 需要按 LF 归一后再校验的文本类型；二进制（字体、图片）保持原字节。
 TEXT_SUFFIXES = {'.md','.json','.py','.js','.mjs','.css','.html','.gd','.uid','.tscn','.tres','.godot','.svg','.txt','.yaml','.yml','.sh','.cfg','.cmd','.toml'} | {''}
 
@@ -67,12 +67,25 @@ def verify(root):
     return hashlib.sha256((root/'package-files.json').read_bytes()).hexdigest()
 
 
+def managed_release(item):
+    name = item.get('name')
+    source = item.get('source')
+    if name not in (NAME, 'yuuu-san', 'huanianji-design') or not isinstance(source, dict):
+        return False
+    path = source.get('path')
+    if source.get('source') != 'local' or not isinstance(path, str):
+        return False
+    prefix = f'./.codex/plugins/{name}/releases/'
+    version = path.removeprefix(prefix)
+    return path.startswith(prefix) and version not in ('', '.', '..') and '/' not in version and '\\' not in version
+
+
 def install(home, dry_run=False):
     home = home.expanduser().resolve()
     manifest = read(PLUGIN/'plugin.json')
     version = manifest['version']
     digest = verify(PLUGIN)
-    relative = '.codex/plugins/yuuu-san/releases/'+version
+    relative = f'.codex/plugins/{NAME}/releases/{version}'
     destination = home/relative
     if not destination.resolve().is_relative_to(home): raise ValueError('插件目标越出目标用户目录。')
     if destination.is_symlink(): raise ValueError('目标版本是链接，拒绝覆盖。')
@@ -81,26 +94,27 @@ def install(home, dry_run=False):
     catalog_path = home/'.agents/plugins/marketplace.json'
     if catalog_path.is_symlink() or not catalog_path.resolve().is_relative_to(home):
         raise ValueError('个人插件源是链接或越出用户目录，请先核对。')
-    catalog = read(catalog_path) if catalog_path.exists() else {
-        'name':'yuuu-san-personal', 'interface':{'displayName':'雨伞设计本地插件'}, 'plugins':[]}
+    original_catalog = catalog_path.read_bytes() if catalog_path.exists() else None
+    catalog = json.loads(original_catalog) if original_catalog is not None else {
+        'name':NAME, 'interface':{'displayName':'雨伞设计本地插件'}, 'plugins':[]}
     if not isinstance(catalog.get('plugins'),list) or not isinstance(catalog.get('name'),str):
         raise ValueError('现有个人插件源格式不正确，拒绝覆盖。')
     if not all(isinstance(item,dict) for item in catalog['plugins']):
         raise ValueError('个人插件源包含无效条目，拒绝覆盖。')
-    original_catalog = catalog_path.read_bytes() if catalog_path.exists() else None
     entry = {'name':NAME,'source':{'source':'local','path':'./'+relative},
              'policy':{'installation':'AVAILABLE','authentication':'ON_INSTALL'},'category':'Productivity'}
     old = [x for x in catalog['plugins'] if x.get('name') == NAME]
     # 只迁移旧版离线安装器登记的本地来源，保留用户自行添加的同名条目。
-    legacy = [item for item in catalog['plugins'] if item.get('name') == 'huanianji-design'
-              and isinstance(item.get('source'), dict) and item['source'].get('source') == 'local'
-              and str(item['source'].get('path', '')).startswith('./.codex/plugins/huanianji-design/releases/')]
+    legacy = [item for item in catalog['plugins'] if item.get('name') != NAME and managed_release(item)]
+    # 共享个人源的标识可能被其他插件引用，只迁移安装器创建、专供本插件的旧源。
+    rename_catalog = (catalog['name'] in ('huanianji-personal', 'yuuu-san-personal')
+                      and catalog.get('interface') == {'displayName':'雨伞设计本地插件'}
+                      and bool(catalog['plugins']) and all(managed_release(item) for item in catalog['plugins']))
+    if rename_catalog:
+        catalog['name'] = NAME
     if len(old)>1: raise ValueError('个人插件源中存在重复的同名插件，请先核对。')
-    if old:
-        origin = old[0].get('source',{})
-        origin_path = origin.get('path','') if isinstance(origin,dict) else origin
-        if not isinstance(origin_path,str) or not origin_path.startswith('./.codex/plugins/yuuu-san/releases/'):
-            raise ValueError('已有同名插件指向其他来源，拒绝替换。')
+    if old and not managed_release(old[0]):
+        raise ValueError('已有同名插件指向其他来源，拒绝替换。')
     result = {'registered':not dry_run,'dry_run':dry_run,'plugin':NAME,'version':version,
               'destination':str(destination),'catalog':str(catalog_path),'marketplace':catalog['name'],
               'host_install_required':True,
@@ -114,7 +128,7 @@ def install(home, dry_run=False):
         # 跳过引擎缓存，否则会把写有本机路径的 .import 复制进发布目录。
         shutil.copytree(long_path(PLUGIN),long_path(stage),ignore=shutil.ignore_patterns('.godot','__pycache__','*.import'))
         verify(stage);stage.rename(destination)
-    if old and old[0] == entry and not legacy: return result
+    if old and old[0] == entry and not legacy and not rename_catalog: return result
     current_catalog = catalog_path.read_bytes() if catalog_path.exists() else None
     if current_catalog != original_catalog: raise ValueError('安装期间个人插件源已被其他操作修改，请重试；未覆盖新内容。')
     catalog['plugins'] = [entry if x.get('name')==NAME else x for x in catalog['plugins'] if x not in legacy]

@@ -15,7 +15,7 @@ name: impeccable
 description: 已启用项目快捷方式与检测钩子的兼容入口。仅在被旧名称明确调用时转到雨伞设计。
 ---
 
-将命令名与参数原样交给雨伞设计 yuuu-san 的专项方法索引，沿用其项目规范和授权范围。
+将命令名与参数原样交给雨伞设计 yuuu-san-design 的专项方法索引，沿用其项目规范和授权范围。
 """
 POLICY = "policy:\n  allow_implicit_invocation: false\n"
 
@@ -26,8 +26,9 @@ def check_entry(path, expected, migrate=True):
     current = path.read_text(encoding="utf-8")
     if current == expected:
         return
-    legacy = expected.replace("雨伞设计 yuuu-san 的", "雨伞设计 huanianji-design 的")
-    if current != legacy:
+    legacy = (expected.replace("雨伞设计 yuuu-san-design 的", f"雨伞设计 {name} 的")
+              for name in ("yuuu-san", "huanianji-design"))
+    if current not in legacy:
         raise ValueError("技能入口含有项目自己的修改，请核对后再更新。")
     if migrate:
         with tempfile.TemporaryDirectory(dir=path.parent) as temporary:
@@ -74,7 +75,7 @@ def shortcut(project, name, remove):
     dest = root / ".agents" / "skills" / name
     if not root.is_dir() or dest.resolve() != dest:
         raise ValueError("请核对项目和快捷方式的真实路径。")
-    entry = f"---\nname: {name}\ndescription: 雨伞设计 {name} 显式快捷方式。\n---\n\n使用雨伞设计 yuuu-san 的 {name} 专项，沿用传入的目标和参数。\n"
+    entry = f"---\nname: {name}\ndescription: 雨伞设计 {name} 显式快捷方式。\n---\n\n使用雨伞设计 yuuu-san-design 的 {name} 专项，沿用传入的目标和参数。\n"
     files = {"SKILL.md": entry, "agents/openai.yaml": POLICY}
     if dest.exists():
         if (any(p.is_symlink() or p.resolve() != p for p in dest.rglob("*"))

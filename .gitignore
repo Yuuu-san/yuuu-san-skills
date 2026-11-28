@@ -6,4 +6,4 @@ __pycache__/
 *.import
 # 构建批次只在 manifest 引用时显式跟踪（git add -f）；同源的重新生成会另建批次，
 # 若全部入库，仓库会随每次 build 无限增长。
-plugins/yuuu-san/skills/yuuu-san/foundation/generated/builds/*
+plugins/yuuu-san-design/skills/yuuu-san-design/foundation/generated/builds/*

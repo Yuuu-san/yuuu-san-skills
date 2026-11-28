@@ -2,7 +2,7 @@
 
 本说明用于帮助具备终端／文件／网络能力的 AI 助手，将 `huanianji/yuuu-san-design` 中的设计系统安装到 **Codex**。仓库地址：`https://github.com/huanianji/yuuu-san-design`。
 
-当前显示名为「雨伞设计」，旧称「华年集设计系统」。插件、GitHub 插件源与主 Skill 的技术标识为 `yuuu-san`。旧版用户先安装并验证新标识，再在 Codex 插件目录停用旧的雨伞设计入口。
+当前显示名为「雨伞设计」，旧称「华年集设计系统」。插件、GitHub 插件源与主 Skill 的技术标识为 `yuuu-san-design`。旧版用户先安装并验证新标识，再在 Codex 插件目录停用旧的雨伞设计入口。
 
 只有在用户要求安装或更新本插件时，才执行会写入插件配置的步骤；用户仅要求阅读或评估时，提供说明即可。安装范围为 Codex 插件与必要的本地来源登记，不包含业务项目改造、其他插件清理或账号配置迁移。
 
@@ -31,7 +31,7 @@ codex plugin add --help
 
 ```sh
 codex plugin marketplace add https://github.com/huanianji/yuuu-san-design.git --ref main --json
-codex plugin add yuuu-san@yuuu-san --json
+codex plugin add yuuu-san-design@yuuu-san-design --json
 ```
 
 检查每一步的退出码与 JSON 结果。若插件源已经登记，先确认它指向 `huanianji/yuuu-san-design`，再按更新流程刷新；不要覆盖同名但指向其他仓库的来源。
@@ -40,15 +40,15 @@ codex plugin add yuuu-san@yuuu-san --json
 
 ```sh
 codex plugin marketplace list --json
-codex plugin list --marketplace yuuu-san --available --json
+codex plugin list --marketplace yuuu-san-design --available --json
 ```
 
-从实际结果确认来源地址、插件 `yuuu-san` 的安装／启用状态和版本。仅出现在可用插件列表中，不等于已经安装；不能根据 HTTP 200、退出码或目录存在单独判断成功。
+从实际结果确认来源地址、插件 `yuuu-san-design` 的安装／启用状态和版本。仅出现在可用插件列表中，不等于已经安装；不能根据 HTTP 200、退出码或目录存在单独判断成功。
 
 通过宿主返回的插件位置或资源清单定位这两个入口，不猜测其他电脑的缓存路径：
 
-- `skills/yuuu-san/SKILL.md`：主设计工作流。
-- `skills/yuuu-san-setup/SKILL.md`：当前电脑的环境准备。
+- `skills/yuuu-san-design/SKILL.md`：主设计工作流。
+- `skills/yuuu-san-design-setup/SKILL.md`：当前电脑的环境准备。
 
 主入口所在目录中运行环境探测：
 
@@ -58,13 +58,13 @@ python3 scripts/portable.py doctor
 
 Windows 可用 `py -3 -X utf8 scripts/portable.py doctor`。脚本需要 Python 3.9+；Godot 示例另外需要目标电脑上的 Godot，引擎可通过 `--godot <实际可执行文件路径>` 指定。缺少引擎时，将 Godot 运行状态报告为待准备，不伪装成全部能力已就绪。
 
-若当前会话没有重新加载插件，让用户打开新会话，并从插件选择器调用「雨伞设计」。存在同名独立 Skill 时，明确使用 `yuuu-san:yuuu-san`；保留旧入口，除非用户另行要求处理。
+若当前会话没有重新加载插件，让用户打开新会话，并从插件选择器调用「雨伞设计」。存在同名独立 Skill 时，明确使用 `yuuu-san-design:yuuu-san-design`；保留旧入口，除非用户另行要求处理。
 
 ## 4. 更新
 
 ```sh
-codex plugin marketplace upgrade yuuu-san
-codex plugin add yuuu-san@yuuu-san --json
+codex plugin marketplace upgrade yuuu-san-design
+codex plugin add yuuu-san-design@yuuu-san-design --json
 ```
 
 再次核对插件状态与版本。不要覆盖项目设计档案、产品覆盖或业务代码。
@@ -72,7 +72,7 @@ codex plugin add yuuu-san@yuuu-san --json
 ## 无 CLI 时的离线路径
 
 1. 下载仓库 ZIP：`https://github.com/huanianji/yuuu-san-design/archive/refs/heads/main.zip`，或用现有 Git 工具克隆本仓库。
-2. 完整解压，检查根目录 `README.md`、`install.py`、`.agents/plugins/marketplace.json` 与 `plugins/yuuu-san/plugin.json`，确认插件名一致。
+2. 完整解压，检查根目录 `README.md`、`install.py`、`.agents/plugins/marketplace.json` 与 `plugins/yuuu-san-design/plugin.json`，确认插件名一致。
 3. 在解压根目录执行 `python3 install.py --dry-run`，核对目标位置；再执行 `python3 install.py`。Windows 分别使用 `py -3 -X utf8 install.py --dry-run` 和 `py -3 -X utf8 install.py`。
 4. 安装器按 `package-files.json` 校验插件内容，复制实际文件并保留既有插件源备份。读取返回的 `marketplace` 与 `host_install_required`，不要固定假设个人插件源名称。
 5. 没有可用 CLI 时，来源登记后仍需用户在 Codex 插件目录安装／启用并打开新会话。应明确报告“来源已登记，宿主启用待完成”。
@@ -88,17 +88,17 @@ DSH 只扫描技能根一层（`<根>/<name>/SKILL.md`），默认根为 `~/.dsh
 
    ```powershell
    New-Item -ItemType Directory -Force "$env:USERPROFILE\.dsh\skills" | Out-Null
-   New-Item -ItemType Junction -Path "$env:USERPROFILE\.dsh\skills\yuuu-san" -Target "<仓库>\plugins\yuuu-san\skills\yuuu-san"
-   New-Item -ItemType Junction -Path "$env:USERPROFILE\.dsh\skills\yuuu-san-setup" -Target "<仓库>\plugins\yuuu-san\skills\yuuu-san-setup"
+   New-Item -ItemType Junction -Path "$env:USERPROFILE\.dsh\skills\yuuu-san-design" -Target "<仓库>\plugins\yuuu-san-design\skills\yuuu-san-design"
+   New-Item -ItemType Junction -Path "$env:USERPROFILE\.dsh\skills\yuuu-san-design-setup" -Target "<仓库>\plugins\yuuu-san-design\skills\yuuu-san-design-setup"
    ```
 
-3. 确认 DSH 的技能目录里出现 `yuuu-san`、`yuuu-san-setup`；一般无需重启，改动会在下一个模型步骤被发现。
+3. 确认 DSH 的技能目录里出现 `yuuu-san-design`、`yuuu-san-design-setup`；一般无需重启，改动会在下一个模型步骤被发现。
 4. 更新：`git -C <仓库> pull`；联接指向同一目录，不需要重装。
 
 限制：
 
 - Windows 的 `python3` 可能是应用商店占位程序，按 SKILL.md 的说明改用 `py -3 -X utf8`。
-- `yuuu-san-setup` 里的 `../../LICENSE` 在联接布局下不可达，按 SKILL.md 的摘要说明；需要全文时读仓库根 `LICENSE`。
+- `yuuu-san-design-setup` 里的 `../../LICENSE` 在联接布局下不可达，按 SKILL.md 的摘要说明；需要全文时读仓库根 `LICENSE`。
 - 移动或删除仓库目录会让联接失效，重新建立即可。
 
 ## 完成报告
