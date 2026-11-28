@@ -1,3 +1,5 @@
+<!-- 雨伞设计修改：适配本插件的入口、工具定位或执行范围。 -->
+
 Layout turns product priority into reading order, grouping, rhythm, and usable space. Diagnose the structural problem before moving boxes.
 
 ---

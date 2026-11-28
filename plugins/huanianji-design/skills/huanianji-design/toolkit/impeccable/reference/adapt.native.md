@@ -1,3 +1,5 @@
+<!-- 雨伞设计修改：适配本插件的入口、工具定位或执行范围。 -->
+
 > **Additional context needed**: target platforms/devices and usage contexts.
 
 Adapt an existing **native** design (`ios` / `android` / `adaptive`) to a different context: another device class, orientation, platform, or origin. The trap is treating adaptation as scaling. The job is rethinking the experience for the new context, inside the platform conventions of [ios.md](ios.md) / [android.md](android.md); read the target platform's reference before planning if Setup hasn't already.

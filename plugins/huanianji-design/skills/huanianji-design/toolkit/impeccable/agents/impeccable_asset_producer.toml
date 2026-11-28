@@ -1,3 +1,5 @@
+# 雨伞设计修改：适配本插件的入口及工具定位。
+
 name = "impeccable_asset_producer"
 description = "Produces clean reusable raster assets from approved Impeccable mock references without redesigning the direction."
 model_reasoning_effort = "medium"

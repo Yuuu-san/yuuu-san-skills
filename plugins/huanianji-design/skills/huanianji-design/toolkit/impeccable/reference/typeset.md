@@ -1,3 +1,5 @@
+<!-- 雨伞设计修改：适配本插件的入口、工具定位或执行范围。 -->
+
 Typography carries information, hierarchy, and voice. Improve it inside the established visual world; do not replace the identity unless the user asked to.
 
 ---

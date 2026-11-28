@@ -1,3 +1,7 @@
+<!-- 雨伞设计修改：适配本插件的入口、工具定位或执行范围。 -->
+
+只读审计用现有页面、素材与源码生成聊天报告。仅执行请求范围内的只读检查，归档或修改须有相应授权。
+
 Run systematic **technical** quality checks and generate a comprehensive report. Don't fix issues; document them for other commands to address.
 
 This is a code-level audit, not a design critique. Check what's measurable and verifiable in the implementation.
