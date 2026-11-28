@@ -1,7 +1,7 @@
 {
   "name": "huanianji-design",
   "version": "0.1.2",
-  "description": "雨伞设计：产品改版、参考复现、Web/Godot 实现与实际画面检查。",
+  "description": "雨伞设计统一处理通用界面设计、已有产品精修、参考复现和设计审查。",
   "author": {
     "name": "华年集"
   },
@@ -17,8 +17,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "雨伞设计",
-    "shortDescription": "以视觉基准推进改版与复现，实现并检查 Web/Godot 界面",
-    "longDescription": "由华年集维护。包含共同规则、精选视觉参照、产品方向、Web/Godot 公共交互、实际画面复核流程与项目设计档案。离线资源自包含，运行条件按目标电脑检查。",
+    "shortDescription": "设计、实现或复核界面，按目标项目沿用品牌与平台规范",
+    "longDescription": "包含通用前端设计方法、Impeccable 专项手册与工具、按项目采用的华年集 Web/Godot 规范及画面检查。",
     "developerName": "华年集",
     "category": "Productivity",
     "capabilities": [
@@ -27,8 +27,8 @@
     ],
     "composerIcon": "./assets/icon.svg",
     "defaultPrompt": [
-      "用雨伞设计改造这个界面，先查看相关基准，再完成实现与实际画面检查。",
-      "用雨伞设计按已选参考复现这个界面，并自行检查布局、状态和动态过程。"
+      "用雨伞设计为这个项目设计界面，结合产品内容和已有规范完成并检查实际画面。",
+      "用雨伞设计审查这个界面的可访问性、交互和窄屏表现。"
     ]
   },
   "extensions": {
