@@ -75,7 +75,7 @@ searchField({input: searchInput, clear: searchClear, list: searchList, onInput: 
 
 ## 已验证与本批边界
 
-- 本机 Web：`verify-library.js` 30 项全部通过；`verify.js` 10 项、`verify-alignment.js` 9 项不变；`verify-fragments.js` 22 项中 21 项通过，`parameters_are_per_asset` 是改动前既有的失败，未处理。
+- 本机 Web：`verify-library.js` 30 项全部通过；`verify.js` 10 项、`verify-alignment.js` 9 项不变；`verify-fragments.js` 22 项全部通过。
 - 键盘路径单独用真实按键复跑：菜单方向键与回车选择、下拉选择的方向键/Home/End/回车、菜单/抽屉/对话框的 Escape 关闭与焦点归还。
 - 本次精修后的四条外观约定：菜单拉出与收回共用位移+缩放（起点由 `@starting-style` 给）；单选用 Tab 式底纹；开关与勾选共用一种按钮形态，只换底色不拨动；输入框候选与下拉选择都是贴着输入框下缘的浮层，宽高对齐输入框。
 - 一个跨页面陷阱：样张 `app.css` 里的 `input[type="text"]` 是裸标签选择器，权重高于 `.hj-input`。它会接管任何切成 `text` 类型的密码框，连内边距一起改掉，表现就是「显示密码时行距变了」。组件内已把内边距写全，页面级样张规则也已收窄到 `.topic input[type="text"]`。
