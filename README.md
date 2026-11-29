@@ -5,9 +5,10 @@ Codex 全局协作规则、自创技能与选装的上游技能，用于版本�
 ## 内容
 
 - `codex/AGENTS.md`：全局协作规则。
-- [雨伞圆桌](skills/yuuu-san-roundtable/SKILL.md) 支持多代理排障、头脑风暴、决策审核、文档与代码审查。
-- [雨伞循环](skills/yuuu-san-loop/SKILL.md) 沿用圆桌，每轮独立复查当前实现及修复结果，直到通过验收。
-- [雨伞导航](skills/yuuu-san-skill-router/SKILL.md) 默认用雨伞循环排查 Bug，用雨伞圆桌讨论方向及复查方案。
+- [雨伞圆桌](skills/yuuu-san-roundtable/SKILL.md) 用于多方讨论、比较方案和复核决策，也可按要求共同排障或审查。
+- [雨伞排查](skills/yuuu-san-debug/SKILL.md) 定位具体异常、偶发失败和性能回退；获准修复时回到原场景复验。
+- [雨伞循环](skills/yuuu-san-loop/SKILL.md) 对照原需求独立复查已完成的成果；获准修复时逐轮复验。
+- [雨伞导航](skills/yuuu-san-skill-router/SKILL.md) 按想拿到的结果选择主持技能，具体分工见[常见分流](skills/yuuu-san-skill-router/references/routing.md)。
 - [雨伞Vtuber人设策划](skills/yuuu-san-vtuberPersona/SKILL.md)：虚拟主播的人物、声音方向、口头禅、分赛道内容与独立角色推演。
 
 `skills/` 还收录 `diagnosing-bugs`、`tdd`、`domain-modeling`、`handoff`、`codebase-design`、`grill-with-docs`、`grilling`、`writing-for-agents` 和 `improve-codebase-architecture`。这九项保持上游版本原样。[Matt Pocock Skills `5863806`](https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa)
@@ -90,13 +91,14 @@ git pull --ff-only origin main
 | `codex/AGENTS.md` 文件 | `~/.codex/AGENTS.md` | `%USERPROFILE%\.codex\AGENTS.md` |
 | `skills/yuuu-san-roundtable/` 整个目录 | `~/.agents/skills/yuuu-san-roundtable/` | `%USERPROFILE%\.agents\skills\yuuu-san-roundtable\` |
 | `skills/yuuu-san-loop/` 整个目录 | `~/.agents/skills/yuuu-san-loop/` | `%USERPROFILE%\.agents\skills\yuuu-san-loop\` |
+| `skills/yuuu-san-debug/` 整个目录 | `~/.agents/skills/yuuu-san-debug/` | `%USERPROFILE%\.agents\skills\yuuu-san-debug\` |
 | `skills/yuuu-san-skill-router/` 整个目录 | `~/.agents/skills/yuuu-san-skill-router/` | `%USERPROFILE%\.agents\skills\yuuu-san-skill-router\` |
 | `skills/yuuu-san-vtuberPersona/` 整个目录 | `~/.agents/skills/yuuu-san-vtuberPersona/` | `%USERPROFILE%\.agents\skills\yuuu-san-vtuberPersona\` |
 | `skills/` 下所选的上游技能目录 | `~/.agents/skills/` 下的同名目录 | `%USERPROFILE%\.agents\skills\` 下的同名目录 |
 
 全局规则的位置以 Codex 实际使用的 `CODEX_HOME` 为准；未自定义时才使用上表的 `.codex`。如果该目录存在 `AGENTS.override.md`，Codex 会优先使用它；先核对其用途，不能仅复制 `AGENTS.md` 就认为规则已经生效。
 
-要使用雨伞导航的默认排障和审查流程，请安装雨伞导航、雨伞循环和雨伞圆桌。雨伞循环与雨伞圆桌放在同一个技能父目录下。只安装导航时，可以用它从已安装的技能中选路。也可用「请用 $yuuu-san-loop 复查并修复这次改动」直接启动循环。
+只想排查故障，可以单独安装雨伞排查。React / Next.js 性能规则可选用已安装的 `vercel-react-best-practices`。要使用本套导航的全部分工，将导航、圆桌、排查、循环放在同一个技能父目录下。只安装导航时，它会从实际可用的技能中选路。
 
 新设备按上表安装所需技能。已有设备可能仍从 `~/.codex/skills/` 加载技能：先在 Codex 中查看该技能的实际文件路径，更新现有位置即可；不要同时在新旧位置放置两份同名技能。若要迁移，先备份并移出旧副本，再安装到新位置，最后确认技能只出现一次。
 

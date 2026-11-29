@@ -1,0 +1,4 @@
+interface:
+  display_name: "雨伞排查"
+  short_description: "沿实际故障路径查证原因，在授权范围内修复并回到原场景验证"
+  default_prompt: "用 $yuuu-san-debug 查清下面这个问题，说明证据和验证结果。"

@@ -1,6 +1,6 @@
 ---
 name: yuuu-san-roundtable
-description: "用户要求用圆桌或多代理排障、构思、复核决策、审查文稿、比对文档与实现或交叉审查代码，或委托雨伞导航执行且选中圆桌时使用。仅编辑说明时不启动。"
+description: "雨伞圆桌。多方讨论方向、权衡方案、复核决策和审阅文稿。用户指定圆桌或多代理排障、比对文档与实现或交叉审查代码时也由圆桌主持。"
 ---
 
 # 雨伞圆桌
@@ -9,7 +9,7 @@ description: "用户要求用圆桌或多代理排障、构思、复核决策、
 
 按当前任务选读参考，切换阶段再换参考。
 
-- 异常、偶发失败或性能回退，读[排障](references/debugging.md)。
+- 用户要求圆桌或多代理共同排查故障时，读[协作排障](references/debugging.md)。只讨论某个异常时，按讨论目标比较现有证据与解释，交付下一步如何区分它们。
 - 探索方向，读[头脑风暴](references/brainstorming.md)。挑战已有决定，读[决策审核](references/decision-review.md)。
 - 审方案、规格、路书或交接稿，读[文档审查](references/document-review.md)。只查文档与代码的差异，读[一致性巡检](references/document-review.md#文档与实现一致性)。
 - 核对代码改动与规格、工程规范，读[代码交叉审查](references/cross-review.md)。
