@@ -98,7 +98,7 @@ git pull --ff-only origin main
 
 全局规则的位置以 Codex 实际使用的 `CODEX_HOME` 为准；未自定义时才使用上表的 `.codex`。如果该目录存在 `AGENTS.override.md`，Codex 会优先使用它；先核对其用途，不能仅复制 `AGENTS.md` 就认为规则已经生效。
 
-只想排查故障，可以单独安装雨伞排查。React / Next.js 性能规则可选用已安装的 `vercel-react-best-practices`。要使用本套导航的全部分工，将导航、圆桌、排查、循环放在同一个技能父目录下。只安装导航时，它会从实际可用的技能中选路。
+使用雨伞循环时，把 `yuuu-san-loop`、`yuuu-san-roundtable` 和 `yuuu-san-debug` 三个目录装在同一技能父目录下。导航按需另装。只想用雨伞排查，可以单独安装，React / Next.js 性能规则可选用 `vercel-react-best-practices`。只安装导航时，它会从实际可用的技能中选路。
 
 新设备按上表安装所需技能。已有设备可能仍从 `~/.codex/skills/` 加载技能：先在 Codex 中查看该技能的实际文件路径，更新现有位置即可；不要同时在新旧位置放置两份同名技能。若要迁移，先备份并移出旧副本，再安装到新位置，最后确认技能只出现一次。
 
