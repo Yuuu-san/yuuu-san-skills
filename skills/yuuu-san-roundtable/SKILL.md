@@ -13,7 +13,7 @@ description: "雨伞圆桌。多方讨论方向、权衡方案、复核决策和
 - 探索方向，读[头脑风暴](references/brainstorming.md)。挑战已有决定，读[决策审核](references/decision-review.md)。
 - 审方案、规格、路书或交接稿，读[文档审查](references/document-review.md)。只查文档与代码的差异，读[一致性巡检](references/document-review.md#文档与实现一致性)。
 - 核对代码改动与规格、工程规范，读[代码交叉审查](references/cross-review.md)。
-- 要求反复独立复查并修复至通过，由[雨伞循环](../yuuu-san-loop/SKILL.md)主持。介绍或编辑技能按普通任务处理，明确要求用圆桌讨论技能本身才开会。
+- 要求反复独立复查并修复至通过，通常由[雨伞循环](../yuuu-san-loop/SKILL.md)主持；若用户指定圆桌主持到底，圆桌沿用循环的逐轮独审与验收条件，并负责交付。介绍或编辑技能按普通任务处理，明确要求用圆桌讨论技能本身才开会。
 
 只读、只定位或只审查时交付发现、依据和建议。获授权的修复与复验连续执行。讨论结论不授予写入、发布或生产操作权限。
 
