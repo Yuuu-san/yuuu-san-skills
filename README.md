@@ -7,7 +7,7 @@ Codex 全局协作规则、自创技能与选装的上游技能，用于版本�
 - `codex/AGENTS.md`：全局协作规则。
 - [雨伞圆桌](skills/yuuu-san-roundtable/SKILL.md) 用于多方讨论、比较方案和复核决策，也可按要求共同排障或审查。
 - [雨伞排查](skills/yuuu-san-debug/SKILL.md) 定位具体异常、偶发失败和性能回退；获准修复时回到原场景复验。
-- [雨伞循环](skills/yuuu-san-loop/SKILL.md) 对照原需求独立复查已完成的成果；获准修复时逐轮复验。
+- [雨伞循环](skills/yuuu-san-loop/SKILL.md) 点名复查即在约定范围内逐轮找 Bug 并修复。每轮调用圆桌与排查，直至最终一轮零发现且验收通过。
 - [雨伞导航](skills/yuuu-san-skill-router/SKILL.md) 按想拿到的结果选择主持技能，具体分工见[常见分流](skills/yuuu-san-skill-router/references/routing.md)。
 - [雨伞Vtuber人设策划](skills/yuuu-san-vtuberPersona/SKILL.md)：虚拟主播的人物、声音方向、口头禅、分赛道内容与独立角色推演。
 
