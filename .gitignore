@@ -5,3 +5,11 @@
 *.pem
 *.key
 .local/
+.godot/
+__pycache__/
+*.pyc
+# Godot 导入缓存：由引擎按资源内容重建，不属于插件内容。
+*.import
+# 构建批次只在 manifest 引用时显式跟踪（git add -f）；同源的重新生成会另建批次，
+# 若全部入库，仓库会随每次 build 无限增长。
+plugins/yuuu-san-design/skills/yuuu-san-design/foundation/generated/builds/*

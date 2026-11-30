@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "yuuu-san-design",
+  "version": "0.1.2",
+  "description": "雨伞设计统一处理通用界面设计、已有产品精修、参考复现和设计审查。",
+  "author": {
+    "name": "华年集"
+  },
+  "homepage": "https://github.com/Yuuu-san/yuuu-san-skills",
+  "repository": "https://github.com/Yuuu-san/yuuu-san-skills.git",
+  "license": "LicenseRef-Huanianji-Restricted",
+  "keywords": [
+    "design-system",
+    "web",
+    "godot",
+    "huanianji"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/yuuu-san-design-setup/SKILL.md",
+      "interface": {
+        "displayName": "雨伞设计",
+        "shortDescription": "设计、实现或复核界面，按目标项目沿用品牌与平台规范",
+        "longDescription": "包含通用前端设计方法、Impeccable 专项手册与工具、按项目采用的华年集 Web/Godot 规范及画面检查。",
+        "developerName": "华年集",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "composerIcon": "./assets/icon.svg",
+        "defaultPrompt": [
+          "用雨伞设计为这个项目设计界面，结合产品内容和已有规范完成并检查实际画面。",
+          "用雨伞设计审查这个界面的可访问性、交互和窄屏表现。"
+        ]
+      }
+    }
+  }
+}

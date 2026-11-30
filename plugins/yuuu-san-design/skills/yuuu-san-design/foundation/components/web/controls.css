@@ -1,0 +1,14 @@
+/* 与生成的 tokens.css 一起使用；产品可在其后覆盖布局及强调色。 */
+button{cursor:pointer;border:0;padding:0;background:transparent;border-radius:var(--hj-radius-button);position:relative;touch-action:manipulation}button:disabled{cursor:default}button:focus-visible:not([data-hj-focus-input="pointer"]),button[data-hj-focus-input="keyboard"]:focus,input:focus-visible,.checkrow:has(input:focus-visible){outline:2px solid var(--hj-accent);outline-offset:3px}button .surface{display:flex;align-items:center;justify-content:center;gap:6px;min-height:var(--hj-space-control-height,40px);padding:10px;border:1px solid var(--hj-line);border-radius:inherit;background:var(--hj-paper);box-shadow:var(--hj-shadow-raised);transform-origin:center}button:hover .surface{background:var(--hj-soft);border-color:var(--hj-accent)}button:active .surface,button[aria-pressed="true"] .surface{background:var(--hj-wash);border-color:var(--hj-accent);color:var(--hj-accent)}button[aria-pressed="true"]:hover .surface{background:var(--hj-wash);color:var(--hj-accent)}button:disabled .surface{background:var(--hj-soft);color:var(--hj-muted);border-color:var(--hj-line)}
+button[data-hj-focus-input="pointer"]:focus{outline:none}
+/* 主操作变体保留公共禁用态；产品布局不再用无条件背景覆盖状态。 */
+button.primary{border-radius:var(--hj-radius-button);font-weight:var(--hj-heading-weight)}
+button.primary:not(:disabled) .surface{background:var(--hj-action);color:var(--hj-action-ink);border-color:transparent;box-shadow:var(--hj-shadow-raised)}
+
+/* 主操作每屏只用一个；危险操作单独一档，不与普通按钮同权。 */
+button.danger:not(:disabled) .surface{background:var(--hj-danger);color:var(--hj-danger-ink);border-color:transparent;box-shadow:var(--hj-shadow-raised)}
+button.danger:hover:not(:disabled) .surface{background:color-mix(in srgb,var(--hj-danger),white 8%);color:var(--hj-danger-ink)}
+button.danger:active:not(:disabled) .surface{background:var(--hj-danger);color:var(--hj-danger-ink);border-color:transparent}
+button.primary:hover:not(:disabled) .surface{background:color-mix(in srgb,var(--hj-action),white 6%);color:var(--hj-action-ink)}
+button.primary:active:not(:disabled) .surface{background:var(--hj-action);color:var(--hj-action-ink);border-color:transparent}
+.tabs{padding:6px;border-radius:var(--hj-radius-button);background:var(--hj-soft)}.tab-row{position:relative;display:flex;gap:4px;isolation:isolate}.tab-row button{flex:1;min-width:0;white-space:nowrap;border-radius:var(--hj-radius-control)}.tab-row .surface{min-height:var(--hj-space-control-height,40px);padding:8px;border:0;background:transparent;box-shadow:none}.tab-row button:hover .surface{background:color-mix(in srgb,var(--hj-paper) 25%,transparent)}.tab-row button[aria-selected="true"]{color:var(--hj-accent)}.plate{position:absolute;top:0;bottom:0;left:0;background:var(--hj-wash);border-radius:var(--hj-radius-control);pointer-events:none;z-index:-1}

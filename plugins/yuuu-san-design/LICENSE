@@ -1,0 +1,101 @@
+Yuuu-san Design Restricted Use License
+
+Copyright (c) 2026 Huanianji (华年集). All rights not expressly granted are reserved.
+License identifier: LicenseRef-Huanianji-Restricted
+
+1. Scope
+
+This license covers the original code, design guidance, templates, configuration,
+examples, and other materials in this repository that Huanianji is entitled to
+license (the “System”). Third-party materials carrying their own licenses are
+excluded. The source is publicly available. The System is distributed under
+this restricted license and is not licensed as open source.
+
+2. Permitted non-commercial use
+
+Subject to this license, you may download, install, run, study, and evaluate the
+System free of charge for your own non-commercial purposes. You may keep
+necessary backup copies on devices lawfully under your control and make private
+modifications for those purposes. An organization's own internal non-commercial
+use is also permitted. Retain existing copyright, license, and third-party notices.
+
+You may authorize an AI assistant to read, download, verify, install, or operate
+the System on your behalf within the rights granted by this license or by a
+separate written authorization you hold. Automated execution does not expand
+those rights.
+
+3. Activities requiring prior written authorization
+
+Except where applicable law grants rights that cannot be excluded, the GitHub
+platform rights in section 4 apply, or you hold a separate valid authorization,
+you must obtain the rights holder's express written authorization in advance to:
+
+(a) resell, sublicense, or redistribute all or any protected part of the System
+    to third parties, including modified or renamed editions, packaged copies,
+    and copies embedded in other software, plugins, templates, or resource packs;
+(b) use the System commercially, including for a commercial organization's
+    profit-making internal activities, the design or development of commercial
+    products, paid products or services, commercial deliverables for clients,
+    or commercial hosting services; or
+(c) use AI, automation, or agents to carry out any of the above in circumvention
+    of this license.
+
+The authorization requirement applies both to performing commercial work using
+the System and to incorporating protected code, templates, or other System
+content into a commercial deliverable. It applies even if you do not sell the
+plugin itself, copy only part of the repository, or have an AI perform the work.
+
+Providing only a link to the official repository is not redistribution under
+this section. For authorization, contact the maintainers at
+https://github.com/Yuuu-san/yuuu-san-skills. A request, a lack of response,
+or the public availability of a download does not grant additional rights.
+
+4. Public repository on GitHub
+
+This license does not restrict rights granted to GitHub or its users under the
+GitHub Terms of Service for public repositories, including viewing the
+repository and forking it on GitHub. Those platform rights do not confer
+additional rights under this license to use the System commercially, resell
+it, or redistribute it beyond the scope of the platform terms.
+
+5. Independent works and branding
+
+This license does not, by itself, give Huanianji ownership of content you
+create independently. Protected System content copied or adapted in your work
+remains subject to the applicable license. Commercial work using the System
+still requires authorization under section 3. Ownership of independent works
+is determined by applicable law and any other valid agreements.
+
+No right is granted to use the names, logos, or trademarks of Huanianji or its
+related products as your own brand or to imply official authorship, partnership,
+or endorsement. You may accurately identify the source of materials. This
+license does not limit a lawful rights holder's pre-existing rights to use or
+separately license its own materials.
+
+6. Third-party materials
+
+Third-party materials remain subject to their respective licenses. This license
+does not replace, override, or narrow those licenses. The bundled Resource Han
+Rounded font and associated font files remain under the SIL Open Font License
+1.1. Their original copyright notices, license, and source information are
+included with the files. The restrictions on the System do not change the
+rights granted under the font license. See THIRD_PARTY_NOTICES.md in the plugin
+directory for details.
+
+7. Conditions, warranty, and liability
+
+No rights are granted beyond those described in this license. Use outside its
+scope must cease. If additional written authorization is granted, it applies
+to the parties, purposes, scope, and duration specified in that authorization.
+
+To the extent permitted by applicable law, the System is provided as is. The
+rights holder gives no warranties, including warranties of merchantability,
+fitness for a particular purpose, continued maintenance, or non-infringement,
+and accepts no liability for losses arising from use of, or inability to use,
+the System. Liability that applicable law does not allow to be excluded or
+limited is unaffected.
+
+Except when exercising rights that applicable law does not allow to be excluded
+or the GitHub platform rights in section 4, installing, running, modifying, or
+otherwise exercising permissions under this license is subject to acceptance of
+and compliance with its terms.

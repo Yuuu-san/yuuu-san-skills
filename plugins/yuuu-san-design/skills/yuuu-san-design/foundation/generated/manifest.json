@@ -1,0 +1,53 @@
+{
+  "format_version": 1,
+  "build_id": "9045eb295151067620fd",
+  "bundle": "generated/builds/9045eb295151067620fd",
+  "profiles": [
+    "baseline",
+    "creative",
+    "jade-demo",
+    "management"
+  ],
+  "inputs": {
+    "tokens/base.json": "6f47d76162d66fd08922950d74a5b5f486dddfe0bedf8e8b832a70290f1489b8",
+    "sample/content.json": "f58b731e89e4149c432600a8cfa879ee9fb1845504d1845bcf2f599f80db5bbb",
+    "sample/fragments.json": "84abb3642dda04fe9a9130ffe4fa46a211a15a83ea417564fdb3014caa93811a",
+    "build.py": "8db457bd96d30f86c5a4ea94388a744aa720de57b40dbf2d8808559cc0d4ead5",
+    "adapters/godot/generate.gd": "b2163eadee710492811f4fb0f5f73f73469cefbedd15cc1e22ed0832ef17bbe2",
+    "adapters/godot/style_contract.gd": "38baa2f0b710d0fe70d3522086fb0fbe8d7b142cc8884ad7f2c9b2335d97262f",
+    "adapters/godot/create_scene.py": "23f27205fbcc2540e07d6fd6e400b0a3fd6c991083e242f6aa0c78061084afc5",
+    "adapters/godot/create_fragments.py": "d08cf9eae4c2f4bd86d13442d61e028e1bd60ac0c4eeb79dfb3bbfdf101a288d",
+    "products/baseline.json": "41d5ca7f6823997bf923ac388d1ce5486ba8423aacd2cb512731de2ab9153062",
+    "products/creative.json": "2578985263021aeba8113cbf86f5f63ab5493698a020eee8f5b57ca9904c1849",
+    "products/jade-demo.json": "1c0cdf627a40c2e6c589c42ab7c4857c203ad4b40367e1394ab22414387624dd",
+    "products/management.json": "97d6db12759bbcef29ecfea41fee161ac0e458fa2720218e723926e1b226a705"
+  },
+  "assets": {
+    "assets/demo/starlight.svg": "015a3d5b1783334c87024fdf78e5a6ccccb63b45bbdaa7f374289ca65e156f4f",
+    "assets/demo/warmframe.svg": "0fccc04403a1803360af597a923ec23a3181cc78fc849dedea6ffdda3913d108",
+    "assets/demo/window.svg": "69812d9b01152c98a0c23b88fedf295c46323cf5dbacbabdfdaf01fbc83e888d",
+    "assets/fonts/OFL.txt": "586a072c53a12f6e4389f0eb6034f9780afcb9f0a49558e9ed299664ab1107d8",
+    "assets/fonts/ResourceHanRoundedCN-VF.otf": "ee3f276c9f9ee77c726d4e9c88350a3de73fb297633c54d510971ee636dceb1e",
+    "assets/fonts/SOURCE.json": "4465ba6540f7c8656252e1ea7fece4801a6fd6cb6c1b27946f0e23bf1d3d8bc7",
+    "assets/icons/bell.svg": "c2587cf952c6ecc1d803e46aeef9fd084d4944227943cc3f17f24b5781280bd8",
+    "assets/icons/blank.svg": "f4c3dac14e87ccae7c38b6551515442d0591e121b8ff9da4287ddddd306cb2f5",
+    "assets/icons/chevron.svg": "e72000d641289cc60b32ea34901608833c595eab45ab48da61f8dfa1627338c6",
+    "assets/icons/grabber.svg": "49bb5a3edaa1586846a9a59258bfbb58653897b7b2fa55494c395505b9399d4c",
+    "assets/icons/mic.svg": "af4f4654f2824ce37fe130db06f091302bd4ba908b64aee0bbb1bf895b1b8eab",
+    "assets/icons/slash.svg": "2b73a6071788d95f98b800519c5a7dfb6c08466ac7898b3638969d1e69a7c6dd"
+  },
+  "outputs": {
+    "generated/builds/9045eb295151067620fd/profiles.json": "86faf930da756df24c42fdb3d8c6ad59b567cb50397b193f44a493b5ed516e81",
+    "generated/builds/9045eb295151067620fd/tokens.css": "7a55cfd7afa4d4a7cdb1018c4cfa93a72da097b7d8ea47c7deb76249ad8d522f",
+    "generated/builds/9045eb295151067620fd/themes/baseline_dark.tres": "58bcc5fd0b4dbc395e419ebb57f9f83aaa1d21e5d9ccd9e06082e560b71c6974",
+    "generated/builds/9045eb295151067620fd/themes/baseline_light.tres": "55c851caf21eff2ef33412c5865f829c6a46545e6cda660354a62e238767b52c",
+    "generated/builds/9045eb295151067620fd/themes/creative_dark.tres": "fc424c649e736f42877d22bdf61a4f3a667208d8496fed3825fd7c5843ab2821",
+    "generated/builds/9045eb295151067620fd/themes/creative_light.tres": "486b532307029870aa22380979c552c95ab84698349a0f24f3d88f4f1924c02a",
+    "generated/builds/9045eb295151067620fd/themes/jade-demo_dark.tres": "944c91dcaf76f720207b565db9c454098449cbb6ec824f426ba80d4e96a11be4",
+    "generated/builds/9045eb295151067620fd/themes/jade-demo_light.tres": "2d3bec445c2653d2b7789e5f302545ed1ac3bd5465edfd54e5479c741e0a69b0",
+    "generated/builds/9045eb295151067620fd/themes/management_dark.tres": "343dd22a338a49a6579be44c4936568a5b936ea5e51dfc01cfdf01bae62035ad",
+    "generated/builds/9045eb295151067620fd/themes/management_light.tres": "9018bc25f825a452b090f744e1b3fb6173c82175a112be8f6da5aa2c50f12fc8",
+    "generated/editor-theme.tres": "55c851caf21eff2ef33412c5865f829c6a46545e6cda660354a62e238767b52c"
+  },
+  "default_profile": "baseline"
+}

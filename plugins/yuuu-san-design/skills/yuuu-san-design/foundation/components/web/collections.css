@@ -1,0 +1,872 @@
+/* 组件库扩展层：与生成的 tokens.css 和 controls.css 一起使用。
+   只读取 --hj-* 角色；不在此写死颜色、字号或间距数值。
+   圆角分层沿用共同规则 §3.5：独立浮层与主要操作用 A，小控件用对称圆角。 */
+
+/* ——— 焦点：单一来源，避免各控件各写一套 ——— */
+:where(.hj-button, .hj-field, .hj-select-native, .hj-combobox-trigger, .hj-switch, .hj-choice, .hj-menu, .hj-tab) :focus-visible,
+:where(.hj-field, .hj-combobox-trigger, .hj-switch, .hj-choice, .hj-menu-item, .hj-file-drop):focus-visible {
+  outline: var(--hj-focus-width) solid var(--hj-accent);
+  outline-offset: var(--hj-focus-offset);
+}
+
+/* ——— 下拉选择：与下拉菜单同一套浮层，触发器读按钮外观 ——— */
+.hj-select { position: relative; display: inline-flex; min-width: 0; width: 100%; }
+.hj-select-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hj-space-tight);
+  width: 100%;
+  min-height: var(--hj-space-control-height);
+  padding: 0 12px;
+  border: 1px solid var(--hj-control-line);
+  border-radius: var(--hj-radius-control);
+  background: var(--hj-soft);
+  color: var(--hj-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.hj-select-toggle:hover:not(:disabled) { border-color: var(--hj-accent); }
+.hj-select-toggle:disabled { color: var(--hj-muted); cursor: not-allowed; opacity: .7; }
+.hj-select[data-open="true"] .hj-select-toggle { border-color: var(--hj-accent); box-shadow: 0 0 0 1px var(--hj-accent); }
+.hj-select-value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hj-select-toggle svg { flex: 0 0 auto; color: var(--hj-muted); transition: rotate var(--hj-motion-overlay) cubic-bezier(.215,.61,.355,1); }
+.hj-select[data-open="true"] .hj-select-toggle svg { rotate: 180deg; }
+
+/* ——— 开关与勾选共用一种按钮形态：按下变色，不拨动、不画对勾（共同规则 §3.9） ——— */
+.hj-switch,
+.hj-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--hj-space-control-height);
+  padding: 0 14px;
+  border: 1px solid var(--hj-control-line);
+  border-radius: var(--hj-radius-control);
+  background: var(--hj-soft);
+  color: var(--hj-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--hj-motion-select) ease, border-color var(--hj-motion-select) ease, color var(--hj-motion-select) ease;
+}
+.hj-switch:hover:not(:disabled):not([aria-checked="true"]),
+.hj-check:hover:not(:disabled):not([aria-pressed="true"]) { border-color: var(--hj-accent); }
+.hj-switch[aria-checked="true"],
+.hj-check[aria-pressed="true"] {
+  background: var(--hj-action);
+  border-color: transparent;
+  color: var(--hj-action-ink);
+  font-weight: var(--hj-heading-weight);
+}
+.hj-switch:disabled,
+.hj-check:disabled { color: var(--hj-muted); cursor: not-allowed; opacity: .55; }
+.hj-switch-label { font-size: calc(var(--hj-font-body) * var(--text-scale, 1)); }
+
+/* 勾选已并入开关形态：保留 `.hj-checks` 只做纵向排布，不再有独立对勾外观。 */
+.hj-checks { display: flex; flex-wrap: wrap; gap: var(--hj-space-tight); }
+
+/* ——— 单选组：与 Tab 同一套底纹标记，靠选中底块而不是圆点表意 ——— */
+.hj-choice-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px;
+  border-radius: var(--hj-radius-button);
+  background: var(--hj-soft);
+  isolation: isolate;
+}
+.hj-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hj-space-control-height);
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--hj-radius-control);
+  background: transparent;
+  color: var(--hj-ink);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--hj-motion-select) ease, color var(--hj-motion-select) ease;
+}
+.hj-choice:hover:not([aria-checked="true"]) { background: color-mix(in srgb, var(--hj-paper) 55%, transparent); }
+.hj-choice[aria-checked="true"] { background: var(--hj-paper); color: var(--hj-accent); box-shadow: var(--hj-shadow-raised); }
+.hj-choice:disabled { color: var(--hj-muted); cursor: not-allowed; }
+
+/* ——— 滑块：原生 range 统一外观 ——— */
+.hj-slider { display: grid; gap: var(--hj-space-label); width: 100%; }
+.hj-slider input[type="range"] {
+  width: 100%;
+  margin: 0;
+  height: 22px;
+  accent-color: var(--hj-accent);
+  background: transparent;
+  cursor: pointer;
+}
+.hj-slider-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hj-space-tight); font-size: calc(var(--hj-font-small) * var(--text-scale, 1)); }
+.hj-slider output { color: var(--hj-accent); font-variant-numeric: tabular-nums; }
+
+/* ——— 标签与徽标 ——— */
+.hj-tags { display: flex; flex-wrap: wrap; gap: var(--hj-space-label); }
+.hj-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  background: var(--hj-soft);
+  color: var(--hj-ink);
+  font-size: calc(var(--hj-font-small) * var(--text-scale, 1));
+  white-space: nowrap;
+}
+.hj-tag[data-tone="accent"] { background: var(--hj-wash); color: var(--hj-accent); }
+.hj-tag[data-tone="success"] { color: var(--hj-success); }
+.hj-tag[data-tone="warning"] { color: var(--hj-warning); }
+.hj-tag[data-tone="error"] { color: var(--hj-error); }
+.hj-tag-close {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+}
+.hj-tag-close:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
+
+/* ——— 下拉菜单：浮层，读层级与浮层阴影令牌 ——— */
+.hj-menu-wrap { position: relative; display: inline-flex; }
+/* 拉出与收回共用一套位移与缩放：起点贴住触发器并略缩，落到原位后完全清晰。
+   关闭态写在 display:none 里，所以起点必须由 @starting-style 提供。 */
+.hj-menu {
+  position: absolute;
+  top: calc(100% + var(--hj-space-overlay-offset));
+  left: 0;
+  z-index: var(--hj-layer-overlay);
+  min-width: 100%;
+  max-height: min(420px, 60dvh);
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid var(--hj-line);
+  border-radius: var(--hj-radius-button);
+  background: var(--hj-paper);
+  box-shadow: var(--hj-shadow-overlay);
+  transform-origin: top center;
+  transition: opacity var(--hj-motion-overlay) ease,
+              translate var(--hj-motion-overlay) cubic-bezier(.215,.61,.355,1),
+              scale var(--hj-motion-overlay) cubic-bezier(.215,.61,.355,1),
+              display var(--hj-motion-overlay) allow-discrete;
+}
+.hj-menu:not([hidden]) { display: grid; gap: 2px; opacity: 1; translate: 0 0; scale: 1; }
+.hj-menu[hidden] { display: none; opacity: 0; translate: 0 calc(var(--hj-motion-overlay-lift) * -1px); scale: var(--hj-motion-overlay-scale); }
+@starting-style {
+  .hj-menu:not([hidden]) { opacity: 0; translate: 0 calc(var(--hj-motion-overlay-lift) * -1px); scale: var(--hj-motion-overlay-scale); }
+}
+.hj-menu[data-placement="end"] { left: auto; right: 0; }
+
+/* ——— 建议与组合框：输入框下缘浮出同一套菜单 ——— */
+/* 浮层靠外层定位，不占布局；输入框本身仍撑满所在列。 */
+.hj-combobox { position: relative; display: block; min-width: 0; }
+/* 包成浮层容器后输入框不再是 .hj-field 的直接子项，宽度规则够不到；这里补回整行。 */
+.hj-combobox > .hj-input { width: 100%; }
+.hj-combobox > .hj-menu { top: calc(100% + var(--hj-space-overlay-offset)); }
+.hj-combobox[data-open="true"] .hj-input { border-color: var(--hj-accent); box-shadow: 0 0 0 1px var(--hj-accent); }
+/* 筛选没有结果时留一行说明，避免只剩一个空面板。 */
+.hj-menu[data-empty="true"]::after {
+  content: attr(data-empty-text);
+  padding: 10px 12px;
+  color: var(--hj-muted);
+  font-size: calc(var(--hj-font-small) * var(--text-scale, 1));
+}
+.hj-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--hj-space-control-height-small);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--hj-radius-micro);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.hj-menu-item:hover:not(:disabled) { background: var(--hj-soft); }
+.hj-menu-item[aria-checked="true"] { color: var(--hj-accent); }
+/* 列表里键盘/鼠标指向的项用底纹，不改焦点：焦点始终留在触发器或输入框上。 */
+.hj-menu-item[aria-selected="true"],
+.hj-menu-item.is-active { background: var(--hj-wash); color: var(--hj-accent); }
+.hj-menu-item[aria-selected="true"]::after { content: ""; margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.hj-menu-item:disabled { color: var(--hj-muted); cursor: not-allowed; }
+.hj-menu-separator { height: 1px; margin: 4px 2px; background: var(--hj-line); }
+.hj-menu-caption {
+  padding: 6px 12px 4px;
+  color: var(--hj-muted);
+  font-size: calc(var(--hj-font-small) * var(--text-scale, 1));
+}
+
+/* ——— 提示：悬停/聚焦出现，不承载唯一信息 ——— */
+.hj-tooltip {
+  position: fixed;
+  z-index: var(--hj-layer-toast);
+  max-width: 260px;
+  padding: 6px 10px;
+  border-radius: var(--hj-radius-micro);
+  background: var(--hj-ink);
+  color: var(--hj-paper);
+  font-size: calc(var(--hj-font-small) * var(--text-scale, 1));
+  line-height: 1.45;
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 4px;
+  transition: opacity var(--hj-motion-tooltip) ease, translate var(--hj-motion-tooltip) ease;
+}
+.hj-tooltip[data-open="true"] { opacity: 1; translate: 0 0; }
+
+/* ——— 对话框：原生 dialog 承载焦点边界与 Esc，面板用 A 的非对称轮廓 ——— */
+.hj-dialog {
+  width: min(100% - var(--hj-space-page-small) * 2, 520px);
+  max-height: calc(100dvh - var(--hj-space-page-small) * 2);
+  overflow: auto;
+  padding: var(--hj-space-panel);
+  border: 0;
+  border-radius: var(--hj-radius-panel);
+  background: var(--hj-paper);
+  color: var(--hj-ink);
+  box-shadow: var(--hj-shadow-overlay);
+  gap: var(--hj-space-section);
+  translate: 0 0;
+  scale: 1;
+  opacity: 1;
+  transition: translate var(--hj-motion-overlay) cubic-bezier(.215,.61,.355,1), scale var(--hj-motion-overlay) cubic-bezier(.215,.61,.355,1), opacity var(--hj-motion-overlay) ease, overlay var(--hj-motion-overlay) allow-discrete, display var(--hj-motion-overlay) allow-discrete;
+}
+/* 关闭态不给 display，交给浏览器原生 dialog:not([open]) 的 display:none；
+   作者样式一旦写 display:grid 就会盖掉它，让关闭的浮层继续占位并撑宽页面。 */
+.hj-dialog[open] { display: grid; }
+.hj-dialog:not([open]) { translate: 0 8px; scale: .985; opacity: 0; }
+/* 入场起点必须由 @starting-style 提供，关闭态写在 display:none 里取不到首帧。 */
+@starting-style { .hj-dialog[open] { translate: 0 8px; scale: .985; opacity: 0; } }
+.hj-dialog::backdrop {
+  background: color-mix(in srgb, var(--hj-ink) 42%, transparent);
+  opacity: 1;
+  transition: opacity var(--hj-motion-overlay) ease, overlay var(--hj-motion-overlay) allow-discrete, display var(--hj-motion-overlay) allow-discrete;
+}
+.hj-dialog:not([open])::backdrop { opacity: 0; }
+@starting-style { .hj-dialog[open]::backdrop { opacity: 0; } }
+.hj-dialog-head { display: flex; align-items: start; justify-content: space-between; gap: var(--hj-space-group); }
+.hj-dialog-head h2 { margin: 0; font-size: calc(var(--hj-font-section) * var(--text-scale, 1)); font-weight: var(--hj-heading-weight); }
+.hj-dialog-body { display: grid; gap: var(--hj-space-group); }
+.hj-dialog-actions { display: flex; justify-content: flex-end; gap: var(--hj-space-tight); flex-wrap: wrap; }
+
+/* ——— 通知条：不打断操作 ——— */
+.hj-toast-stack {
+  position: fixed;
+  right: var(--hj-space-page-small);
+  bottom: var(--hj-space-page-small);
+  z-index: var(--hj-layer-toast);
+  display: grid;
+  gap: var(--hj-space-tight);
+  justify-items: end;
+}
+.hj-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--hj-space-group);
+  max-width: 340px;
+  padding: 12px 16px;
+  border: 1px solid var(--hj-line);
+  border-radius: var(--hj-radius-small);
+  background: var(--hj-paper);
+  box-shadow: var(--hj-shadow-overlay);
+  font-size: calc(var(--hj-font-small) * var(--text-scale, 1));
+}
+.hj-toast[data-tone="success"] { border-color: var(--hj-success); }
+.hj-toast[data-tone="error"] { border-color: var(--hj-error); }
+
+/* ——— 进度：不确定进度不伪造百分比 ——— */
+.hj-progress { display: grid; gap: var(--hj-space-label); width: 100%; }
+.hj-progress-track {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--hj-soft);
+}
+.hj-progress-fill { height: 100%; width: 0; border-radius: inherit; background: var(--hj-accent); transition: width var(--hj-motion-release) ease; }
+.hj-progress[data-indeterminate="true"] .hj-progress-fill {
+  width: 34%;
+  background: linear-gradient(90deg, transparent, var(--hj-accent), transparent);
+  animation: hj-progress-sweep var(--hj-motion-progress) linear infinite;
+}
+@keyframes hj-progress-sweep { from { translate: -100% 0; } to { translate: 300% 0; } }
+
+/* ——— 骨架屏：加载时占位，避免布局跳动 ——— */
+.hj-skeleton {
+  border-radius: var(--hj-radius-micro);
+  background: linear-gradient(90deg, var(--hj-soft), color-mix(in srgb, var(--hj-soft) 55%, var(--hj-line)), var(--hj-soft));
+  background-size: 200% 100%;
+  animation: hj-skeleton-shift var(--hj-motion-progress) ease-in-out infinite;
+}
+@keyframes hj-skeleton-shift { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* ——— 分页 ——— */
+.hj-pagination { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.hj-page {
+  min-width: var(--hj-space-control-height-small);
+  height: var(--hj-space-control-height-small);
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--hj-radius-compact);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.hj-page:hover:not(:disabled) { background: var(--hj-soft); }
+.hj-page[aria-current="page"] { border-color: var(--hj-accent); color: var(--hj-accent); }
+.hj-page:disabled { color: var(--hj-muted); cursor: not-allowed; }
+
+/* ——— 面包屑 ——— */
+.hj-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: calc(var(--hj-font-small) * var(--text-scale, 1)); color: var(--hj-muted); }
+.hj-breadcrumb a { color: inherit; text-underline-offset: 3px; }
+.hj-breadcrumb [aria-current="page"] { color: var(--hj-ink); }
+.hj-breadcrumb-separator { color: var(--hj-line); }
+
+/* ——— 列表行与紧凑条目 ——— */
+.hj-list { display: grid; gap: 2px; }
+.hj-list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--hj-space-group);
+  min-height: var(--hj-space-control-height);
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--hj-radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  width: 100%;
+}
+.hj-list-item:hover { background: var(--hj-soft); }
+.hj-list-item[aria-selected="true"] { background: var(--hj-wash); color: var(--hj-accent); }
+
+/* ——— 空状态 ——— */
+.hj-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--hj-space-group);
+  padding: var(--hj-space-section) var(--hj-space-group);
+  text-align: center;
+  color: var(--hj-muted);
+}
+.hj-empty strong { color: var(--hj-ink); font-weight: var(--hj-heading-weight); }
+
+/* ——— 危险操作与内联提示 ——— */
+.hj-alert {
+  display: grid;
+  gap: var(--hj-space-label);
+  padding: 12px 14px;
+  border: 1px solid var(--hj-line);
+  border-radius: var(--hj-radius-small);
+  background: var(--hj-soft);
+  font-size: calc(var(--hj-font-small) * var(--text-scale, 1));
+}
+.hj-alert[data-tone="error"] { border-color: var(--hj-error); color: var(--hj-error); }
+.hj-alert[data-tone="warning"] { border-color: var(--hj-warning); color: var(--hj-warning); }
+.hj-alert[data-tone="success"] { border-color: var(--hj-success); color: var(--hj-success); }
+.hj-alert strong { color: inherit; }
+
+/* ——— 表单字段：标签、说明与错误共用一个纵向节奏 ——— */
+.hj-field { display: grid; gap: var(--hj-space-label); min-width: 0; }
+.hj-field-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--hj-space-tight);
+  font-size: calc(var(--hj-font-small) * var(--text-scale, 1));
+  color: var(--hj-ink);
+}
+.hj-field-label[data-required="true"]::after { content: "必填"; color: var(--hj-muted); font-size: calc(var(--hj-font-small) * var(--text-scale, 1)); }
+.hj-field-help, .hj-field-message {
+  margin: 0;
+  font-size: calc(var(--hj-font-small) * var(--text-scale, 1));
+  color: var(--hj-muted);
+  line-height: 1.5;
+}
+.hj-field-message:empty { display: none; }
+.hj-field-message[data-status="error"] { color: var(--hj-error); }
+.hj-field-message[data-status="success"] { color: var(--hj-success); }
+.hj-field-message[data-status="pending"] { color: var(--hj-accent); }
+.hj-field-textarea { width: 100%; min-height: 92px; resize: vertical; line-height: var(--hj-line-height); }
+
+/* ——— 复选组：勾选用于待办与核对，不用作通用开关 ——— */
+
+/* ——— 头像与身份行：不用 A 的非对称轮廓，普通圆角矩形与正圆 ——— */
+.hj-avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border-radius: var(--hj-radius-small);
+  background: var(--hj-wash);
+  color: var(--hj-accent);
+  font-size: calc(var(--hj-font-small) * var(--text-scale, 1));
+  font-weight: var(--hj-heading-weight);
+  overflow: hidden;
+}
+.hj-avatar[data-shape="circle"] { border-radius: 50%; }
+.hj-avatar[data-size="large"] { width: 52px; height: 52px; font-size: calc(var(--hj-font-section) * var(--text-scale, 1)); }
+.hj-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.hj-identity { display: flex; align-items: center; gap: var(--hj-space-group); min-width: 0; }
+.hj-identity-text { display: grid; gap: 2px; min-width: 0; }
+.hj-identity-name { font-weight: var(--hj-heading-weight); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ——— 统计 ——— */
+.hj-stats { display: flex; flex-wrap: wrap; gap: var(--hj-space-section); }
+.hj-stat { display: grid; gap: 4px; min-width: 96px; }
+.hj-stat-value { font-size: calc(var(--hj-font-title) * var(--text-scale, 1)); font-weight: var(--hj-heading-weight); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.hj-stat-label { font-size: calc(var(--hj-font-small) * var(--text-scale, 1)); color: var(--hj-muted); }
+
+/* ——— 分隔与卡片 ——— */
+.hj-divider { height: 1px; border: 0; margin: 0; background: var(--hj-line); }
+.hj-divider[data-vertical="true"] { width: 1px; height: auto; align-self: stretch; }
+.hj-card {
+  padding: var(--hj-space-frame);
+  border-radius: var(--hj-radius-frame);
+  background: var(--hj-paper);
+  box-shadow: var(--hj-shadow-raised);
+  display: grid;
+  gap: var(--hj-space-group);
+  min-width: 0;
+}
+.hj-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hj-space-group); }
+.hj-card-head h3 { margin: 0; font-size: calc(var(--hj-font-section) * var(--text-scale, 1)); font-weight: var(--hj-heading-weight); }
+
+/* ——— 表格：表头组织一整行，选中用行底色而非竖条 ——— */
+.hj-table-wrap { overflow: auto; border-radius: var(--hj-radius-small); min-width: 0; }
+.hj-table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; font-variant-numeric: tabular-nums; }
+.hj-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--hj-line);
+  background: var(--hj-paper);
+  color: var(--hj-muted);
+  font-size: calc(var(--hj-font-small) * var(--text-scale, 1));
+  font-weight: var(--hj-font-weight);
+  white-space: nowrap;
+}
+.hj-table td { padding: 11px 12px; border-bottom: 1px solid var(--hj-line); vertical-align: middle; }
+.hj-table tbody tr:hover td { background: var(--hj-soft); }
+/* 普通 table 上 aria-selected 不合法，选中态走 data-selected；grid/treegrid 才用 ARIA。 */
+.hj-table tbody tr[data-selected="true"] td { background: var(--hj-wash); }
+.hj-table tbody tr:last-child td { border-bottom: 0; }
+.hj-table td[data-align="end"], .hj-table th[data-align="end"] { text-align: right; }
+.hj-table-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  border: 0;
+  border-radius: var(--hj-radius-micro);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.hj-table-sort:hover { color: var(--hj-ink); background: var(--hj-soft); }
+.hj-table-sort .hj-sort-mark { width: 0; height: 0; border: 4px solid transparent; border-top-color: currentColor; margin-top: 3px; opacity: .35; }
+/* aria-sort 属于列头，不属于按钮；样式从 th 读取，按钮只提供点击目标。 */
+th[aria-sort="ascending"] .hj-sort-mark { border-top-color: transparent; border-bottom-color: currentColor; margin-top: -3px; opacity: 1; }
+th[aria-sort="descending"] .hj-sort-mark { opacity: 1; }
+
+/* ——— 描述列表：键值对，标签列对齐 ——— */
+.hj-desc { display: grid; gap: var(--hj-space-label); margin: 0; font-size: calc(var(--hj-font-small) * var(--text-scale, 1)); }
+.hj-desc > div { display: grid; grid-template-columns: minmax(56px, max-content) minmax(0, 1fr); gap: var(--hj-space-group); align-items: baseline; }
+.hj-desc dt { color: var(--hj-muted); }
+.hj-desc dd { margin: 0; }
+
+/* ——— 抽屉：从侧边进入的补充面板，用原生 dialog 承载焦点 ——— */
+.hj-drawer {
+  width: min(100%, 420px);
+  max-width: calc(100vw - var(--hj-space-page-small));
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: var(--hj-space-panel);
+  border: 0;
+  background: var(--hj-paper);
+  color: var(--hj-ink);
+  box-shadow: var(--hj-shadow-overlay);
+  align-content: start;
+  gap: var(--hj-space-section);
+  translate: 0 0;
+  transition: translate var(--hj-motion-overlay) cubic-bezier(.215,.61,.355,1), overlay var(--hj-motion-overlay) allow-discrete, display var(--hj-motion-overlay) allow-discrete;
+}
+/* 同对话框：关闭态保持浏览器默认的 display:none。 */
+.hj-drawer[open] { display: grid; }
+.hj-drawer:not([open]) { translate: 100% 0; }
+@starting-style { .hj-drawer[open] { translate: 100% 0; } }
+.hj-drawer::backdrop {
+  background: color-mix(in srgb, var(--hj-ink) 42%, transparent);
+  opacity: 1;
+  transition: opacity var(--hj-motion-overlay) ease, overlay var(--hj-motion-overlay) allow-discrete, display var(--hj-motion-overlay) allow-discrete;
+}
+.hj-drawer:not([open])::backdrop { opacity: 0; }
+@starting-style { .hj-drawer[open]::backdrop { opacity: 0; } }
+
+/* ——— 气泡：锚定的小浮层，承载说明或轻量表单 ——— */
+.hj-popover-wrap { position: relative; display: inline-flex; }
+.hj-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: var(--hj-layer-overlay);
+  width: max-content;
+  max-width: 280px;
+  padding: var(--hj-space-group);
+  border-radius: var(--hj-radius-frame);
+  background: var(--hj-paper);
+  box-shadow: var(--hj-shadow-overlay);
+  display: none;
+  gap: var(--hj-space-tight);
+  font-size: calc(var(--hj-font-small) * var(--text-scale, 1));
+  line-height: 1.55;
+}
+.hj-popover[data-open="true"] { display: grid; }
+.hj-popover[data-placement="end"] { left: auto; right: 0; }
+
+/* ——— 搜索框：带清空入口 ——— */
+.hj-search { position: relative; display: flex; align-items: center; width: 100%; }
+.hj-search input { flex: 1; min-width: 0; padding-right: 36px; }
+/* 原生 search 自带一个清空按钮，和我们自己的会并排成两个 ×；只留一个。 */
+.hj-search input::-webkit-search-cancel-button,
+.hj-search input::-webkit-search-decoration { appearance: none; display: none; }
+.hj-search-clear {
+  position: absolute;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--hj-muted);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+}
+.hj-search-clear:hover { background: var(--hj-soft); color: var(--hj-ink); }
+.hj-search-clear[hidden] { display: none; }
+
+/* ——— 密码：切换可见，不改变实际值 ——— */
+.hj-password { position: relative; display: flex; align-items: center; width: 100%; }
+/* 内边距在这里写全：切换可见会把 type 改成 text，页面级 input[type="text"] 规则会顺带改掉内边距与行高。 */
+.hj-password input { flex: 1; min-width: 0; padding: 10px 44px 10px 12px; }
+/* 图标按钮用正方形命中区：文字换成图标时行高与文字基线不再变化。 */
+.hj-password-toggle {
+  position: absolute;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--hj-radius-micro);
+  background: transparent;
+  color: var(--hj-muted);
+  cursor: pointer;
+  line-height: 0;
+}
+.hj-password-toggle:hover { background: var(--hj-soft); color: var(--hj-ink); }
+.hj-password-toggle svg { width: 18px; height: 18px; }
+
+/* ——— 数字输入：步进按钮保持命中面积 ——— */
+.hj-number { display: inline-flex; align-items: stretch; border: 1px solid var(--hj-control-line); border-radius: var(--hj-radius-control); background: var(--hj-soft); overflow: hidden; }
+.hj-number input {
+  width: 72px;
+  min-height: var(--hj-space-control-height);
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--hj-ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.hj-number input:focus-visible { outline: var(--hj-focus-width) solid var(--hj-accent); outline-offset: calc(var(--hj-focus-width) * -1); }
+/* 已有自绘步进按钮，隐藏原生上下箭头，避免同一操作出现两个入口。
+   仍保留输入框本身的可编辑能力，直接键入数字同样有效。 */
+.hj-number input::-webkit-outer-spin-button,
+.hj-number input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+.hj-number input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
+.hj-number button {
+  width: 34px;
+  border: 0;
+  background: transparent;
+  color: var(--hj-ink);
+  font: inherit;
+  font-size: calc(var(--hj-font-section) * var(--text-scale, 1));
+  line-height: 1;
+  cursor: pointer;
+}
+.hj-number button:hover:not(:disabled) { background: var(--hj-soft); color: var(--hj-accent); }
+.hj-number button:disabled { color: var(--hj-muted); cursor: not-allowed; }
+
+/* ——— 上传：拖放区与文件行 ——— */
+.hj-upload { display: grid; gap: var(--hj-space-tight); }
+.hj-file-drop {
+  display: grid;
+  justify-items: center;
+  gap: var(--hj-space-label);
+  padding: var(--hj-space-frame);
+  border: 1px dashed var(--hj-control-line);
+  border-radius: var(--hj-radius-frame);
+  background: var(--hj-soft);
+  color: var(--hj-muted);
+  text-align: center;
+  font-size: calc(var(--hj-font-small) * var(--text-scale, 1));
+  cursor: pointer;
+  transition: border-color var(--hj-motion-select) ease, background var(--hj-motion-select) ease;
+}
+.hj-file-drop:hover, .hj-file-drop[data-dragover="true"] { border-color: var(--hj-accent); background: var(--hj-wash); color: var(--hj-accent); }
+.hj-file-drop strong { color: var(--hj-ink); font-weight: var(--hj-heading-weight); }
+.hj-file-drop[data-dragover="true"] strong { color: var(--hj-accent); }
+.hj-file-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.hj-file-item {
+  display: flex;
+  align-items: center;
+  gap: var(--hj-space-tight);
+  padding: 8px 10px;
+  border-radius: var(--hj-radius-small);
+  background: var(--hj-soft);
+  font-size: calc(var(--hj-font-small) * var(--text-scale, 1));
+  min-width: 0;
+}
+.hj-file-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hj-file-size { color: var(--hj-muted); font-variant-numeric: tabular-nums; }
+
+/* ——— 标签输入：输入框在前，已选标签依次排在后面 ——— */
+.hj-tag-input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--hj-space-control-height);
+  padding: 6px;
+  border: 1px solid var(--hj-control-line);
+  border-radius: var(--hj-radius-small);
+  background: var(--hj-soft);
+}
+.hj-tag-input:focus-within { border-color: var(--hj-accent); box-shadow: 0 0 0 1px var(--hj-accent); }
+/* 输入框不抢满整行，留出位置让标签紧跟其后依次排开。 */
+.hj-tag-input input { flex: 0 1 96px; min-width: 72px; border: 0; background: transparent; color: var(--hj-ink); font: inherit; padding: 4px; outline: none; }
+.hj-tag-input:has(.hj-tag) input { flex: 0 1 120px; }
+/* 输入框在前，标签依次在其后；标签本身需要可见的承载面。 */
+.hj-tag-input > input { order: 0; }
+.hj-tag-input > .hj-tag {
+  order: 1;
+  min-height: 28px;
+  border: 1px solid var(--hj-line);
+  background: var(--hj-paper);
+  color: var(--hj-ink);
+}
+
+/* ——— 步骤条 ——— */
+.hj-steps { display: flex; flex-wrap: wrap; gap: var(--hj-space-group); margin: 0; padding: 0; list-style: none; counter-reset: hj-step; }
+.hj-step { display: flex; align-items: center; gap: 10px; color: var(--hj-muted); font-size: calc(var(--hj-font-small) * var(--text-scale, 1)); }
+.hj-step::before {
+  counter-increment: hj-step;
+  content: counter(hj-step);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  border: 1px solid var(--hj-control-line);
+  border-radius: 50%;
+  font-variant-numeric: tabular-nums;
+}
+.hj-step[aria-current="step"] { color: var(--hj-ink); }
+.hj-step[aria-current="step"]::before { border-color: var(--hj-action); background: var(--hj-action); color: var(--hj-action-ink); }
+.hj-step[data-state="done"] { color: var(--hj-ink); }
+.hj-step[data-state="done"]::before { content: "\2713"; border-color: var(--hj-accent); color: var(--hj-accent); }
+.hj-step-separator { align-self: center; width: 18px; height: 1px; background: var(--hj-line); }
+
+/* ——— 侧栏导航：选中底块在项之间连续移动，与 Tab 同一表达 ——— */
+.hj-sidenav { position: relative; display: grid; gap: 2px; min-width: 0; isolation: isolate; }
+.hj-sidenav-plate {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  width: 0;
+  height: 0;
+  border-radius: var(--hj-radius-compact);
+  background: var(--hj-wash);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform var(--hj-motion-select) cubic-bezier(.215,.61,.355,1),
+              width var(--hj-motion-select) cubic-bezier(.215,.61,.355,1),
+              height var(--hj-motion-select) cubic-bezier(.215,.61,.355,1),
+              opacity var(--hj-motion-select) ease;
+}
+.hj-sidenav-title { margin: var(--hj-space-group) 0 var(--hj-space-label); padding: 0 10px; color: var(--hj-muted); font-size: calc(var(--hj-font-small) * var(--text-scale, 1)); font-weight: var(--hj-font-weight); }
+.hj-sidenav-title:first-child { margin-top: 0; }
+.hj-sidenav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--hj-space-control-height-small);
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--hj-radius-compact);
+  background: transparent;
+  color: var(--hj-ink);
+  font: inherit;
+  font-size: calc(var(--hj-font-small) * var(--text-scale, 1));
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.hj-sidenav-link:hover { background: var(--hj-soft); }
+/* 选中态交给移动底块，链接自己只改字色，避免新旧两处底纹重叠。 */
+.hj-sidenav-link[aria-current="page"] { color: var(--hj-accent); }
+.hj-sidenav-link[aria-current="page"]:hover { background: transparent; }
+
+/* ——— 工具条：把操作与说明排成一行 ——— */
+.hj-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hj-space-tight);
+  min-height: var(--hj-space-control-height);
+  padding: 6px;
+  border-radius: var(--hj-radius-small);
+  background: var(--hj-soft);
+}
+.hj-toolbar .hj-toolbar-spacer { flex: 1; }
+
+/* ——— 徽标与加载 ——— */
+.hj-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--hj-action);
+  color: var(--hj-action-ink);
+  font-size: 11px;
+  font-weight: var(--hj-heading-weight);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.hj-badge[data-tone="error"] { background: var(--hj-error); color: var(--hj-paper); }
+.hj-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--hj-accent); }
+.hj-dot[data-tone="success"] { background: var(--hj-success); }
+.hj-dot[data-tone="warning"] { background: var(--hj-warning); }
+.hj-dot[data-tone="error"] { background: var(--hj-error); }
+.hj-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--hj-line);
+  border-top-color: var(--hj-accent);
+  border-radius: 50%;
+  animation: hj-spin calc(var(--hj-motion-progress) * .6) linear infinite;
+}
+@keyframes hj-spin { to { rotate: 360deg; } }
+
+/* ——— 头像组与分割按钮 ——— */
+/* 本系统的头像是文字块而非图片，重叠会压掉姓名笔画；改为紧凑并排。 */
+.hj-avatar-group { display: inline-flex; align-items: center; gap: 4px; }
+.hj-avatar-group .hj-avatar-group-more { margin-left: 4px; }
+.hj-avatar-group-more { color: var(--hj-muted); font-size: calc(var(--hj-font-small) * var(--text-scale, 1)); }
+/* 两段必须等高：共同按钮的最小高度与内边距按文字算，箭头段没有文字会被拉矮。 */
+.hj-split-button { display: inline-flex; align-items: stretch; gap: 1px; }
+.hj-split-button > button { display: flex; }
+.hj-split-button > button > .surface { height: 100%; }
+/* 箭头段只有图标、宽度约为文字段一半，沿用 20px 右上角会占去自身宽度的四成以上，
+   看起来比左段尖锐；这一档按窄段宽度单独收窄，两段曲线才接得上。 */
+.hj-split-button > button:first-child { border-radius: var(--hj-radius-split-start); }
+.hj-split-button > button:last-child { border-radius: var(--hj-radius-split-end); }
+.hj-split-button > button:last-child > .surface { padding-inline: var(--hj-space-group); }
+/* 分割线用背景分开两段，避免边框叠出双线。 */
+.hj-split-button > button + button { margin-left: 1px; }
+
+/* ——— 链接按钮与键帽 ——— */
+.hj-link {
+  border: 0;
+  padding: 0;
+  border-radius: var(--hj-radius-micro);
+  background: transparent;
+  color: var(--hj-accent);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hj-link:disabled { color: var(--hj-muted); cursor: not-allowed; text-decoration: none; }
+.hj-kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 1px solid var(--hj-line);
+  border-bottom-width: 2px;
+  border-radius: var(--hj-radius-micro);
+  background: var(--hj-soft);
+  color: var(--hj-ink);
+  font: inherit;
+  font-size: calc(var(--hj-font-small) * var(--text-scale, 1));
+  line-height: 1.3;
+}
+
+/* ——— 手风琴：多条展开共用一套外观 ——— */
+.hj-accordion { display: grid; gap: 2px; }
+.hj-accordion-item { border-radius: var(--hj-radius-control); background: var(--hj-soft); overflow: hidden; }
+.hj-accordion-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hj-space-tight);
+  width: 100%;
+  min-height: var(--hj-space-control-height);
+  padding: 0 12px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.hj-accordion-trigger:hover { background: color-mix(in srgb, var(--hj-paper) 40%, transparent); }
+.hj-accordion-trigger svg { transition: rotate var(--hj-motion-expand) cubic-bezier(.215,.61,.355,1); color: var(--hj-muted); }
+.hj-accordion-trigger[aria-expanded="true"] svg { rotate: 180deg; }
+.hj-accordion-region { overflow: hidden; }
+.hj-accordion-inner { padding: 0 12px 14px; display: grid; gap: var(--hj-space-label); font-size: calc(var(--hj-font-small) * var(--text-scale, 1)); line-height: 1.6; }
+
+/* ——— 减少动态：关掉过渡后，关闭态的位移动画自然失效，无需再写状态覆盖 ——— */
+@media (prefers-reduced-motion: reduce) {
+  .hj-switch-track, .hj-switch-thumb, .hj-dialog, .hj-dialog::backdrop, .hj-tooltip, .hj-progress-fill, .hj-drawer, .hj-drawer::backdrop, .hj-file-drop { transition: none; }
+  .hj-progress[data-indeterminate="true"] .hj-progress-fill, .hj-skeleton, .hj-spinner { animation: none; }
+  .hj-spinner { border-top-color: var(--hj-muted); }
+}

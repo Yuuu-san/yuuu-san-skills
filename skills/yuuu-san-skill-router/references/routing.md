@@ -8,19 +8,19 @@
 
 | 任务 | 选择依据 |
 | --- | --- |
-| 方向讨论、既有决策复核，或复查方案、路书、规格与交接文稿 | 用雨伞圆桌（`yuuu-san-roundtable`）。讨论方向走头脑风暴，复核既有决策走决策审核，复查文稿走文档审查。按需用 `grilling` 对齐关键取舍。 |
+| 方向讨论、既有决策复核，或复查方案、路书、规格与交接文稿 | 用雨伞圆桌（`yuuu-san-roundtable`）。讨论方向走头脑风暴，复核既有决策走决策审核，复查文稿走文档审查。用户希望逐题回答、检验想法时，由雨伞问答（`yuuu-san-ask`）主持访谈。 |
 | 定向巡检现行文档与实现的差异 | 用雨伞圆桌（`yuuu-san-roundtable`）的文档与实现一致性流程。按文档生效范围和指定代码版本只读核对，报告差异与依据。 |
-| 需要边确认业务术语边落文档 | 推荐显式调用 `grill-with-docs`，它依赖 `grilling` 和 `domain-modeling`。单独梳理术语与决策时参考 `domain-modeling`，依据现有词表、契约和决定记录，在用户要求的范围内更新。 |
+| 需要边确认业务术语边落文档 | 用雨伞问答（`yuuu-san-ask`）逐题确认，在用户指定的词表或 ADR 中记录已定内容。单独梳理术语与决策时参考 `domain-modeling`，依据现有词表、契约和决定记录，在用户要求的范围内更新。 |
 | 查清一个具体异常、偶发失败或性能回退 | 用雨伞排查（`yuuu-san-debug`）。即使项目已做完，“只查导出空白”仍按单项故障处理。排查不可用时可用 `diagnosing-bugs`。Godot、Android 和浏览器等专项按需取证；GitHub Actions 失败用 `gh-fix-ci` 查日志，要求测试先行时用 `tdd`，修复沿用当次授权。 |
 | 对照原需求复查已完成的实现、变更或项目 | 用雨伞循环（`yuuu-san-loop`）。用户点名“用雨伞循环复查”时，在约定范围内逐轮查找并修复问题：每轮由圆桌和排查取证，汇总后修复，再审最终候选，直至整轮零发现且必验项通过。用户明确要求“只列问题”“先别改”时遵守其限制。导航代选技能时沿用原请求的操作权限。 |
 | 改模块接口或提高可测试性 | 用 `codebase-design` 判断接口该暴露什么、测试从哪里进入。用户要扫描现有仓库并找架构改进候选时，推荐显式调用 `improve-codebase-architecture`。调查范围和重构授权以当次任务为准。 |
 | 审查差异或处理 GitHub PR 评论 | 普通代码审查按实际差异和需求。处理 GitHub PR 评论用 `gh-address-comments`。指定 Orca worker 时查 `orchestration`，Orca 工作树和终端操作查 `orca-cli`。 |
-| 改技能、接续会话、交接成果 | 技能设计用 `skill-creator`，规则写作按需参考 `writing-for-agents`。需要独立交接文件时推荐显式调用 `handoff`，要求在聊天里交接时直接整理。同一任务继续推进时沿用已有状态和产物。 |
+| 写代理指令、改技能、接续会话或交接成果 | 从零创建完整技能包用 `skill-creator`。编写技能正文、`AGENTS.md`、`CLAUDE.md` 或其他供代理使用的参考文档，整理或迁移已有规则、调整技能入口时，推荐显式调用雨伞技能优化（`$yuuu-san-skill-optimizer`，按当前宿主可用清单核对）。需要独立交接文件时推荐显式调用 `handoff`，要求在聊天里交接时直接整理。同一任务继续推进时沿用已有状态和产物。 |
 
 ## 界面、工具和交付格式
 
 | 任务 | 选择依据 |
 | --- | --- |
-| 界面设计与实际验收 | 已采用雨伞设计的项目优先用其项目设计规范和 `huanianji-design:huanianji-design`。通用新 UI 设计或体验精修按现有分工选 `frontend-design` 或 `impeccable`。Godot 实现、React 性能、Android 权限各用对应专项。用户指定 EditHere 时用 `edithere` 收集批注。 |
+| 界面设计与实际验收 | 用雨伞设计（`yuuu-san-design`，插件入口 `yuuu-san-design:yuuu-san-design`）处理新界面、改版和审查，沿用目标项目已确定的设计规范。Godot 实现、React 性能、Android 权限各用对应专项。用户指定 EditHere 时用 `edithere` 收集批注。 |
 | 浏览器或原生应用操作与取证 | 浏览器业务流程优先项目既有测试，按需用 Playwright。需要查看请求、控制台、页面性能时优先 Chrome DevTools。原生应用需要 GUI 操作时选环境匹配的 Computer Use。排查实际故障时按 Bug 排查项选择主技能，由这些工具辅助取证。 |
 | 表格、文档、幻灯片或互动图 | 用户指向正在打开的 Excel 工作簿时选 `spreadsheets:excel-live-control`，执行前核实连接与目标。独立表格文件用 `spreadsheets:Spreadsheets`。Word、PDF、幻灯片按目标格式处理。对话里的交互图与模拟用可视化技能。 |
