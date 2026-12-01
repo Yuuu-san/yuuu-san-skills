@@ -10,6 +10,7 @@ Codex 全局协作规则、自创技能与选装的上游技能，用于版本�
 - [雨伞交接](skills/yuuu-san-handoff/SKILL.md) 用 `$yuuu-san-handoff` 点名，写一份供下一场聊天接手的临时交接文件。
 - [雨伞技能优化](skills/yuuu-san-skill-optimizer/SKILL.md) 编写、合并和复查供代理执行的技能与规则。
 - [雨伞设计](DESIGN.md) 处理新界面、改版与设计审查。插件同时提供[雨伞设计准备](plugins/yuuu-san-design/skills/yuuu-san-design-setup/SKILL.md)，安装与旧设备迁移见[安装指南](INSTALL.md)。
+- [雨伞 PV](skills/yuuu-san-pv/SKILL.md) 制作网页端音乐驱动的角色 PV、歌词动画和卡点短片，支持分镜、样片、审片和视频导出。
 - [雨伞圆桌](skills/yuuu-san-roundtable/SKILL.md) 用于多方讨论、比较方案和复核决策，也可按要求共同排障或审查。
 - [雨伞排查](skills/yuuu-san-debug/SKILL.md) 定位具体异常、偶发失败和性能回退，获准修复时回到原场景复验。需要先写测试再实现，或单独补集成测试时，使用[测试先行与回归](skills/yuuu-san-debug/references/test-first.md)。
 - [雨伞循环](skills/yuuu-san-loop/SKILL.md) 点名复查即在约定范围内逐轮找 Bug 并修复。每轮调用圆桌与排查，直至最终一轮零发现且验收通过。
@@ -101,6 +102,7 @@ git pull --ff-only origin main
 | `skills/yuuu-san-vtuberPersona/` 整个目录 | `~/.agents/skills/yuuu-san-vtuberPersona/` | `%USERPROFILE%\.agents\skills\yuuu-san-vtuberPersona\` |
 | `skills/yuuu-san-ask/`、`skills/yuuu-san-skill-optimizer/` | `~/.agents/skills/` 下的同名目录 | `%USERPROFILE%\.agents\skills\` 下的同名目录 |
 | `skills/yuuu-san-architecture/`、`skills/yuuu-san-handoff/` | `~/.agents/skills/` 下的同名目录 | `%USERPROFILE%\.agents\skills\` 下的同名目录 |
+| `skills/yuuu-san-pv/` | `~/.agents/skills/yuuu-san-pv/` | `%USERPROFILE%\.agents\skills\yuuu-san-pv\` |
 | `skills/` 下所选的上游技能目录 | `~/.agents/skills/` 下的同名目录 | `%USERPROFILE%\.agents\skills\` 下的同名目录 |
 
 全局规则的位置以 Codex 实际使用的 `CODEX_HOME` 为准；未自定义时才使用上表的 `.codex`。如果该目录存在 `AGENTS.override.md`，Codex 会优先使用它；先核对其用途，不能仅复制 `AGENTS.md` 就认为规则已经生效。
@@ -108,6 +110,8 @@ git pull --ff-only origin main
 使用雨伞循环时，把 `yuuu-san-loop`、`yuuu-san-roundtable` 和 `yuuu-san-debug` 三个目录装在同一技能父目录下。导航按需另装。只想用雨伞排查，可以单独安装，React / Next.js 性能规则可选用 `vercel-react-best-practices`。只安装导航时，它会从实际可用的技能中选路。
 
 新设备按上表安装所需技能。已有设备可能仍从 `~/.codex/skills/` 加载技能：先在 Codex 中查看该技能的实际文件路径，更新现有位置即可；不要同时在新旧位置放置两份同名技能。若要迁移，先备份并移出旧副本，再安装到新位置，最后确认技能只出现一次。
+
+雨伞 PV 附带的音频分析和素材预处理脚本需要 Python 3.10+、NumPy 和 Pillow。网页抽帧及 MP4 导出的工具要求见[审片与导出指南](skills/yuuu-san-pv/references/review-and-export.md)。
 
 Windows 原生 Codex 与 WSL 内的 Codex 使用各自的用户目录；使用哪个环境，就安装到哪个环境的主目录，不默认两边共享配置。
 
