@@ -7,11 +7,7 @@ Mock at **system boundaries** only:
 - Time/randomness
 - File system (sometimes)
 
-Don't mock:
-
-- Your own classes/modules
-- Internal collaborators
-- Anything you control
+Choose a test double by the dependency’s role. Prefer real in-process behavior where practical. A service owned by the same team can still be a remote dependency. A local receiver can verify the observable messages your code emits; actual delivery, retries and remote processing need their own authorized checks.
 
 ## Designing for Mockability
 
@@ -56,4 +52,4 @@ The SDK approach means:
 - Each mock returns one specific shape
 - No conditional logic in test setup
 - Easier to see which endpoints a test exercises
-- Type safety per endpoint
+- Each operation can declare and validate its own result type when the client supports it.

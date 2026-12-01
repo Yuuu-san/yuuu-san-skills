@@ -28,10 +28,16 @@ Characteristics:
 
 ```typescript
 // BAD: Tests implementation details
-test("checkout calls paymentService.process", async () => {
-  const mockPayment = jest.mock(paymentService);
-  await checkout(cart, payment);
-  expect(mockPayment.process).toHaveBeenCalledWith(cart.total);
+// The fixture's checkout currently calls its private pricing object's sum method.
+test("checkout calls the internal sum helper", async () => {
+  const { cart, checkout, pricing } = createCheckoutFixture();
+  const spy = jest.spyOn(pricing, "sum");
+  try {
+    await checkout(cart);
+    expect(spy).toHaveBeenCalledTimes(1);
+  } finally {
+    spy.mockRestore();
+  }
 });
 ```
 
@@ -39,7 +45,7 @@ Red flags:
 
 - Mocking internal collaborators
 - Testing private methods
-- Asserting on call counts/order
+- Asserting on internal call counts or ordering that callers cannot observe. When the contract promises one notification, observe the count at the receiver. If ordering is part of the protocol, check the order the receiver actually sees.
 - Test breaks when refactoring without behavior change
 - Test name describes HOW not WHAT
 - Verifying through external means instead of interface
@@ -47,9 +53,10 @@ Red flags:
 ```typescript
 // BAD: Bypasses interface to verify
 test("createUser saves to database", async () => {
-  await createUser({ name: "Alice" });
-  const row = await db.query("SELECT * FROM users WHERE name = ?", ["Alice"]);
-  expect(row).toBeDefined();
+  const created = await createUser({ name: "Alice" });
+  // This test fixture exposes storage rows, returning null when an ID is absent.
+  const row = await testStore.findUserRowById(created.id);
+  expect(row?.name).toBe("Alice");
 });
 
 // GOOD: Verifies through interface
@@ -60,10 +67,10 @@ test("createUser makes user retrievable", async () => {
 });
 ```
 
-**Tautological tests**: Expected value restates the implementation, so the test passes by construction.
+**Choosing the expected result.** An assertion that compares a result with itself always passes. Copying production logic into the test is a different risk: both sides may contain the same mistake. An independently derived reference implementation, a verified example or a contract can provide a useful expected result.
 
 ```typescript
-// BAD: Expected value is recomputed the way the code computes it
+// Weak if this repeats the production algorithm and its assumptions
 test("calculateTotal sums line items", () => {
   const items = [{ price: 10 }, { price: 5 }];
   const expected = items.reduce((sum, i) => sum + i.price, 0);

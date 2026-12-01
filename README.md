@@ -5,16 +5,18 @@ Codex 全局协作规则、自创技能与选装的上游技能，用于版本�
 ## 内容
 
 - `codex/AGENTS.md`：全局协作规则。
-- [雨伞问答](skills/yuuu-san-ask/SKILL.md) 逐题检验方案和决策，按要求把已确认内容写入指定词表或 ADR。
+- [雨伞问答](skills/yuuu-san-ask/SKILL.md) 逐题检验方案和决策，也可按授权直接整理项目术语表或架构决策记录（ADR）。
+- [雨伞架构](skills/yuuu-san-architecture/SKILL.md) 设计或比较模块接口。点名并要求巡检时，查找有代码依据的重构候选并生成可视报告。
+- [雨伞交接](skills/yuuu-san-handoff/SKILL.md) 用 `$yuuu-san-handoff` 点名，写一份供下一场聊天接手的临时交接文件。
 - [雨伞技能优化](skills/yuuu-san-skill-optimizer/SKILL.md) 编写、合并和复查供代理执行的技能与规则。
 - [雨伞设计](DESIGN.md) 处理新界面、改版与设计审查。插件同时提供[雨伞设计准备](plugins/yuuu-san-design/skills/yuuu-san-design-setup/SKILL.md)，安装与旧设备迁移见[安装指南](INSTALL.md)。
 - [雨伞圆桌](skills/yuuu-san-roundtable/SKILL.md) 用于多方讨论、比较方案和复核决策，也可按要求共同排障或审查。
-- [雨伞排查](skills/yuuu-san-debug/SKILL.md) 定位具体异常、偶发失败和性能回退；获准修复时回到原场景复验。
+- [雨伞排查](skills/yuuu-san-debug/SKILL.md) 定位具体异常、偶发失败和性能回退，获准修复时回到原场景复验。需要先写测试再实现，或单独补集成测试时，使用[测试先行与回归](skills/yuuu-san-debug/references/test-first.md)。
 - [雨伞循环](skills/yuuu-san-loop/SKILL.md) 点名复查即在约定范围内逐轮找 Bug 并修复。每轮调用圆桌与排查，直至最终一轮零发现且验收通过。
 - [雨伞导航](skills/yuuu-san-skill-router/SKILL.md) 按想拿到的结果选择主持技能，具体分工见[常见分流](skills/yuuu-san-skill-router/references/routing.md)。
 - [雨伞Vtuber人设策划](skills/yuuu-san-vtuberPersona/SKILL.md)：虚拟主播的人物、声音方向、口头禅、分赛道内容与独立角色推演。
 
-`skills/` 还收录 `diagnosing-bugs`、`tdd`、`domain-modeling`、`handoff`、`codebase-design`、`writing-for-agents` 和 `improve-codebase-architecture`。其中架构审查的追问入口已接入雨伞问答，其余六项沿用上游版本。[Matt Pocock Skills `5863806`](https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa)
+`skills/` 还收录两个可选上游技能 `diagnosing-bugs` 和 `writing-for-agents`。[Matt Pocock Skills `5863806`](https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa)
 
 ## 当前状态
 
@@ -98,6 +100,7 @@ git pull --ff-only origin main
 | `skills/yuuu-san-skill-router/` 整个目录 | `~/.agents/skills/yuuu-san-skill-router/` | `%USERPROFILE%\.agents\skills\yuuu-san-skill-router\` |
 | `skills/yuuu-san-vtuberPersona/` 整个目录 | `~/.agents/skills/yuuu-san-vtuberPersona/` | `%USERPROFILE%\.agents\skills\yuuu-san-vtuberPersona\` |
 | `skills/yuuu-san-ask/`、`skills/yuuu-san-skill-optimizer/` | `~/.agents/skills/` 下的同名目录 | `%USERPROFILE%\.agents\skills\` 下的同名目录 |
+| `skills/yuuu-san-architecture/`、`skills/yuuu-san-handoff/` | `~/.agents/skills/` 下的同名目录 | `%USERPROFILE%\.agents\skills\` 下的同名目录 |
 | `skills/` 下所选的上游技能目录 | `~/.agents/skills/` 下的同名目录 | `%USERPROFILE%\.agents\skills\` 下的同名目录 |
 
 全局规则的位置以 Codex 实际使用的 `CODEX_HOME` 为准；未自定义时才使用上表的 `.codex`。如果该目录存在 `AGENTS.override.md`，Codex 会优先使用它；先核对其用途，不能仅复制 `AGENTS.md` 就认为规则已经生效。
@@ -116,7 +119,16 @@ Windows 原生 Codex 与 WSL 内的 Codex 使用各自的用户目录；使用�
 
 1. 先查看并备份目标设备上本次要更新的规则文件或技能目录。只安装人设策划时，仅处理同名技能目录；无需安装或覆盖全局规则、圆桌技能。备份放到仓库及技能扫描目录之外，例如在“文稿”或“文档”中建立带日期的备份文件夹。需要保留的本机偏好先合并，不能直接丢弃。
 2. 如需安装全局规则，将仓库的 `codex/AGENTS.md` 复制到上表的规则位置；缺少父目录时先创建。目标处保留一个 `AGENTS.md` 文件。
-3. 将 `skills/` 下本次需要的技能**整个目录**复制到技能父目录下。已有旧技能时，先把旧目录完整移到备份处，再复制新目录，避免旧版本已移除的文件残留。不要只复制 `SKILL.md`，也不要把新目录套在旧目录里面。使用 `improve-codebase-architecture` 时，同时安装雨伞问答、`domain-modeling` 和 `codebase-design`。雨伞问答可独立安装。
+3. 将 `skills/` 下本次需要的技能**整个目录**复制到技能父目录下。已有旧技能时，先把旧目录完整移到备份处，再复制新目录，避免旧版本已移除的文件残留。不要只复制 `SKILL.md`，也不要把新目录套在旧目录里面。雨伞架构可独立用于模块设计和巡检。需要把巡检中确认的术语或决策落到项目文档时，可一并安装雨伞问答。
+
+如果旧设备装过以下入口，先将旧目录移到技能扫描目录之外备份，再安装对应的雨伞技能。
+
+| 旧技能 | 现用入口 |
+| --- | --- |
+| `improve-codebase-architecture`、`codebase-design` | `yuuu-san-architecture` |
+| `domain-modeling` | `yuuu-san-ask` |
+| `tdd` | `yuuu-san-debug` 的[测试方法](skills/yuuu-san-debug/references/test-first.md) |
+| `handoff` | 显式调用 `$yuuu-san-handoff` |
 
 圆桌技能的完整结构为：
 
@@ -241,7 +253,7 @@ git status --short --branch
 
 `codex/`、`skills/` 中的雨伞自创内容以及本仓库的一般说明采用 [MIT License](LICENSE)。允许使用、修改、商用和再分发，复制或分发本仓库内容时须按许可证要求保留版权与许可声明；无需公开衍生作品的源码。
 
-七个上游技能和雨伞问答中来自 Matt Pocock 技能的部分沿用原作者的 MIT 许可。复制或分发这些内容时附上该声明。[Matt Pocock Skills 许可证](LICENSE-mattpocock-skills)
+两个保留的上游技能，以及雨伞架构、问答、排查和交接中来自 Matt Pocock 技能的部分，沿用原作者的 MIT 许可。复制或分发这些内容时附上该声明。[Matt Pocock Skills 许可证](LICENSE-mattpocock-skills)
 
 雨伞设计插件、安装器及设计说明沿用华年集的[受限使用许可](plugins/yuuu-san-design/LICENSE)。插件所含字体、工具等依各自的[第三方声明](plugins/yuuu-san-design/THIRD_PARTY_NOTICES.md)授权。
 

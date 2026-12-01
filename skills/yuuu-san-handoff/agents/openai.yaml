@@ -1,0 +1,6 @@
+interface:
+  display_name: "雨伞交接"
+  short_description: "按下一场聊天的重点生成临时交接文件，让接手的代理能继续工作"
+  default_prompt: "用 $yuuu-san-handoff 给下一场聊天写份交接，重点是还没验证的部分。"
+policy:
+  allow_implicit_invocation: false

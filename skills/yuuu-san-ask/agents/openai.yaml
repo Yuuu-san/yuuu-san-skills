@@ -1,6 +1,6 @@
 interface:
   display_name: "雨伞问答"
-  short_description: "用分轮追问厘清方案与取舍，按你的要求随问随记术语和架构决定"
+  short_description: "通过追问厘清方案，也可直接核对领域术语并整理词表或架构决策记录"
   default_prompt: "用 $yuuu-san-ask 追问我，帮我把这个方案想清楚。"
 
 policy:

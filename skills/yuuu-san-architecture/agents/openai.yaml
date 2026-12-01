@@ -1,0 +1,4 @@
+interface:
+  display_name: "雨伞架构"
+  short_description: "设计模块接口与测试边界，按指定范围巡检仓库并展示架构改进候选"
+  default_prompt: "用 $yuuu-san-architecture 帮我判断这个模块的接口该怎么设计。"

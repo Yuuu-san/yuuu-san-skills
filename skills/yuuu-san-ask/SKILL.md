@@ -1,15 +1,21 @@
 ---
 name: yuuu-san-ask
-description: "雨伞问答。分轮追问方案、决定或想法，可按用户要求随问随记指定词表或 ADR。When the user names a different interview skill ($grilling or $grill-with-docs), leave the entire interview to that skill. Otherwise, match 'grill me on this plan' and requests to stress-test a plan through questions. If this is the only interview skill listed, read and use it. When both are listed, only an unbranded English chat-only interview goes to grilling alone."
+description: "雨伞问答。分轮追问方案、决定或想法，也可直接梳理领域术语、整理项目词表或架构决策记录（ADR）。When the user names a different interview skill ($grilling or $grill-with-docs), leave the entire interview to that skill. Otherwise, match 'grill me on this plan' and requests to stress-test a plan through questions. If this is the only interview skill listed, read and use it. When both are listed, only an unbranded English chat-only interview goes to grilling alone."
 ---
 
 # 雨伞问答
 
 If Chinese looks garbled in shell output, re-read this UTF-8 file with `rg -N --color never '^' -- "PATH"`, using the actual file path. Run it directly without a PowerShell pipeline. On Windows, `cmd.exe /d /c type "PATH"` also works.
 
-用户要解释概念、审阅问答稿或推荐技能时，直接完成该任务。用户想接受追问时，每场访谈只用一个入口。点名雨伞问答就使用本包。点名其他访谈技能，如 `$grilling` 或 `$grill-with-docs`，则由指定入口及其自身引用完成。未点名时检查宿主列出的实际技能。只有雨伞问答可用，就用本包主持中英文追问。有独立的 `grilling` 时，未点名的纯英文聊天访谈由它单独主持。用户主动要求边访谈边写指定词表或 ADR 时，由雨伞问答按下面的授权范围处理。
+用户直接要求梳理领域概念、整理术语表或 ADR 时，走下面的「直接整理」入口。用户要解释概念、审阅问答稿或推荐技能时，直接完成该任务。用户想接受追问时，每场访谈只用一个入口。点名雨伞问答就使用本包。点名其他访谈技能，如 `$grilling` 或 `$grill-with-docs`，则由指定入口及其自身引用完成。未点名时检查宿主列出的实际技能。只有雨伞问答可用，就用本包主持中英文追问。有独立的 `grilling` 时，未点名的纯英文聊天访谈由它单独主持。用户主动要求边访谈边写指定词表或 ADR 时，由雨伞问答按下面的授权范围处理。
 
-## 先确定这次要做什么
+## 直接整理术语与决定
+
+按用户指定的范围读取现有词表、契约、决策记录与有关代码。用[术语与决策记录](references/domain-docs.md)定位正式文件、核实定义和处理编号。用户要求整理或更新可定位的现有文件，就直接整理已有依据的内容。只要求在聊天归纳、核对或拟草案时，在聊天交付。明确要求把待评方案写成项目 ADR 草案时，可按项目格式新建 proposed 记录并保留未决事项。只说“梳理这些概念”且未明确文件写入时，也可直接在聊天给出术语与关系。
+
+一个词有多个含义时，用具体业务场景说明差别。可从权威资料查明的直接处理；只为影响业务结果的歧义索取裁决，其余条目继续。仅凭实现推断的规则、仍有冲突的定义，以及未经确认的架构选择，标为待定。若任务来自其他技能，复用已查证材料、决定和既有写入授权，由一名写者更新获准对象并读回差异，再把结果交回。直接整理到这里交付；要接受追问时才进入下方访谈流程。
+
+## 先确定这次访谈要做什么
 
 默认在聊天中问答、核对资料和整理结论。单独点名技能只开启访谈。只要求参考词表、讨论 ADR（架构决策记录）或在聊天中拟定义时，文件保持只读。
 
