@@ -1,0 +1,7 @@
+interface:
+  display_name: "雨伞gpt翻译"
+  short_description: "将口语化、模糊需求转化为高精准、无歧义的 GPT 专用 Prompt，或诊断修复旧 Prompt"
+  default_prompt: "用 $yuuu-san-gpt-translate 把我的需求转化为精准、无歧义的 GPT 专用 Prompt。"
+
+policy:
+  allow_implicit_invocation: true

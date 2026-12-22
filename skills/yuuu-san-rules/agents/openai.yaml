@@ -1,0 +1,7 @@
+interface:
+  display_name: "雨伞规则"
+  short_description: "为软件或游戏项目新建、棕地补建或增量增挂多代理分层规则体系（AGENTS.md、CLAUDE.md、.agents/rules/）"
+  default_prompt: "用 $yuuu-san-rules 先只读侦察当前项目，再按雨伞问答分轮确认规则边界，经复核和校验后按我的授权交付或落盘多代理分层规则。"
+
+policy:
+  allow_implicit_invocation: true

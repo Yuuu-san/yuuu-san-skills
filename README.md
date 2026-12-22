@@ -10,7 +10,10 @@ Codex 全局协作规则、自创技能与选装的上游技能，用于版本�
 - [雨伞交接](skills/yuuu-san-handoff/SKILL.md) 用 `$yuuu-san-handoff` 点名，写一份供下一场聊天接手的临时交接文件。
 - [雨伞技能优化](skills/yuuu-san-skill-optimizer/SKILL.md) 编写、合并和复查供代理执行的技能与规则。
 - [雨伞设计](DESIGN.md) 处理新界面、改版与设计审查。插件同时提供[雨伞设计准备](plugins/yuuu-san-design/skills/yuuu-san-design-setup/SKILL.md)，安装与旧设备迁移见[安装指南](INSTALL.md)。
+- [雨伞歌词](skills/yuuu-san-lyrics/SKILL.md) 将录音和逐句歌词做成动态排版、歌词 MV 和可编辑工程。
 - [雨伞 PV](skills/yuuu-san-pv/SKILL.md) 制作网页端音乐驱动的角色 PV、歌词动画和卡点短片，支持分镜、样片、审片和视频导出。
+- [雨伞 GPT 翻译](skills/yuuu-san-gpt-translate/SKILL.md) 将口语需求写成 GPT 可执行的提示词，也能检查和修订现有提示词。
+- [雨伞规则](skills/yuuu-san-rules/SKILL.md) 为软件或游戏项目建立分层规则和多代理入口，并校验入口、引用和规则体积。
 - [雨伞圆桌](skills/yuuu-san-roundtable/SKILL.md) 用于多方讨论、比较方案和复核决策，也可按要求共同排障或审查。
 - [雨伞排查](skills/yuuu-san-debug/SKILL.md) 定位具体异常、偶发失败和性能回退，获准修复时回到原场景复验。需要先写测试再实现，或单独补集成测试时，使用[测试先行与回归](skills/yuuu-san-debug/references/test-first.md)。
 - [雨伞循环](skills/yuuu-san-loop/SKILL.md) 点名复查即在约定范围内逐轮找 Bug 并修复。每轮调用圆桌与排查，直至最终一轮零发现且验收通过。
@@ -103,6 +106,7 @@ git pull --ff-only origin main
 | `skills/yuuu-san-ask/`、`skills/yuuu-san-skill-optimizer/` | `~/.agents/skills/` 下的同名目录 | `%USERPROFILE%\.agents\skills\` 下的同名目录 |
 | `skills/yuuu-san-architecture/`、`skills/yuuu-san-handoff/` | `~/.agents/skills/` 下的同名目录 | `%USERPROFILE%\.agents\skills\` 下的同名目录 |
 | `skills/yuuu-san-pv/` | `~/.agents/skills/yuuu-san-pv/` | `%USERPROFILE%\.agents\skills\yuuu-san-pv\` |
+| `skills/yuuu-san-lyrics/`、`skills/yuuu-san-gpt-translate/`、`skills/yuuu-san-rules/` | `~/.agents/skills/` 下的同名目录 | `%USERPROFILE%\.agents\skills\` 下的同名目录 |
 | `skills/` 下所选的上游技能目录 | `~/.agents/skills/` 下的同名目录 | `%USERPROFILE%\.agents\skills\` 下的同名目录 |
 
 全局规则的位置以 Codex 实际使用的 `CODEX_HOME` 为准；未自定义时才使用上表的 `.codex`。如果该目录存在 `AGENTS.override.md`，Codex 会优先使用它；先核对其用途，不能仅复制 `AGENTS.md` 就认为规则已经生效。
@@ -111,7 +115,9 @@ git pull --ff-only origin main
 
 新设备按上表安装所需技能。已有设备可能仍从 `~/.codex/skills/` 加载技能：先在 Codex 中查看该技能的实际文件路径，更新现有位置即可；不要同时在新旧位置放置两份同名技能。若要迁移，先备份并移出旧副本，再安装到新位置，最后确认技能只出现一次。
 
-雨伞 PV 附带的音频分析和素材预处理脚本需要 Python 3.10+、NumPy 和 Pillow。网页抽帧及 MP4 导出的工具要求见[审片与导出指南](skills/yuuu-san-pv/references/review-and-export.md)。
+雨伞 PV 附带的音频分析和素材预处理脚本需要 Python 3.10+、NumPy 和 Pillow。v2 分层渲染和 Live2D 分支使用配套的 `PV-Generate` 工程。工具要求见[审片与导出指南](skills/yuuu-san-pv/references/review-and-export.md)。
+
+雨伞歌词的本地制片需要 Python 3.12、NumPy、Pillow 和 FFmpeg。附带的 Skia 扩展适用于 Windows x64，其他环境的装法见[制片工具说明](skills/yuuu-san-lyrics/references/studio.md)。
 
 Windows 原生 Codex 与 WSL 内的 Codex 使用各自的用户目录；使用哪个环境，就安装到哪个环境的主目录，不默认两边共享配置。
 
@@ -258,6 +264,8 @@ git status --short --branch
 `codex/`、`skills/` 中的雨伞自创内容以及本仓库的一般说明采用 [MIT License](LICENSE)。允许使用、修改、商用和再分发，复制或分发本仓库内容时须按许可证要求保留版权与许可声明；无需公开衍生作品的源码。
 
 两个保留的上游技能，以及雨伞架构、问答、排查和交接中来自 Matt Pocock 技能的部分，沿用原作者的 MIT 许可。复制或分发这些内容时附上该声明。[Matt Pocock Skills 许可证](LICENSE-mattpocock-skills)
+
+雨伞歌词随附的字体及绘制运行库遵循各自的许可。[字体许可](skills/yuuu-san-lyrics/assets/fonts/) · [绘制运行库许可](skills/yuuu-san-lyrics/scripts/runtime/)
 
 雨伞设计插件、安装器及设计说明沿用华年集的[受限使用许可](plugins/yuuu-san-design/LICENSE)。插件所含字体、工具等依各自的[第三方声明](plugins/yuuu-san-design/THIRD_PARTY_NOTICES.md)授权。
 
